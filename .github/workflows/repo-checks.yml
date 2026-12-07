@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -I scripts/check-docs.py
-      - run: python -I scripts/audit-repo.py
+      - run: python -I scripts/audit-repo.py --strict
       - run: python -m unittest discover -s FabioOrderFlow/tools -p test_workspace_es_atlas.py
   xray-dotnet:
     runs-on: windows-latest

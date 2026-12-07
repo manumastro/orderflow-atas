@@ -23,3 +23,7 @@ Aggiunto il generatore non distruttivo e le fixture sintetiche. Nessun workspace
 ## Checkpoint Atlas/Trinity — 7 dicembre 2026
 
 Sorgenti pubblicati sul branch di revisione: generatore tab nativa con prove sintetiche, API candele M1 del bridge, Atlas ES e NQ, Trinity SPX/QQQ/NDX o NQ con limitazioni esplicite, navigazione primaria e vecchie rotte compatibili, test frontend e server; cataloghi, audit e istruzioni di area. Fonte: [specifica web](../05-dashboard-es/specifica-dashboard-es.md), [ATAS](../05-dashboard-es/tab-es-in-atas.md), [mappa codice](../04-manuale-tecnico/mappa-del-codice.md). CI aggiunta; il suo esito va verificato, nessun build locale o visuale qui. Il repository remoto non contiene il workspace reale. Non è stata fatta una revisione semantica esaustiva di ogni sorgente. Consolidare le prove sul PC con dati veri, non inventare disponibilità di SPY o VEX storico NQ.
+
+## Verifica CI — 7 dicembre 2026
+
+La prima esecuzione remota sul commit `ff53c163` ha compilato XrayWeb, superato 46 test XrayLive, 56 test Quant e 4 test del generatore ATAS; controllo struttura 30 pagine senza errori. Il test web di integrazione ES leggeva il riepilogo prima della risposta asincrona: 95/96 passati, corretto in `76fa48ed`. L'audit globale ha individuato 12 link relativi errati nei rapporti archiviati, riparati senza cambiare il contenuto analitico. Il controllo globale è ora bloccante in CI. Consultare l'esito CI del commit finale; la prova visiva e il confronto con dati ATAS reali rimangono gate locali, non eseguiti da GitHub.
