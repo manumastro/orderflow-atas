@@ -39,6 +39,10 @@ Dall'11 ottobre 2026.
 framework: il lettore di X-Ray), piu' **registro** e **dati**. Fra 2 e 3 vince 2: un'aggiunta
 del framework non cambia la metodologia, la completa e lo dice.
 
+## Workspace ES e terminale opzioni
+
+Dal 7 dicembre 2026 la tab ES si realizza nativamente in ATAS X e XrayWeb si organizza intorno ad Atlas e Trinity con i dati già autorizzati. Leggere [tab nativa](docs/05-dashboard-es/tab-es-in-atas.md) e [dashboard](docs/05-dashboard-es/indice-dashboard-es.md). Nessun accesso a nuovi feed, nessun ordine, nessun cambio del metodo quantitativo. Non sovrascrivere il workspace dell'utente; applicazione e verifica locale dopo il consolidamento.
+
 ## Gli Obblighi Del Metodo
 
 Cinque, uno per riga. **Ciascuno si assolve aprendo il suo documento**, non fidandosi di questa riga.

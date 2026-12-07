@@ -10,3 +10,5 @@
 - [Regole UI, stack, build e test](../../.claude/skills/xray-pagina/SKILL.md)
 - [Codice React](../../quant/strumenti/xray/XrayWeb/src/)
 - [Script di verifica della pagina](../../quant/strumenti/xray/scripts/prova_pagina.py)
+
+- [Tab ES direttamente in ATAS X](tab-es-in-atas.md)

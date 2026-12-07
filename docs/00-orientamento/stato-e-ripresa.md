@@ -15,3 +15,7 @@ Piano e gate: [PLAN](../../PLAN.md), [audit](audit-e-migrazione.md), [specifica 
 ## Secondo checkpoint — migrazione iniziale
 
 Quattro documenti sono ora nei capitoli 00 e 04, con rinvii dai percorsi precedenti. Verificate le incoerenze di precedenza del corso e della procedura di riavvio; memoria di orientamento ridotta a puntatore. Vedi [mappa di migrazione](mappa-migrazione.md). R1 parziale; nessun trasferimento dei dati, del codice o della documentazione ATAS importata. Build, lint, test e prova visiva ES ancora pendenti.
+
+## Tab ES nativa
+
+Aggiunto il generatore non distruttivo e le fixture sintetiche. Nessun workspace locale letto, nessuna tab installata. [Procedura](../05-dashboard-es/tab-es-in-atas.md). Accettazione visiva su ATAS pendente.
