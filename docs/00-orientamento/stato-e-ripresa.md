@@ -11,3 +11,7 @@ Pacchetto iniziale: navigazione documentale a capitoli senza spostamenti, istruz
 Ripresa: eseguire `python -I scripts/check-docs.py`; in XrayWeb `npm ci`, `npm run build`, `npm test`, `npm run lint`; poi prove desktop 1600×900, verticale 1200×1920 e telefono 390×844, live e storico. Confrontare ES/SPX, fonte, orari e valore con viste originali. Se un test fallisce, conservare l'evidenza, correggere e ripetere. Solo dopo passare alla migrazione fisica dei documenti con mappa dei riferimenti e al completamento della dashboard.
 
 Piano e gate: [PLAN](../../PLAN.md), [audit](audit-e-migrazione.md), [specifica ES](../05-dashboard-es/specifica-dashboard-es.md).
+
+## Secondo checkpoint — migrazione iniziale
+
+Quattro documenti sono ora nei capitoli 00 e 04, con rinvii dai percorsi precedenti. Verificate le incoerenze di precedenza del corso e della procedura di riavvio; memoria di orientamento ridotta a puntatore. Vedi [mappa di migrazione](mappa-migrazione.md). R1 parziale; nessun trasferimento dei dati, del codice o della documentazione ATAS importata. Build, lint, test e prova visiva ES ancora pendenti.

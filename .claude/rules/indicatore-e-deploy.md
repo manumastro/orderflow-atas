@@ -6,7 +6,7 @@ paths:
 
 # L'Indicatore: Build, Deploy, API
 
-Procedura completa in `docs/research/build-e-deploy.md`.
+Procedura completa in `docs/04-manuale-tecnico/build-e-deploy.md`.
 
 ```bash
 cd FabioOrderFlow/src && ./deploy.sh

@@ -4,10 +4,8 @@
 
 ## ATAS e ambiente
 
-- [build-e-deploy](../research/build-e-deploy.md)
-- [come-lavora-l-utente](../research/come-lavora-l-utente.md)
-- [percorso-del-progetto](../research/percorso-del-progetto.md)
-- [portare-il-repo-su-un-altra-macchina](../research/portare-il-repo-su-un-altra-macchina.md)
+- [build-e-deploy](build-e-deploy.md)
+- [portare-il-repo-su-un-altra-macchina](portare-il-repo-su-un-altra-macchina.md)
 
 - [Documentazione tecnica ATAS importata](../atas/README.md)
 - [Contratto del bridge](../research/metodo/contratto-data-bridge.md)

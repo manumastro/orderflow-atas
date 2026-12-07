@@ -9,7 +9,7 @@ Mandato: rendere repository, documenti e istruzioni navigabili e coerenti come N
 | Pacchetto | Stato | Dove riprendere |
 |---|---|---|
 | R0: struttura documentale e governance | implementazione iniziale, verifica locale pendente | [audit](docs/00-orientamento/audit-e-migrazione.md) |
-| R1: spostamenti fisici con link e contratti | aperto, dopo R0 | [gate di migrazione](docs/00-orientamento/audit-e-migrazione.md) |
+| R1: spostamenti fisici con link e contratti | primo lotto di quattro documenti; resto aperto | [mappa di migrazione](docs/00-orientamento/mappa-migrazione.md) |
 | R2: revisione regole, agenti e skill | aperto | [manuale](docs/04-manuale-tecnico/indice-manuale-tecnico.md) |
 | R3: audit codice, responsabilità e test | aperto | [manuale](docs/04-manuale-tecnico/indice-manuale-tecnico.md) |
 | R4: vista ES | prima implementazione; build, test, visuali e live da verificare | [specifica ES](docs/05-dashboard-es/specifica-dashboard-es.md) |

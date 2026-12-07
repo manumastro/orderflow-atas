@@ -11,3 +11,5 @@ Una fonte di verità per fatto, regola e decisione. Le istruzioni comuni sono in
 - Evidenze: data, fonte, commit/build, fuso, campione, convenzioni, ipotesi e limite. Distinguere fatti, calcoli, inferenze e proposte. Fonte assente, unità ignota o test non eseguito devono essere dichiarati.
 
 Prima di pubblicare: `python -I scripts/sync-agent-instructions.py --check` e `python -I scripts/check-docs.py`. Il controllo iniziale copre i capitoli nuovi e le istruzioni comuni; si estenderà ai documenti migrati, non al materiale importato. I test strutturali non sostituiscono build, test e validazione scientifica.
+
+I vecchi percorsi possono contenere brevi pagine di rinvio (eccezione di compatibilità), elencate nella [mappa di migrazione](mappa-migrazione.md). Non sono fonti autonome e non duplicano il testo canonico. Conservare cronaca e riferimenti storici nei log.
