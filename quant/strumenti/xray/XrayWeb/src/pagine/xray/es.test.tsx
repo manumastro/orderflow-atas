@@ -17,7 +17,7 @@ describe('Workspace ES', () => {
     expect(within(mappa).getByRole('radio', { name: 'GEX per strike' })).toBeChecked();
     await screen.findByRole('region', { name: 'La scala dei prezzi' });
     expect(screen.queryByRole('region', { name: 'La scala dei livelli' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('region', { name: 'Regime' })).toHaveLength(1);
+    expect(await screen.findAllByRole('region', { name: 'Regime' })).toHaveLength(1);
     expect(screen.getByRole('region', { name: 'Freno e acceleratore, prezzo per prezzo' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Chi ha comprato delta oggi' })).toBeInTheDocument();
     await waitFor(() => expect(chiamate.some((c) => c.includes('/api/intervalli-strike') && c.includes('0dte'))).toBe(true));
