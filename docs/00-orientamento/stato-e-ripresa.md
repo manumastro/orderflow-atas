@@ -1,0 +1,13 @@
+# Stato e ripresa
+
+> [AGENTS.md](../../AGENTS.md) › [Documentazione](../indice-docs.md) › [Indice](indice-orientamento.md) › **Stato e ripresa**
+
+## Checkpoint iniziale — 7 dicembre 2026
+
+Baseline esaminata: `aa6028eb7f393af98ea9f774f17fe82e5fb0464c` di main. Albero Git: 1.982 voci, non troncato. L'audit ha letto istruzioni, mappa, regole NativeXS, struttura, routing XrayWeb, componenti Adesso/Livelli, API, test e strumenti di lettura. Non è stato letto ogni sorgente né verificata la macchina Windows.
+
+Pacchetto iniziale: navigazione documentale a capitoli senza spostamenti, istruzioni comuni sincronizzate, controllo strutturale e nuova vista ES su API esistenti. Modifiche in branch di revisione; nessun deploy. Stato test: da verificare su checkout locale, specialmente npm build/test/lint e browser con dati reali.
+
+Ripresa: eseguire `python -I scripts/check-docs.py`; in XrayWeb `npm ci`, `npm run build`, `npm test`, `npm run lint`; poi prove desktop 1600×900, verticale 1200×1920 e telefono 390×844, live e storico. Confrontare ES/SPX, fonte, orari e valore con viste originali. Se un test fallisce, conservare l'evidenza, correggere e ripetere. Solo dopo passare alla migrazione fisica dei documenti con mappa dei riferimenti e al completamento della dashboard.
+
+Piano e gate: [PLAN](../../PLAN.md), [audit](audit-e-migrazione.md), [specifica ES](../05-dashboard-es/specifica-dashboard-es.md).

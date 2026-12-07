@@ -1,5 +1,7 @@
 # Da Dove Si Comincia: orderflow-atas
 
+> Ingresso corrente: [indice documentale](docs/indice-docs.md), [piano](PLAN.md) e [istruzioni comuni](AGENTS.md). Questa mappa mantiene i percorsi originali. Il mandato del 7 dicembre include la dashboard ES di contesto, senza estensione del trading o dei backtest.
+
 Dall'11 ottobre 2026: **il metodo quantitativo istituzionale**, costruito come framework dalla A
 alla Z, su NQ e con i dati di ATAS. Prima di allora, lo studio del corso di order flow di Fabio
 'Fabervaale' Valentini, che resta come fonte di idee e come supporto alla lettura dal vivo.
@@ -59,7 +61,7 @@ I **recorder di agosto 2026** stanno in
 [`docs/research/archivio-2026-08/`](docs/research/archivio-2026-08/).
 
 Gli **strumenti diversi da NQ** — oro (GCZ6, MGCZ6), crude (MCLV6), ES — restano in
-`docs/research/giornate/` come evidenza di giornate reali e di errori reali. Non si estendono.
+`docs/research/giornate/` come evidenza di giornate reali e di errori reali. Non si estendono come strategie; ES ha una dashboard di contesto autorizzata il 7 dicembre.
 
 ## Struttura
 

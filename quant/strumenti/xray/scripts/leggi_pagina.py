@@ -16,7 +16,7 @@ L'ordine in cui si legge e cosa significa: quant/metodo/come-si-leggono-le-opzio
 
     python quant/strumenti/xray/scripts/leggi_pagina.py                       # le pagine della lettura
     python quant/strumenti/xray/scripts/leggi_pagina.py --pagine nq,volatilita
-    python quant/strumenti/xray/scripts/leggi_pagina.py --pagine tutte         # le dieci pagine
+    python quant/strumenti/xray/scripts/leggi_pagina.py --pagine tutte         # le undici pagine
     python quant/strumenti/xray/scripts/leggi_pagina.py --foto DIR            # e una foto per scheda
     python quant/strumenti/xray/scripts/leggi_pagina.py --json
 
@@ -38,11 +38,11 @@ NY = ZoneInfo("America/New_York")
 
 # le pagine della lettura dal vivo, nell'ordine di come-si-leggono-le-opzioni-dal-vivo.md
 LETTURA = ["fonti", "volatilita", "nq", "adesso", "livelli"]
-# le dieci pagine (5 novembre 2026); `tempo` resta come nome e la pagina lo rimanda a livelli
-TUTTE = ["lettura", "adesso", "strike", "heatmap", "livelli", "deriva", "previsione", "volatilita", "nq", "fonti"]
+# le undici pagine (5 novembre 2026); `tempo` resta come nome e la pagina lo rimanda a livelli
+TUTTE = ["lettura", "es", "adesso", "strike", "heatmap", "livelli", "deriva", "previsione", "volatilita", "nq", "fonti"]
 RIMANDI = {"tempo": "livelli"}
 TITOLI = {"lettura": "Lettura", "fonti": "Fonti", "volatilita": "Volatilita'", "nq": "NQ · QQQ",
-          "adesso": "SPX · X-Ray > Adesso", "livelli": "SPX · X-Ray > Livelli nel tempo", "strike": "SPX · X-Ray > Per strike",
+          "es": "SPX · X-Ray > ES", "adesso": "SPX · X-Ray > Adesso", "livelli": "SPX · X-Ray > Livelli nel tempo", "strike": "SPX · X-Ray > Per strike",
           "deriva": "SPX · X-Ray > Deriva", "previsione": "SPX · X-Ray > Previsione",
           "heatmap": "SPX · X-Ray > Heat map"}
 
@@ -50,6 +50,7 @@ TITOLI = {"lettura": "Lettura", "fonti": "Fonti", "volatilita": "Volatilita'", "
 # ed esce con 1, perche' una lettura che cita un riquadro sparito sbaglia senza accorgersene
 RIQUADRI = {
     "lettura": ["La lettura", "I prezzi", "Da guardare", "Dubbi e parole"],
+    "es": ["Il prezzo e i livelli della giornata", "La scala dei prezzi", "Freno e acceleratore, prezzo per prezzo", "Chi ha comprato delta oggi"],
     "adesso": ["Freno e acceleratore, prezzo per prezzo", "La scala dei prezzi", "Chi ha comprato delta oggi"],
     "strike": ["Esposizione per strike", "Strike vicini al prezzo"],
     "heatmap": ["Esposizione per strike e per scadenza"],

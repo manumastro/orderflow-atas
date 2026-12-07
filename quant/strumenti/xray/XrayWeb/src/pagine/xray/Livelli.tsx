@@ -114,10 +114,10 @@ function valoriAl(d: RispostaLivelli, t: number) {
   return { t: d.tempi[i] ?? t, prezzo, flip, freno: freno?.[0] ?? null, acc: acc?.[0] ?? null };
 }
 
-export function Livelli() {
+export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
   const f = useFiltri();
   const telefono = useMediaQuery('(max-width: 767px)') ?? false;
-  const [s, setS] = useScelte<Scelte>('livelli', { sfondo: 'nessuno', scadenza: '0dte', passo: '5', ampiezza: '1.5' });
+  const [s, setS] = useScelte<Scelte>(integrato ? 'es-livelli' : 'livelli', { sfondo: integrato ? 'gex' : 'nessuno', scadenza: '0dte', passo: '5', ampiezza: '1.5' });
   const ql = useMisura<RispostaLivelli>('livelli', { giorno: f.giorno, passo: 1 }, f.vivo, f.pronto);
   const qa = useMisura<RispostaAdesso>('adesso', f.parametri, f.vivo, f.pronto);
   const conMappa = s.sfondo === 'gamma' || s.sfondo === 'charm';
@@ -133,7 +133,8 @@ export function Livelli() {
     f.vivo,
     f.pronto && s.sfondo === 'gex',
   );
-  const sfondo = s.sfondo === 'nessuno' ? null : s.sfondo === 'gex' ? (qs.data ?? null) : (qp.data ?? null);
+  const qSfondo = s.sfondo === 'gex' ? qs : qp;
+  const sfondo = s.sfondo === 'nessuno' || (integrato && qSfondo.isPlaceholderData) ? null : (qSfondo.data ?? null);
 
   // il cursore: l'istante sotto il mouse, per i valori della legenda
   const [cursore, setCursore] = useState<number | null>(null);
@@ -245,6 +246,39 @@ export function Livelli() {
     </Scheda>
   );
 
+  const grafico = (
+    <Scheda
+      titolo="Il prezzo e i livelli della giornata"
+      fonti={['xray']}
+      larghezza={8}
+      comandi={comandi}
+      legenda={
+        <Legenda
+          voci={voci}
+          scala={sfondo && parole && s.sfondo !== 'nessuno' ? { massimo, segno: SCALA[s.sfondo], positivo: parole.pos, negativo: parole.neg, unita: 'unità di OptionsDepth, intensità relativa' } : undefined}
+        >
+          {sotto && <span className="nota">alle {oraDoppiaCorta(sotto.t)}</span>}
+              {integrato && s.sfondo !== 'nessuno' && !sfondo && (
+                <span className="nota" role="status">{qSfondo.isError ? 'Mappa non disponibile' : 'Mappa in aggiornamento'}</span>
+              )}
+        </Legenda>
+      }
+      breve={
+        <>
+          Il prezzo con i <Termine k="flip">flip</Termine> e i picchi di <Termine k="freno">freno</Termine> e{' '}
+          <Termine k="acceleratore">acceleratore</Termine>, minuto per minuto: dove il regime cambia rispetto al prezzo.
+        </>
+      }
+      semplice="La linea bianca è il prezzo (tratteggiata fuori dalla cassa, dove è ES meno la base). Le linee grigie tratteggiate sono i flip: oltre quei prezzi i market maker passano da frenare ad accelerare, o viceversa. I punti verdi sono il freno più forte, i rossi l’acceleratore più forte: più grande è il punto, più pesa. Lo sfondo, se lo scegli, mostra a ogni prezzo e a ogni minuto dove le coperture frenano o accelerano. Sono zone da guardare, non livelli provati."
+      sotto="Livelli dal file dei livelli di OptionsDepth (un passo al minuto); ogni traccia di flip è un flip solo, interrotta quando nasce o muore. Lo sfondo è la mappa per intervalli, scala tagliata al 98° percentile."
+    >
+      <Esito q={ql} rotta="livelli">
+        {(d) => <GraficoLivelli d={d} f={f} sfondo={sfondo} scelte={s} massimo={massimo} onCursore={setCursore} />}
+      </Esito>
+    </Scheda>
+  );
+  if (integrato) return grafico;
+
   return (
     <>
       <div className="griglia tessere">
@@ -282,32 +316,7 @@ export function Livelli() {
       </div>
       <div className="griglia">
         {telefono && scala}
-        <Scheda
-          titolo="Il prezzo e i livelli della giornata"
-          fonti={['xray']}
-          larghezza={8}
-          comandi={comandi}
-          legenda={
-            <Legenda
-              voci={voci}
-              scala={sfondo && parole && s.sfondo !== 'nessuno' ? { massimo, segno: SCALA[s.sfondo], positivo: parole.pos, negativo: parole.neg, unita: 'unità di OptionsDepth, intensità relativa' } : undefined}
-            >
-              {sotto && <span className="nota">alle {oraDoppiaCorta(sotto.t)}</span>}
-            </Legenda>
-          }
-          breve={
-            <>
-              Il prezzo con i <Termine k="flip">flip</Termine> e i picchi di <Termine k="freno">freno</Termine> e{' '}
-              <Termine k="acceleratore">acceleratore</Termine>, minuto per minuto: dove il regime cambia rispetto al prezzo.
-            </>
-          }
-          semplice="La linea bianca è il prezzo (tratteggiata fuori dalla cassa, dove è ES meno la base). Le linee grigie tratteggiate sono i flip: oltre quei prezzi i market maker passano da frenare ad accelerare, o viceversa. I punti verdi sono il freno più forte, i rossi l’acceleratore più forte: più grande è il punto, più pesa. Lo sfondo, se lo scegli, mostra a ogni prezzo e a ogni minuto dove le coperture frenano o accelerano. Sono zone da guardare, non livelli provati."
-          sotto="Livelli dal file dei livelli di OptionsDepth (un passo al minuto); ogni traccia di flip è un flip solo, interrotta quando nasce o muore. Lo sfondo è la mappa per intervalli, scala tagliata al 98° percentile."
-        >
-          <Esito q={ql} rotta="livelli">
-            {(d) => <GraficoLivelli d={d} f={f} sfondo={sfondo} scelte={s} massimo={massimo} onCursore={setCursore} />}
-          </Esito>
-        </Scheda>
+        {grafico}
         {!telefono && scala}
       </div>
     </>

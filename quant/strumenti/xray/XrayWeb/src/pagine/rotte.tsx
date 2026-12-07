@@ -1,4 +1,4 @@
-// Le pagine e i gruppi della navigazione (5 novembre 2026: dieci pagine, Livelli e Nel tempo diventano
+// Le pagine e i gruppi della navigazione (5 novembre 2026: undici pagine, Livelli e Nel tempo diventano
 // "Livelli nel tempo"). Ogni pagina dice quali filtri usa: la barra del contesto spegne gli altri, con la
 // ragione scritta. Ogni gruppo porta la sua riserva: breve nella chip, intera nel piede.
 
@@ -18,6 +18,7 @@ import {
   type Icon,
 } from '@tabler/icons-react';
 import { Adesso } from './xray/Adesso';
+import { Es } from './xray/Es';
 import { PerStrike } from './xray/PerStrike';
 import { HeatMap } from './xray/HeatMap';
 import { Deriva } from './xray/Deriva';
@@ -131,6 +132,16 @@ export const PAGINE: Pagina[] = [
     spiega:
       'Il punto della situazione, scritto dall’agente quando glielo chiedi (“vedi ora”, “aggiorna la lettura”). Si aggiorna da solo appena l’agente ne scrive una nuova. Descrive, non dà segnali.',
     icona: IconNotes,
+  },
+  {
+    percorso: 'es',
+    titolo: 'ES',
+    gruppo: 'xray',
+    Componente: Es,
+    filtri: tutti,
+    breve: 'workspace ES: mappa, livelli, profilo e flussi',
+    spiega: 'Panoramica di ES con i dati SPX di OptionsDepth: mappa temporale GEX, scala dei prezzi, profilo gamma, regime e flussi. I dati mancanti si dichiarano; il grafico storico mostra la seduta archiviata, non un replay certificato.',
+    icona: IconChartCandle,
   },
   {
     percorso: 'adesso',

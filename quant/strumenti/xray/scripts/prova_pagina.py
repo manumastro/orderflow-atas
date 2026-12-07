@@ -38,10 +38,10 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
-PAGINE = ["adesso", "strike", "heatmap", "livelli", "deriva", "previsione"]
+PAGINE = ["es", "adesso", "strike", "heatmap", "livelli", "deriva", "previsione"]
 
 # quanti grafici si aspetta ogni pagina (canvas di ECharts con qualcosa disegnato)
-GRAFICI = {"adesso": 1, "strike": 1, "heatmap": 0, "livelli": 1, "deriva": 4, "previsione": 1}
+GRAFICI = {"es": 2, "adesso": 1, "strike": 1, "heatmap": 0, "livelli": 1, "deriva": 4, "previsione": 1}
 
 # i gruppi nuovi: la pagina, le rotte che usa, quanti grafici quando le rotte rispondono
 NUOVE = {
