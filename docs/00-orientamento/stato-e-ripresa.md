@@ -19,3 +19,7 @@ Quattro documenti sono ora nei capitoli 00 e 04, con rinvii dai percorsi precede
 ## Tab ES nativa
 
 Aggiunto il generatore non distruttivo e le fixture sintetiche. Nessun workspace locale letto, nessuna tab installata. [Procedura](../05-dashboard-es/tab-es-in-atas.md). Accettazione visiva su ATAS pendente.
+
+## Checkpoint Atlas/Trinity — 7 dicembre 2026
+
+Sorgenti pubblicati sul branch di revisione: generatore tab nativa con prove sintetiche, API candele M1 del bridge, Atlas ES e NQ, Trinity SPX/QQQ/NDX o NQ con limitazioni esplicite, navigazione primaria e vecchie rotte compatibili, test frontend e server; cataloghi, audit e istruzioni di area. Fonte: [specifica web](../05-dashboard-es/specifica-dashboard-es.md), [ATAS](../05-dashboard-es/tab-es-in-atas.md), [mappa codice](../04-manuale-tecnico/mappa-del-codice.md). CI aggiunta; il suo esito va verificato, nessun build locale o visuale qui. Il repository remoto non contiene il workspace reale. Non è stata fatta una revisione semantica esaustiva di ogni sorgente. Consolidare le prove sul PC con dati veri, non inventare disponibilità di SPY o VEX storico NQ.

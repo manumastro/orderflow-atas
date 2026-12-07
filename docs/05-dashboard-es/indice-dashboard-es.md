@@ -2,7 +2,7 @@
 
 > [AGENTS.md](../../AGENTS.md) › [Documentazione](../indice-docs.md) › **Dashboard ES e X-Ray**
 
-- [Specifica dashboard ES](specifica-dashboard-es.md)
+- [Specifica Atlas e Trinity](specifica-dashboard-es.md)
 - [Fonte e semantica dei dati](../../quant/metodo/x-ray-in-vivo.md)
 - [Come leggere le opzioni dal vivo](../../quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md)
 - [Opzioni in ATAS](../../quant/metodo/le-opzioni-in-atas.md)

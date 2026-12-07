@@ -30,3 +30,8 @@
 - [le-regole-dei-livelli](../../.claude/rules/le-regole-dei-livelli.md)
 
 - [Agenti](../../.claude/agents/), [skill](../../.claude/skills/), [hook](../../.claude/hooks/)
+
+## Cataloghi completi
+
+- [mappa del codice](mappa-del-codice.md)
+- [mappa agenti e skill](mappa-agenti-e-skill.md)

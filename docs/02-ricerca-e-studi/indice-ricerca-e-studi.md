@@ -39,3 +39,10 @@
 
 - [Corso e fonti Fabio](../../fabio_course/mappa-delle-fonti.md) — fonte di idee, non metodo autoritativo.
 - [Conoscenza prop](../../prop/) — non autorizza esecuzione.
+
+## Cataloghi completi
+
+- [catalogo ricerca storica](catalogo-ricerca-storica.md)
+- [catalogo paper](catalogo-paper.md)
+- [catalogo studi quantitativi](catalogo-studi-quantitativi.md)
+- [catalogo rapporti globali](catalogo-rapporti-globali.md)

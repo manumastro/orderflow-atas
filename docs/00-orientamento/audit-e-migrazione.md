@@ -38,3 +38,7 @@ NativeXS: albero di 793 voci, radice AGENTS/CLAUDE/PLAN, capitoli numerati, regi
 | R5 | Revisione finale del repo | inventario riconciliato, controlli, deploy locale solo autorizzato, handoff |
 
 Non spostare in blocco `quant/`, `studio/`, `FabioOrderFlow/` o `.claude/`: contengono percorsi runtime, comandi e contratti. Prima cercare anche riferimenti in C#, Python, TS, shell, JSON e istruzioni agenti. Una vista documentale ordinata è il primo passo, non la migrazione fisica completa.
+
+## Secondo lotto — 7 dicembre
+
+Cataloghi completi delle pagine di ricerca storica, paper, studi e rapporti; mappa dei sorgenti e delle skill; istruzioni AGENTS di area per agenti non Claude; audit automatico e CI. Scelta implementativa: non rinominare file di dati, rapporti per fase, schede di studio o progetti con dipendenze runtime. Gli archivi e l'API ATAS importata restano separati. Non equivale a revisione semantica di ogni sorgente. Gli spostamenti ulteriori sono condizionati all'audit dei consumatori e a un beneficio concreto.

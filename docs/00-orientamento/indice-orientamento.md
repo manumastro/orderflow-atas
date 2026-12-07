@@ -13,3 +13,5 @@
 
 - [Mappa di migrazione](mappa-migrazione.md) — trasferimenti e compatibilità.
 - [Stato storico dell'11 ottobre](stato-storico-2026-10-11.md) — non operativo.
+
+- [Audit automatico del repository](audit-automatico.md)

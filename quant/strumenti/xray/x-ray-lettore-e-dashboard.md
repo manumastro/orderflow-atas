@@ -1,5 +1,7 @@
 # X-Ray: Il Lettore, La Pagina E La Gestione
 
+> Aggiornamento 7 dicembre 2026: il web è organizzato in Atlas e Trinity, vedi [specifica corrente](../../../docs/05-dashboard-es/specifica-dashboard-es.md). La tab nativa ES è distinta. I contratti API e la cronaca sottostante restano, salvo i nuovi endpoint e la navigazione descritti nella specifica.
+
 **30 ottobre 2026; la pagina dal 2 novembre.** I dati di Options X-Ray arrivano dalla cache cifrata
 di ATAS X. Lo strumento ha tre parti, ciascuna con un solo compito:
 

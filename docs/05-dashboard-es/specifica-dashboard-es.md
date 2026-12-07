@@ -1,31 +1,33 @@
-# Specifica dashboard ES
+# Specifica Atlas e Trinity — XrayWeb
 
-> [AGENTS.md](../../AGENTS.md) › [Documentazione](../indice-docs.md) › [Indice](indice-dashboard-es.md) › **Specifica dashboard ES**
+> [AGENTS.md](../../AGENTS.md) › [Documentazione](../indice-docs.md) › [Dashboard ES](indice-dashboard-es.md) › **Specifiche web**
 
-## Obiettivo
+## Obiettivo e separazione
 
-Workspace unico, scuro e leggibile, ispirato alla densità e gerarchia dei terminali come Skylit, senza affermare di riprodurne i motori o i dati. ES è il prezzo visualizzato, SPX/OptionsDepth la fonte delle opzioni. Riutilizzare server, cache, API, componenti, palette semantiche e controlli globali (giorno, istante, ES/SPX, live). Non introdurre feed o formule nuove.
+Il mandato del 7 dicembre 2026 richiede due prodotti: [tab ES nativa in ATAS X](tab-es-in-atas.md) e XrayWeb come terminale di contesto con due workspace principali, Atlas e Trinity. Riferimento funzionale (non replica dei modelli, dati o software commerciali): [Atlas field guide](https://www.skylit.ai/docs/guides/atlas), [Heatseeker/Trinity](https://www.skylit.ai/docs/guides/heatseeker), consultati il 7 dicembre 2026. Non acquisire API Skylit, dark pool, flow premium per trade, classificazioni proprietary o SPY inesistenti nelle fonti del progetto.
 
-## Prima implementazione
+## Atlas
 
-Nuova rotta `#/es` nel gruppo SPX · X-Ray: le sei tessere di Adesso (prezzo, regime, flip, meteo, muri, pressione), grafico temporale con overlay GEX per strike 0DTE predefinito e controlli esistenti, scala dei prezzi e scadenze accanto, profilo gamma e flusso per gruppo sotto. Le pagine Per strike, Heat map, Livelli nel tempo, Deriva e Previsione restano raggiungibili dalla stessa navigazione. I dati sono richiesti dalle rotte esistenti; il frontend non calcola una nuova esposizione. La mappa assente o in aggiornamento è indicata, non scambiata per gamma zero. L'overview mantiene una sola scala dei prezzi e un solo set di tessere.
+- `#/atlas` (ES): candele OHLCV reali M1 chiuse da ATAS sul grafico centrale quando disponibili; livelli storici, flip, picchi e heatmap GEX 0DTE per default; selettori gamma, charm, GEX/VEX, scadenze, ampiezza, intervallo, zoom. Il profilo gamma, scala prezzi, regime, volatilità, pressione e flusso per gruppo riusano le viste originali. Se manca il bridge o la base, il riferimento X-Ray è una linea dichiarata, non candela sintetica. Se si sceglie SPX, non mostrare candele ES come SPX.
+- `#/atlas-nq`: prezzo reale M1 NQ con zero gamma, muri temporali e GEX aggregata 0DTE/tutte della catena CME; senza storico GEX, solo candele; senza candele, riferimento GEX dichiarato. I profili NQ, QQQ e NDX correnti sono approfondimenti separati, non proiettati nel passato.
+- Le candele arrivano da `/api/atlas/candele?radice=ES&giorno=AAAA-MM-GG` attraverso il bridge esistente; solo GET, un chart M1 del contratto identificato (non continuo), scarta ultima barra potenzialmente aperta, valori non validi, tempi fuori seduta. Contratto, orario, stato e troncamento dichiarati; cache 12 secondi. Nessun accesso diretto del browser alla porta 8787.
+- I prezzi delle opzioni SPX vengono convertiti con la base ES-SPX esistente, non sono il prezzo scambiato. L'asse mostra l'intera seduta disponibile, non un replay point-in-time certificato. La base giornaliera può usare informazioni successive all'istante: mai usare questa vista per backtest.
 
-## Contratti da preservare
+## Trinity
 
-- `gex__mm_*` posizioni stimate per strike; `observed__gamma` superficie rispetto al prezzo; DEX per gruppo è un flusso, non posizione. Hedge Pressure: verso e unità ignoti finché non verificati. Non mescolare scale o fonti.
-- Il prezzo fuori cassa è dichiarato; conversione ES/SPX usa la base esistente; mostrare età, errori, assenza e riserve. Storico: il grafico temporale mostra la seduta archiviata e il cursore, non è un replay point-in-time certificato. Nessun uso per backtest senza prevenzione del look-ahead.
-- Nessun segnale, probabilità, indicazione di entrata o uscita non validati. Titoli stabili per lettura dell'agente, accessibilità anche senza colore. Colori esistenti, niente nuove dipendenze.
+`#/trinity`: tre board, SPX OptionsDepth (strike e gruppi di scadenze, unità OptionsDepth), QQQ Cboe e NDX Cboe (o NQ catena CME) in prezzi NQ, aggregazione selezionabile 0DTE/tutte, milioni USD per 1% di movimento, segno dealer supposto convenzione A. Le ultime due board non hanno la matrice per scadenza né lo storico per strike disponibile nel contratto API: mostrare solo l'aggregato effettivo, non fabbricare colonne. SPY non disponibile; nessuna normalizzazione incrociata o voto di allineamento validato. Orario, età, origine, conversione, livelli e assenze espliciti. Nello storico solo la board SPX può essere interrogata all'istante; le altre due dichiarano indisponibilità e non mostrano snapshot correnti.
 
-## Completamento successivo
+## Navigazione
 
-| Area | Prossimo lavoro | Fonte/criterio |
-|---|---|---|
-| Mappa | densità/contrasto, zoom, livello selezionato, prestazioni | ECharts esistente; test visuali con dati veri |
-| GEX/VEX/charm | selezione rapida per strike e scadenza, confronto senza mescolare unità | X-Ray e viste esistenti |
-| Regime e flusso | storico coerente con istante e disponibilità; DEX e pressione separati | API e note di provenienza |
-| Contesto ES | volatilità, expected move, COT/macro e order flow come contesto distinto | fonti già autorizzate; niente dati inventati |
-| Replay | verificare cutoff e assenza di look-ahead su ogni query | fixture con futuro deliberato; confronto minuto per minuto |
+Due workspace top-level; Lettura, Volatilità e Fonti nel menu Strumenti, approfondimenti nei rispettivi gruppi. Rotte `adesso`, `strike`, `heatmap`, `livelli`, `deriva`, `previsione`, `nq`, `volatilita`, `lettura`, `fonti` restano stabili; `es` → `atlas`, `tempo` → `livelli`. Non perdere link agentici. Il cambio di filtri non mostra dati di una chiave precedente come attuali.
 
-## Gate di accettazione
+## Dati e limiti
 
-`npm run build`, `npm test`, `npm run lint`; browser 1600×900, 1200×1920 verticale, 390×844; grafico principale leggibile nella prima schermata; nessun overflow orizzontale, duplicazione KPI o errore non gestito; confronto numerico con Adesso e Livelli per lo stesso giorno/istante, ES/SPX; test mappa assente e cambio filtri, dati obsoleti, storico e live. Eseguire `prova_pagina.py` con server XrayLive e dati locali. Prima di dichiarare completato verificare anche la leggibilità a occhio; nessun deploy implicito.
+GEX è esposizione gamma stimata, DEX per gruppo è flusso cumulato, VEX è vanna sperimentale, Hedge Pressure ha verso/unità non dichiarati se non verificati. Non mescolare unità o segni. La tab ATAS e il web sono descrittivi e non producono segnali, ordini o previsioni direzionali validate. Il progetto preserva gli esiti negativi e i gate quantitativi.
+
+## Verifiche di accettazione
+
+1. `dotnet test quant/strumenti/xray/XrayLive.Test -c Release`: candele valide, rifiuto chart ambiguo, cambio contratto, truncation, cache.
+2. In XrayWeb: `npm ci`, `npm run build`, `npm test`, `npm run lint`; test candele reali da fixture, assenza mappa, tre board, storico senza snapshot futuri, regressioni dei vecchi percorsi.
+3. `python quant/strumenti/xray/scripts/prova_pagina.py` con server XrayLive e dati locali. Browser desktop 1600×900, 1200×1920 verticale e 390×844 mobile; controllare zoom, assenze, fonti, cambi filtro, tempo e corrispondenza prezzi/strike. La prova reale e la resa candlestick ECharts sono da validare sul PC.
+4. Per ATAS: procedura tab nativa, confronto con il chart esistente, no workspace sovrascritti. Le fixture non dimostrano licenza o disponibilità effettiva dei singoli indicatori.

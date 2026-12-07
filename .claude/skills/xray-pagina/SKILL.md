@@ -5,6 +5,8 @@ description: "La pagina locale di X-Ray e delle fonti (quant/strumenti/xray/Xray
 
 # La Pagina Di X-Ray: XrayWeb
 
+> Aggiornamento 7 dicembre 2026: le [specifiche Atlas/Trinity](../../../docs/05-dashboard-es/specifica-dashboard-es.md) governano navigazione e nuove viste. La tab nativa è separata. Le descrizioni precedenti delle dieci/undici pagine e dei cinque gruppi sono storiche; preservare le vecchie rotte, non ripristinare quella navigazione.
+
 La pagina disegna, **non calcola**: i numeri arrivano gia' pronti dal server `XrayLive --serve`
 (porta 8790, C#). Il significato dei dati sta in `quant/metodo/x-ray-in-vivo.md`, lo strumento in
 `quant/strumenti/xray/x-ray-lettore-e-dashboard.md`. Il server serve `XrayWeb/dist`.
