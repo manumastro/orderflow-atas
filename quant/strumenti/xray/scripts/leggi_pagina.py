@@ -39,7 +39,7 @@ NY = ZoneInfo("America/New_York")
 # le pagine della lettura dal vivo, nell'ordine di come-si-leggono-le-opzioni-dal-vivo.md
 LETTURA = ["fonti", "volatilita", "nq", "adesso", "livelli"]
 # le undici pagine (5 novembre 2026); `tempo` resta come nome e la pagina lo rimanda a livelli
-TUTTE = ["lettura", "atlas", "trinity", "adesso", "strike", "heatmap", "livelli", "deriva", "previsione", "volatilita", "nq", "fonti"]
+TUTTE = ["lettura", "atlas", "atlas-nq", "trinity", "adesso", "strike", "heatmap", "livelli", "deriva", "previsione", "volatilita", "nq", "fonti"]
 RIMANDI = {"tempo": "livelli", "es": "atlas"}
 TITOLI = {"lettura": "Lettura", "fonti": "Fonti", "volatilita": "Volatilita'", "nq": "NQ · QQQ",
           "atlas": "Atlas > ES", "trinity": "Trinity", "adesso": "SPX · X-Ray > Adesso", "livelli": "SPX · X-Ray > Livelli nel tempo", "strike": "SPX · X-Ray > Per strike",

@@ -121,7 +121,7 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
   const [s, setS] = useScelte<Scelte>(integrato ? 'es-livelli' : 'livelli', { sfondo: integrato ? 'gex' : 'nessuno', scadenza: '0dte', passo: '5', ampiezza: '1.5' });
   const ql = useMisura<RispostaLivelli>('livelli', { giorno: f.giorno, passo: 1 }, f.vivo, f.pronto);
   const qc = useMisura<RispostaCandeleAtlas>('atlas/candele', { radice: 'ES', giorno: f.giorno }, f.vivo, f.pronto && integrato && f.es);
-  const candele = integrato && f.es && !qc.isPlaceholderData && qc.data?.giorno === f.giorno && !qc.data.troncato
+  const candele = integrato && f.es && !qc.isPlaceholderData && qc.data && qc.data.giorno === f.giorno && !qc.data.troncato
     ? qc.data.candele : undefined;
   const qa = useMisura<RispostaAdesso>('adesso', f.parametri, f.vivo, f.pronto);
   const conMappa = s.sfondo === 'gamma' || s.sfondo === 'charm';
@@ -138,7 +138,9 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
     f.pronto && (s.sfondo === 'gex' || s.sfondo === 'vex'),
   );
   const qSfondo = s.sfondo === 'gex' || s.sfondo === 'vex' ? qs : qp;
-  const sfondo = s.sfondo === 'nessuno' || (integrato && qSfondo.isPlaceholderData) ? null : (qSfondo.data ?? null);
+  const rispostaSfondo = qSfondo.data;
+  const sfondo = s.sfondo === 'nessuno' || qSfondo.isPlaceholderData || !rispostaSfondo?.tempi.length ||
+    !rispostaSfondo.valori.some(r => r.some(v => v != null && Number.isFinite(v))) ? null : rispostaSfondo;
 
   // il cursore: l'istante sotto il mouse, per i valori della legenda
   const [cursore, setCursore] = useState<number | null>(null);
@@ -166,8 +168,8 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
   };
   const valore = (x: number | null, cifre = 0) => (x == null ? null : num(P(x), cifre));
   const voci: Voce[] = [
-    { colore: C.prezzo, testo: `prezzo ${f.unita}`, valore: valore(leg.prezzo, 2) },
-    { colore: C.prezzo, testo: 'fuori cassa: ES − base', tratto: 'dashed' },
+    { colore: C.prezzo, testo: `riferimento X-Ray ${f.unita}`, valore: valore(leg.prezzo, 2) },
+    ...(candele?.length ? [] : [{ colore: C.prezzo, testo: 'fuori cassa: ES − base', tratto: 'dashed' as const }]),
     { colore: C.flip, testo: 'flip', tratto: 'dashed', valore: valore(leg.flip) },
     { colore: C.freno, testo: 'freno più forte', forma: 'punto', valore: valore(leg.freno) },
     { colore: C.acceleratore, testo: 'acceleratore più forte', forma: 'punto', valore: valore(leg.acc) },
@@ -268,7 +270,7 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
             : !f.es ? 'Prezzo SPX di riferimento (non candele ES)' : qc.isFetching ? 'Candele ATAS in arrivo' : 'Candele ATAS non disponibili: linea di riferimento X-Ray'}</span>}
           {integrato && s.sfondo === 'vex' && <span className="nota">VEX sperimentale · scala distinta</span>}
               {integrato && s.sfondo !== 'nessuno' && !sfondo && (
-                <span className="nota" role="status">{qSfondo.isError ? 'Mappa non disponibile' : 'Mappa in aggiornamento'}</span>
+                <span className="nota" role="status">{qSfondo.isError ? 'Mappa non disponibile' : qSfondo.isFetching ? 'Mappa in aggiornamento' : 'Nessun dato per lo sfondo'}</span>
               )}
         </Legenda>
       }
@@ -278,7 +280,7 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
           <Termine k="acceleratore">acceleratore</Termine>, minuto per minuto: dove il regime cambia rispetto al prezzo.
         </>
       }
-      semplice="La linea bianca è il prezzo (tratteggiata fuori dalla cassa, dove è ES meno la base). Le linee grigie tratteggiate sono i flip: oltre quei prezzi i market maker passano da frenare ad accelerare, o viceversa. I punti verdi sono il freno più forte, i rossi l’acceleratore più forte: più grande è il punto, più pesa. Lo sfondo, se lo scegli, mostra a ogni prezzo e a ogni minuto dove le coperture frenano o accelerano. Sono zone da guardare, non livelli provati."
+      semplice="Se disponibili, le candele sono barre ES reali chiuse da ATAS. Altrimenti la linea bianca è il riferimento X-Ray (tratteggiata fuori dalla cassa, dove è ES meno la base). Le linee grigie tratteggiate sono i flip: oltre quei prezzi i market maker passano da frenare ad accelerare, o viceversa. I punti verdi sono il freno più forte, i rossi l’acceleratore più forte: più grande è il punto, più pesa. Lo sfondo, se lo scegli, mostra a ogni prezzo e a ogni minuto dove le coperture frenano o accelerano. Sono zone da guardare, non livelli provati."
       sotto="Livelli dal file dei livelli di OptionsDepth (un passo al minuto); ogni traccia di flip è un flip solo, interrotta quando nasce o muore. Lo sfondo è la mappa per intervalli, scala tagliata al 98° percentile."
     >
       <Esito q={ql} rotta="livelli">
@@ -423,6 +425,11 @@ function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore, candele }: P
         const margine = Math.max(5, (hi - lo) * 0.04);
         basso = lo - margine;
         alto = hi + margine;
+      }
+      if (!Number.isFinite(basso) || !Number.isFinite(alto)) {
+        if (!candele?.length) return null;
+        basso = Math.min(...candele.map(c => c.low));
+        alto = Math.max(...candele.map(c => c.high));
       }
       if (candele?.length) {
         basso = Math.min(basso, ...candele.map(c => c.low));

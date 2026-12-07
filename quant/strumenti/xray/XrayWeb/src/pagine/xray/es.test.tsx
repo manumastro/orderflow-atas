@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
+import { grafici } from '../../test/preparazione';
 import { rendi, serverFinto } from '../../test/strumenti';
 import { Es } from './Es';
 import adesso from '../../api/esempi/xray-adesso.json';
@@ -21,5 +22,17 @@ describe('Workspace ES', () => {
     expect(screen.getByRole('region', { name: 'Chi ha comprato delta oggi' })).toBeInTheDocument();
     await waitFor(() => expect(chiamate.some((c) => c.includes('/api/intervalli-strike') && c.includes('0dte'))).toBe(true));
     await waitFor(() => expect(within(mappa).getByText('Mappa non disponibile')).toBeInTheDocument());
+  });
+  it('disegna candele OHLC effettive del giorno e non una linea inventata', async () => {
+    const ts = livelli.tempi[0]!;
+    serverFinto({ '/api/adesso': adesso, '/api/livelli': livelli, '/api/flusso': flusso,
+      '/api/quattro-domande': quattro,
+      '/api/atlas/candele': { radice: 'ES', giorno: '2026-10-30', contratto: 'ESZ6', fonte: 'ATAS', quando: ts,
+        troncato: false, errore: null, candele: [{ ts, open: 7600, high: 7602, low: 7599, close: 7601, volume: 5 }] } });
+    rendi(<Es />, '/atlas?giorno=2026-10-30');
+    await waitFor(() => {
+      const serie = grafici.flatMap(g => g.opzioni.flatMap(o => (o as { series?: { type: string; data?: unknown[] }[] }).series ?? []));
+      expect(serie.find(x => x.type === 'candlestick')?.data).toEqual([[ts, 7600, 7601, 7599, 7602]]);
+    });
   });
 });

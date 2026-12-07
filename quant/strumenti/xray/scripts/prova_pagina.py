@@ -318,7 +318,7 @@ def main() -> int:
 
         # la larghezza di un telefono: niente scorrimento orizzontale della pagina
         pagina.set_viewport_size({"width": 390, "height": 900})
-        for nome in ("lettura", *PAGINE, "trinity", "volatilita", "nq", "fonti"):
+        for nome in ("lettura", *PAGINE, "atlas-nq", "trinity", "volatilita", "nq", "fonti"):
             apri(nome)
             largo = pagina.evaluate("document.documentElement.scrollWidth")
             p.ok(largo <= 392, f"telefono, {nome}: larghezza della pagina {largo}px (schermo 390)")

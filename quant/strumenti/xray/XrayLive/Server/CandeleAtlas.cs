@@ -4,9 +4,9 @@ using System.Text.Json;
 namespace XrayLive.Server;
 
 /// <summary>Solo candele M1 del contratto registrato in ATAS. Nessuna serie sintetica, nessun feed nuovo.</summary>
-internal sealed class CandeleAtlas(string bridge)
+internal sealed class CandeleAtlas(string bridge, HttpMessageHandler? handler = null)
 {
-    private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(8) };
+    private readonly HttpClient _http = new(handler ?? new HttpClientHandler()) { Timeout = TimeSpan.FromSeconds(8) };
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly Dictionary<(string radice, string giorno), (DateTime quando, Risposta risposta)> _cache = new();
     public sealed record Candela(long Ts, double Open, double High, double Low, double Close, double Volume);
@@ -34,6 +34,7 @@ internal sealed class CandeleAtlas(string bridge)
         string? contratto = null;
         long adesso = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         Risposta Vuota(string motivo) => new(radice, giorno, contratto, "ATAS Data Bridge M1", adesso, false, motivo, []);
+        if (radice is not ("ES" or "NQ")) return Vuota("Radice non supportata");
         if (!DateTime.TryParseExact(giorno, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d))
             return Vuota("Giorno non valido");
         static long Ms(DateTime x) => new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(
@@ -45,7 +46,7 @@ internal sealed class CandeleAtlas(string bridge)
             var candidati = charts.RootElement.GetProperty("charts").EnumerateArray().Where(c =>
                 c.GetProperty("timeFrame").GetString() == "M1" &&
                 c.GetProperty("instrument").GetString() is { } s &&
-                s.StartsWith(radice, StringComparison.Ordinal) && s.Length > radice.Length).ToArray();
+                System.Text.RegularExpressions.Regex.IsMatch(s, "^" + radice + "[FGHJKMNQUVXZ][0-9]{1,4}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant)).ToArray();
             if (candidati.Length != 1)
                 return Vuota(candidati.Length == 0 ? "Nessun chart del contratto M1 sul bridge" :
                     "Più chart M1: identificare un solo contratto sul bridge");

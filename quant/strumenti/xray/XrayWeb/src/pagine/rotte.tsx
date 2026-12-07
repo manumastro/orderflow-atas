@@ -20,6 +20,7 @@ import {
 import { Adesso } from './xray/Adesso';
 import { Es } from './xray/Es';
 import { Trinity } from './trinity/Trinity';
+import { AtlasNq } from './atlas/AtlasNq';
 import { PerStrike } from './xray/PerStrike';
 import { HeatMap } from './xray/HeatMap';
 import { Deriva } from './xray/Deriva';
@@ -86,8 +87,8 @@ export const GRUPPI: Gruppo[] = [
     icona: IconChartHistogram,
     breve: 'Atlas',
     riserva:
-      'Stima di OptionsDepth su SPX (dati Cboe con il tipo di partecipante), letta dalla cache di ATAS: non è NQ, non è una misura, e nessun livello è provato come supporto o resistenza. Prezzi in ES come sul chart di ATAS (SPX più la base ES-SPX); in SPX con il filtro Prezzi. Orari di New York.',
-    riservaBreve: 'stima OptionsDepth · non provato',
+      'Candele M1 da ATAS quando disponibili. ES: stima OptionsDepth su SPX, prezzi convertiti con la base ES−SPX; NQ: GEX della catena CME con segno supposto. Nessun livello è provato; orari New York.',
+    riservaBreve: 'fonti dichiarate · livelli non provati',
   },
   {
     id: 'volatilita',
@@ -106,7 +107,7 @@ export const GRUPPI: Gruppo[] = [
     icona: IconChartCandle,
     breve: 'Trinity',
     riserva:
-      'GEX di NQ da tre fonti, tutte in prezzi di NQ e nella convenzione A (dealer lunghi call, corti put): è un’ipotesi sul segno, non una misura. Le scale sono diverse: si confrontano forma, segno e livelli. Nessun livello è provato.',
+      'SPX: stima OptionsDepth in prezzi SPX. QQQ e NDX/NQ: GEX ricostruita in prezzi NQ, convenzione A (segno supposto). Le unità e gli orari differiscono, nessuna equivalenza né allineamento validato. Le board NQ, QQQ e NDX sono solo l’ultimo dato.',
     riservaBreve: 'fonti e unità distinte · non provato',
   },
   {
@@ -143,6 +144,16 @@ export const PAGINE: Pagina[] = [
     filtri: tutti,
     breve: 'candele ES, mappa, livelli, profilo e flussi',
     spiega: 'Panoramica di ES con i dati SPX di OptionsDepth: mappa temporale GEX, scala dei prezzi, profilo gamma, regime e flussi. I dati mancanti si dichiarano; il grafico storico mostra la seduta archiviata, non un replay certificato.',
+    icona: IconChartCandle,
+  },
+  {
+    percorso: 'atlas-nq',
+    titolo: 'Atlas NQ',
+    gruppo: 'xray',
+    Componente: AtlasNq,
+    filtri: { giorno: true, istante: false, prezzi: false },
+    breve: 'candele NQ con zero gamma e muri storici CME',
+    spiega: 'Candele reali M1 del contratto NQ da ATAS e livelli temporali della catena CME. Il segno dei dealer è supposto; non è un replay certificato.',
     icona: IconChartCandle,
   },
   {
