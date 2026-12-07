@@ -38,10 +38,10 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
-PAGINE = ["adesso", "strike", "heatmap", "livelli", "deriva", "previsione"]
+PAGINE = ["atlas", "adesso", "strike", "heatmap", "livelli", "deriva", "previsione"]
 
 # quanti grafici si aspetta ogni pagina (canvas di ECharts con qualcosa disegnato)
-GRAFICI = {"adesso": 1, "strike": 1, "heatmap": 0, "livelli": 1, "deriva": 4, "previsione": 1}
+GRAFICI = {"atlas": 2, "adesso": 1, "strike": 1, "heatmap": 0, "livelli": 1, "deriva": 4, "previsione": 1}
 
 # i gruppi nuovi: la pagina, le rotte che usa, quanti grafici quando le rotte rispondono
 NUOVE = {
@@ -50,7 +50,7 @@ NUOVE = {
     "fonti": (["fonti"], 0),
     "lettura": (["lettura"], 0),
 }
-ROTTE_NUOVE = ("/api/fonti", "/api/vol/", "/api/nq/", "/api/lettura")
+ROTTE_NUOVE = ("/api/atlas/", "/api/fonti", "/api/vol/", "/api/nq/", "/api/lettura")
 
 DISEGNATI = """
 () => [...document.querySelectorAll('.grafico')].map((g) => {
@@ -195,7 +195,7 @@ def main() -> int:
         print("\n== la testata")
         apri("adesso")
         gruppi = pagina.locator("nav.gruppi a").all_inner_texts()
-        p.ok(gruppi == ["Lettura", "SPX · X-Ray", "Volatilità", "NQ · QQQ", "Fonti"], f"cinque gruppi, la Lettura per prima: {gruppi}")
+        p.ok(gruppi == ["Atlas", "Trinity"], f"due workspace principali: {gruppi}")
         voci = pagina.locator("nav.voci a").all_inner_texts()
         p.ok(voci == ["Adesso", "Per strike", "Heat map", "Livelli nel tempo", "Deriva", "Previsione"], f"le sei pagine di X-Ray: {voci}")
 
@@ -318,7 +318,7 @@ def main() -> int:
 
         # la larghezza di un telefono: niente scorrimento orizzontale della pagina
         pagina.set_viewport_size({"width": 390, "height": 900})
-        for nome in ("lettura", *PAGINE, "volatilita", "nq", "fonti"):
+        for nome in ("lettura", *PAGINE, "atlas-nq", "trinity", "volatilita", "nq", "fonti"):
             apri(nome)
             largo = pagina.evaluate("document.documentElement.scrollWidth")
             p.ok(largo <= 392, f"telefono, {nome}: larghezza della pagina {largo}px (schermo 390)")

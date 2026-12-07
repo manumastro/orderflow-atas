@@ -4,7 +4,7 @@
 // le prove contano i pixel disegnati.
 
 import * as echarts from 'echarts/core';
-import { BarChart, CustomChart, LineChart, ScatterChart } from 'echarts/charts';
+import { BarChart, CandlestickChart, CustomChart, LineChart, ScatterChart } from 'echarts/charts';
 import {
   AxisPointerComponent,
   DataZoomInsideComponent,
@@ -17,7 +17,7 @@ import {
 } from 'echarts/components';
 import { CanvasRenderer } from 'echarts/renderers';
 import type { ComposeOption, EChartsType } from 'echarts/core';
-import type { BarSeriesOption, CustomSeriesOption, LineSeriesOption, ScatterSeriesOption } from 'echarts/charts';
+import type { BarSeriesOption, CandlestickSeriesOption, CustomSeriesOption, LineSeriesOption, ScatterSeriesOption } from 'echarts/charts';
 import type {
   DataZoomComponentOption,
   GridComponentOption,
@@ -29,6 +29,7 @@ import type {
 
 echarts.use([
   BarChart,
+  CandlestickChart,
   CustomChart,
   LineChart,
   ScatterChart,
@@ -46,6 +47,7 @@ echarts.use([
 /** Le opzioni di un grafico, con i soli tipi dei moduli caricati. */
 export type Opzioni = ComposeOption<
   | BarSeriesOption
+  | CandlestickSeriesOption
   | CustomSeriesOption
   | LineSeriesOption
   | ScatterSeriesOption

@@ -4,10 +4,10 @@
 // Sul telefono (44 px) il marchio e' solo l'icona, i gruppi spariscono (restano nel DOM) e "Adesso ▾"
 // apre tutte le pagine.
 
-import { SegmentedControl } from '@mantine/core';
+import { Menu, SegmentedControl } from '@mantine/core';
 import { IconRadar } from '@tabler/icons-react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { GRUPPI, MARCHIO, PAGINE, type Pagina } from '../pagine/rotte';
+import { GRUPPI, MARCHIO, PAGINE, WORKSPACE_IDS, type Pagina } from '../pagine/rotte';
 import { useSpiegazioni, type Spiegazioni } from '../stato/spiegazioni';
 import { MenuGruppo, PagineTelefono } from './MenuPagine';
 import { Orologio } from './Orologio';
@@ -36,13 +36,13 @@ export function BarraAlta({ pagina }: { pagina: Pagina | undefined }) {
   const gruppo = pagina?.gruppo ?? 'xray';
   return (
     <div className="barra-alta">
-      <Link to={{ pathname: '/adesso', search }} className="marchio" aria-label={MARCHIO}>
+      <Link to={{ pathname: '/atlas', search }} className="marchio" aria-label={MARCHIO}>
         <IconRadar size={20} stroke={1.8} aria-hidden />
         <span className="marchio-nome">{MARCHIO}</span>
       </Link>
       <PagineTelefono pagina={pagina} />
       <nav className="gruppi" aria-label="Gruppi">
-        {GRUPPI.map((g) => {
+        {GRUPPI.filter(g => WORKSPACE_IDS.some(id => id === g.id)).map((g) => {
           const prima = PAGINE.find((p) => p.gruppo === g.id);
           if (!prima) return null;
           const attivo = g.id === gruppo;
@@ -61,6 +61,13 @@ export function BarraAlta({ pagina }: { pagina: Pagina | undefined }) {
           );
         })}
       </nav>
+      <Menu position="bottom-start" withinPortal>
+        <Menu.Target><button type="button" className="gruppo strumenti-menu" aria-label="Strumenti">Strumenti ▾</button></Menu.Target>
+        <Menu.Dropdown>
+          {PAGINE.filter(p => !WORKSPACE_IDS.some(id => id === p.gruppo)).map(p =>
+            <Menu.Item key={p.percorso} component={Link} to={{ pathname: `/${p.percorso}`, search }}>{p.titolo}</Menu.Item>)}
+        </Menu.Dropdown>
+      </Menu>
       <span className="barra-spazio" />
       <Orologio />
       <SaluteFonti />

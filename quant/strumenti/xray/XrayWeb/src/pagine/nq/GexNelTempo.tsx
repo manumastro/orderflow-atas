@@ -5,8 +5,8 @@
 // valore ("zero gamma 28.831"); sotto i 600 px i nomi vanno nella legenda.
 
 import { useCallback, useMemo, useState } from 'react';
-import type { BarSeriesOption, LineSeriesOption } from 'echarts';
-import type { PuntoGexTempo, RispostaGexTempo } from '../../api/tipi';
+import type { BarSeriesOption, CandlestickSeriesOption, LineSeriesOption } from 'echarts';
+import type { CandelaAtlas, PuntoGexTempo, RispostaGexTempo } from '../../api/tipi';
 import { auto, doppiaOra, num, oraDoppiaCorta } from '../../formato';
 import { C } from '../../tema/colori';
 import { Grafico, altezzaPx, type Altezza } from '../../componenti/Grafico';
@@ -73,10 +73,14 @@ function puntoAl(p: readonly PuntoGexTempo[], t: number | null): PuntoGexTempo |
   return migliore ?? p[0];
 }
 
-export function GexNelTempo({ d }: { d: RispostaGexTempo }) {
+export function GexNelTempo({ d, candele }: { d: RispostaGexTempo; candele?: CandelaAtlas[] | undefined }) {
   const [cursore, setCursore] = useState<number | null>(null);
   const p = d.punti;
-  const sc = useMemo(() => scalaNq(p), [p]);
+  const sc = useMemo(() => {
+    const base = scalaNq(p);
+    if (!candele?.length) return base;
+    return { min: Math.min(base.min, ...candele.map(c => c.low)), max: Math.max(base.max, ...candele.map(c => c.high)) };
+  }, [p, candele]);
 
   const opzioni = useCallback(
     (larghezza: number): Opzioni | null => {
@@ -89,7 +93,7 @@ export function GexNelTempo({ d }: { d: RispostaGexTempo }) {
       const alta = altezzaPx(ALTEZZA_GEX_TEMPO, finestra) - SOPRA - SOTTO - FASCIA - FRA;
       const visibili = LINEE.filter((l) => dentro(ultimo[l.campo]));
       const sposta = distanzia([ultimo.future ?? sc.min, ...visibili.map((l) => ultimo[l.campo] as number)], [sc.min, sc.max], alta);
-      const tempi = [p[0]!.ts, ultimo.ts] as const;
+      const tempi = [Math.min(p[0]!.ts, candele?.[0]?.ts ?? Infinity), Math.max(ultimo.ts, candele?.at(-1)?.ts ?? -Infinity)] as const;
 
       const prezzo: LineSeriesOption = {
         type: 'line',
@@ -102,6 +106,13 @@ export function GexNelTempo({ d }: { d: RispostaGexTempo }) {
         itemStyle: { color: C.prezzo },
         emphasis: { disabled: true },
         endLabel: { show: ultimo.future != null, ...cartellino(C.prezzo), formatter: num(ultimo.future, 2), offset: [0, sposta[0] ?? 0] },
+      };
+      const candlestick: CandlestickSeriesOption = {
+        type: 'candlestick', name: 'NQ M1 · ATAS', dimensions: ['tempo', 'open', 'close', 'low', 'high'],
+        encode: { x: 'tempo', y: ['open', 'close', 'low', 'high'] },
+        data: (candele ?? []).map(c => [c.ts, c.open, c.close, c.low, c.high]),
+        itemStyle: { color: C.freno, color0: C.acceleratore, borderColor: C.freno, borderColor0: C.acceleratore },
+        z: 5,
       };
       const livelli: LineSeriesOption[] = LINEE.map((l) => {
         const k = visibili.indexOf(l);
@@ -185,10 +196,10 @@ export function GexNelTempo({ d }: { d: RispostaGexTempo }) {
             );
           },
         }),
-        series: [prezzo, ...livelli, barre('totale', 'GEX totale', false), barre('totale0', 'GEX 0DTE', true)],
+        series: [candele?.length ? candlestick : prezzo, ...livelli, barre('totale', 'GEX totale', false), barre('totale0', 'GEX 0DTE', true)],
       };
     },
-    [p, sc],
+    [p, sc, candele],
   );
 
   if (p.length < 2) return <Vuoto>Ancora pochi minuti di GEX viva in questa giornata: il server ne scrive uno al minuto, a CME aperto.</Vuoto>;
@@ -204,7 +215,7 @@ export function GexNelTempo({ d }: { d: RispostaGexTempo }) {
       <Legenda voci={voci}>
         <span className="spento">{cursore == null ? `ultimo minuto ${oraDoppiaCorta(p.at(-1)!.ts)}` : oraDoppiaCorta(x.ts)} · ora di New York · GEX in M$ per 1%</span>
       </Legenda>
-      <Grafico opzioni={opzioni} altezza={ALTEZZA_GEX_TEMPO} etichetta="GEX viva di NQ nel tempo: prezzo, zero gamma, muri e GEX totale" onCursore={setCursore} />
+      <Grafico opzioni={opzioni} altezza={candele?.length ? 'alto' : ALTEZZA_GEX_TEMPO} etichetta="GEX viva di NQ nel tempo: prezzo, zero gamma, muri e GEX totale" onCursore={setCursore} />
     </>
   );
 }

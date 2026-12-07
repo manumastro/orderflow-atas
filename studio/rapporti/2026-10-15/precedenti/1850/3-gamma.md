@@ -139,7 +139,7 @@ del 16/10 di NQ (-3,7 punti in 19 minuti) e l'OI del 16/10 (l'OI di ieri non dov
 1. **Il regime, se vale la convenzione A.** GEX A negativa sui tre orizzonti; per la settimana nessun
    cambio di segno su +-4% (28.669-31.058); per tutte lo zero e' 1.037 punti sopra, circa tre volte la
    mossa attesa dello 0DTE. Per il modello la copertura andrebbe nel verso del movimento per tutta la
-   giornata ([`le-opzioni-in-atas.md`](../../../quant/metodo/le-opzioni-in-atas.md), "La GEX calcolata
+   giornata ([`le-opzioni-in-atas.md`](../../../../../quant/metodo/le-opzioni-in-atas.md), "La GEX calcolata
    da noi"). **Il segno resta un'ipotesi** [GPP]: VAPG trova la gamma dei market maker su SPX di solito
    positiva, GPP i dealer corti quasi ovunque sommando call e put.
 2. **Il "dove" regge alle due convenzioni, il "segno" no.** A e B mettono il peso negli stessi strike
@@ -168,7 +168,7 @@ del 16/10 di NQ (-3,7 punti in 19 minuti) e l'OI del 16/10 (l'OI di ieri non dov
 7. **I paper, come ipotesi.** BDLM: sui future S&P il momento dell'ultima mezz'ora (21:30-22:00 ora
    italiana) c'e' solo nei giorni di gamma netta negativa (6,63, t 4,78, contro 0,82, t 1,03); oggi e'
    "negativo" solo nella convenzione A; e' l'ipotesi B della scheda
-   [`opzioni-gamma-es`](../../../quant/studi/opzioni-gamma-es/1-idea.md), mai provata. BB: con gamma
+   [`opzioni-gamma-es`](../../../../../quant/studi/opzioni-gamma-es/1-idea.md), mai provata. BB: con gamma
    alta il giorno dopo si muove meno; VAPG: effetto mediano sulla volatilita' piccolo (-0,08 punti
    contro una variazione giornaliera di 4,5). GJ e BTW riguardano domani, terzo venerdi' (pinning,
    cioe' chiudere vicino a uno strike pesante; il movimento dalla chiusura del giovedi' all'apertura

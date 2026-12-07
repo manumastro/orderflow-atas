@@ -31,6 +31,10 @@ chiusura, e la gaussiana e' quella della sola cassa.
 **I big trades sono a 60** sull'M1 e sul range: *"the big trades guys are 60. The filter it's on
 60"* `[2 · 1:29:47]`. Prima erano a 50.
 
+## Tab ES Options (7 dicembre 2026)
+
+La tab richiesta ora è nativa ATAS, distinta da Atlas/Trinity web. Generarla con lo script nuovo in una copia, senza alterare la finestra esistente: [procedura e verifica](../../05-dashboard-es/tab-es-in-atas.md).
+
 ## La Finestra ES
 
 Dal 14 ottobre 2026 il workspace ha **una seconda finestra, ES**, con le stesse quattro tab nello

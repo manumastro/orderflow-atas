@@ -1,7 +1,7 @@
 # Indice Delle Procedure: Come Si Fa Una Analisi
 
-Le procedure attive, **nell'ordine in cui si usano**. Il contesto che le ha prodotte sta in
-[`../percorso-del-progetto.md`](../percorso-del-progetto.md).
+Indice delle procedure storiche e di supporto alla lettura dal vivo. Per le istruzioni attuali prevale [AGENTS.md](../../../AGENTS.md): dall'11 ottobre il corso è fonte di idee, non il metodo quantitativo; dal 16 ottobre le letture richieste sono descrittive, senza segnali. Il contesto che le ha prodotte sta in
+[`../percorso-del-progetto.md`](../../00-orientamento/percorso-del-progetto.md).
 
 Qui non ci sono conclusioni di mercato. Le analisi vere stanno in [`../giornate/`](../giornate/) e
 [`../sessioni/`](../sessioni/), e ogni procedura rimanda a quelle come esempio applicato.
@@ -34,9 +34,9 @@ promesse dei video sono state provate e **non reggono** sui nostri dati.
 
 ---
 
-## 0. Il Metodo Che Comanda
+## 0. Le Fonti Storiche Del Corso
 
-[**`i-tre-modelli-del-live-q1.md`**](i-tre-modelli-del-live-q1.md) — **la fonte operativa**,
+[**`i-tre-modelli-del-live-q1.md`**](i-tre-modelli-del-live-q1.md) — **la fonte storica del modello**,
 estratta dalle sei lezioni del live Q1, con il minuto citato riga per riga. Contiene la sequenza che
 Fabio esegue ogni volta, i **tre modelli** (balance/mean reverting, momentum, trend following) e la
 regola che sceglie quale sta girando, il vocabolario, come si marca un livello dai soli ordini
@@ -109,8 +109,8 @@ dice solo che poche sedute ci sono passate.**
 ### 2bis. Il quadro: le due sopra si leggono insieme
 
 [**`il-framing-e-il-cot-si-leggono-insieme.md`**](il-framing-e-il-cot-si-leggono-insieme.md) —
-**obbligatorio, e automatico.** Il risultato si scrive nel file della giornata fra `<!-- QUADRO -->`
-e `<!-- /QUADRO -->`, e `giro_orizzonte.py` lo stampa alla **sezione 4bis a ogni messaggio**.
+**Parte del quadro quando viene richiesta una lettura dal vivo.** Il risultato si scrive nel file della giornata fra `<!-- QUADRO -->`
+e `<!-- /QUADRO -->`, e `giro_orizzonte.py` lo stampa alla **sezione 4bis quando viene eseguito**.
 
 ### 3. I dati, dal bridge
 

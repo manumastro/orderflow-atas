@@ -1,4 +1,6 @@
-# orderflow-atas
+# orderflow-atas — istruzioni comuni
+
+AGENTS.md è la fonte comune per tutti gli agenti. CLAUDE.md è una copia byte-identica generata da `scripts/sync-agent-instructions.py`; non modificarla separatamente. Leggere prima [PLAN.md](PLAN.md), [indice documentale](docs/indice-docs.md), [stato e ripresa](docs/00-orientamento/stato-e-ripresa.md), [workflow](docs/00-orientamento/workflow-e-consegne.md) e [registro decisioni](docs/03-decisioni/registro-decisioni.md). Le regole sottostanti e quelle specifiche restano vincolanti; il piano corrente non cambia il metodo quantitativo.
 
 Questo file tiene **solo cio' che vale in ogni sessione**. Il resto sta nei documenti, e
 **una riga qui non basta mai per agire**: dice che c'e' un obbligo e dove sta scritto come si
@@ -14,8 +16,8 @@ Dall'11 ottobre 2026.
    Conte (`quant/metodo/fonti/`); le idee vengono dai paper. **Il corso di Fabio non comanda piu'**: e' una
    fonte di idee e un supporto, e un'osservazione del live diventa regola solo passando la pipeline.
 2. **Lo strumento e' NQ, e solo NQ; i dati vengono solo da ATAS.** Altri strumenti e altre fonti
-   si aggiungono su richiesta esplicita. **ES** dal 14 ottobre 2026, su richiesta, solo per lo
-   studio delle opzioni (gli indicatori X-Ray di ATAS disegnano solo su ES). **Macro e COT** da fonti
+   si aggiungono su richiesta esplicita. **ES** dal 14 ottobre 2026, su richiesta, per lo
+   studio delle opzioni (gli indicatori X-Ray di ATAS disegnano solo su ES). Dal 7 dicembre 2026, su richiesta, anche riorganizzazione e dashboard ES per presentare il contesto e i dati esistenti; non estende backtest o trading a ES. **Macro e COT** da fonti
    pubbliche (World Monitor, CFTC) dal 15 ottobre 2026, su richiesta, solo come **contesto** dello
    studio globale: mai in un backtest. **Le opzioni QQQ e NDX** dal file pubblico del Cboe, e VIX e VXN
    ufficiali da Yahoo, dal 2 novembre 2026 (e il prezzo di QQQ, dal 5 novembre), su richiesta, solo come
@@ -36,6 +38,10 @@ Dall'11 ottobre 2026.
 (la biblioteca), **studi** (le idee), **strumenti** (i programmi che portano dati e non sono il
 framework: il lettore di X-Ray), piu' **registro** e **dati**. Fra 2 e 3 vince 2: un'aggiunta
 del framework non cambia la metodologia, la completa e lo dice.
+
+## Workspace ES e terminale opzioni
+
+Dal 7 dicembre 2026 la tab ES si realizza nativamente in ATAS X e XrayWeb si organizza intorno ad Atlas e Trinity con i dati già autorizzati. Leggere [tab nativa](docs/05-dashboard-es/tab-es-in-atas.md) e [dashboard](docs/05-dashboard-es/indice-dashboard-es.md). Nessun accesso a nuovi feed, nessun ordine, nessun cambio del metodo quantitativo. Non sovrascrivere il workspace dell'utente; applicazione e verifica locale dopo il consolidamento.
 
 ## Gli Obblighi Del Metodo
 
@@ -99,7 +105,7 @@ stop; 16 ottobre 2026), e valgono gli obblighi della lettura discrezionale, tutt
   (21 ottobre 2026): rapporti, quadro, artifact e letture dal vivo si aprono con la parte in parole
   semplici, e il tecnico sta sotto. Come si scrive: `.claude/skills/studio-globale/modello-del-rapporto.md`.
 - **Ogni file di documentazione ha un nome descrittivo.** Niente `README.md`; l'ingresso e'
-  `da-dove-si-comincia.md`. L'unica cartella esclusa e' `docs/atas/`.
+  `docs/indice-docs.md`; `da-dove-si-comincia.md` resta la mappa storica. L'unica cartella esclusa e' `docs/atas/`. Seguire [le regole documentali](docs/00-orientamento/regole-documentazione.md), aggiornare PLAN/stato/decisioni ove pertinente e verificare `python -I scripts/check-docs.py`.
 - **Non accumulare output intermedi**: i file grezzi vanno nella scratchpad di sessione, e le prove
   sul mercato sintetico usano `QUANT_REGISTRO`, `QUANT_RISULTATI` e `QUANT_DATI` in una cartella
   temporanea, mai il registro vero.

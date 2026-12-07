@@ -5,6 +5,8 @@ description: "La pagina locale di X-Ray e delle fonti (quant/strumenti/xray/Xray
 
 # La Pagina Di X-Ray: XrayWeb
 
+> Aggiornamento 7 dicembre 2026: le [specifiche Atlas/Trinity](../../../docs/05-dashboard-es/specifica-dashboard-es.md) governano navigazione e nuove viste. La tab nativa è separata. Le descrizioni precedenti delle dieci/undici pagine e dei cinque gruppi sono storiche; preservare le vecchie rotte, non ripristinare quella navigazione.
+
 La pagina disegna, **non calcola**: i numeri arrivano gia' pronti dal server `XrayLive --serve`
 (porta 8790, C#). Il significato dei dati sta in `quant/metodo/x-ray-in-vivo.md`, lo strumento in
 `quant/strumenti/xray/x-ray-lettore-e-dashboard.md`. Il server serve `XrayWeb/dist`.
@@ -30,7 +32,7 @@ documento. Le regole che restano sono qui.
 
 - **La testata** (`header.testata`, ferma in alto, due righe, 88 px):
   - **la barra alta** (`BarraAlta`): il marchio (`MARCHIO` in `rotte.tsx`, "Opzioni dal vivo"), il menu dei
-    cinque gruppi (`nav.gruppi`; il gruppo X-Ray apre un mega-menu con le sei pagine), l'orologio di New York e
+    cinque gruppi (`nav.gruppi`; il gruppo X-Ray apre un mega-menu con le sette pagine), l'orologio di New York e
     d'Italia, lo stato delle quattro fonti (`SaluteFonti`: icona, stato, eta'), il comando **Impara | Veloce**;
   - **la barra del contesto** (`BarraContesto`): le pagine del gruppo come linguette (`nav.voci`) e la "i"
     della pagina, i comandi del tempo (`ComandiTempo`: giorno, istante, Dal vivo, Prezzi ES|SPX con la base
@@ -63,15 +65,19 @@ documento. Le regole che restano sono qui.
 - **La tessera** (`Tessera`): etichetta, valore, una riga; la fonte e' obbligatoria; il tono e' un pallino, mai
   il testo colorato; il tag ("non provato", "supposto", "sperimentale", "solo dal vivo") e' una pillola.
 
-Le dieci pagine, in `src/pagine/rotte.tsx`:
+Le undici pagine, in `src/pagine/rotte.tsx`:
 
 | gruppo | pagine (percorso) |
 |---|---|
 | Lettura | Lettura (`#/lettura`) |
-| SPX · X-Ray | Adesso (`#/adesso`), Per strike (`#/strike`), Heat map (`#/heatmap`), Livelli nel tempo (`#/livelli`; `#/tempo` rimanda qui), Deriva (`#/deriva`), Previsione (`#/previsione`) |
+| SPX · X-Ray | ES (`#/es`), Adesso (`#/adesso`), Per strike (`#/strike`), Heat map (`#/heatmap`), Livelli nel tempo (`#/livelli`; `#/tempo` rimanda qui), Deriva (`#/deriva`), Previsione (`#/previsione`) |
 | Volatilita' | Volatilita' (`#/volatilita`) |
 | NQ · QQQ | NQ · QQQ (`#/nq`) |
 | Fonti | Fonti (`#/fonti`) |
+
+## Workspace ES (7 dicembre 2026)
+
+Leggere la [specifica ES](../../../docs/05-dashboard-es/specifica-dashboard-es.md). La rotta `#/es` compone Adesso e il grafico Livelli integrato: GEX 0DTE come sfondo iniziale, unica scala, sei tessere, profilo e flusso sotto. Le viste originarie restano; nessun nuovo calcolo client. I dati mancanti e lo storico non certificato si dichiarano. Le prove visuali e live sono un gate, non implicite nel commit.
 
 ## Le Cartelle
 

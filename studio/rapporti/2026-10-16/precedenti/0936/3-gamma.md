@@ -73,7 +73,7 @@ put wall; il call wall di tutte passa da 30.000 a 30.250. **Ma la completezza no
 1. **Il regime, se vale A**: misto. Lo 0DTE e' positivo e il prezzo gli sta 25,5 punti sopra lo zero;
    tutte e settimana sono negative, con gli zeri 30-70 punti sopra. I tre zeri stanno fra 30.135 e
    30.231, dentro un decimo della mossa attesa di oggi: il segno A cambia con movimenti piccoli.
-   **Il segno e' un'ipotesi** [GPP; finding 5 di [`opzioni-gamma-es`](../../../quant/studi/opzioni-gamma-es/1-idea.md)].
+   **Il segno e' un'ipotesi** [GPP; finding 5 di [`opzioni-gamma-es`](../../../../../quant/studi/opzioni-gamma-es/1-idea.md)].
 2. **Il segno della A totale poggia sulle catene peggiori.** Le scadenze dal 21/10 in poi, quotate a
    pezzi, fanno -149,8 dei -199,8 della A (75%, calcolo mio), ma solo il 15,6% della B. **Osservazione**:
    la B e' la lettura piu' robusta del "dove"; il segno A totale oggi no.
@@ -82,7 +82,7 @@ put wall; il call wall di tutte passa da 30.000 a 30.250. **Ma la completezza no
 4. **La scala**: A allo 0,08% del volume medio, dieci volte meno di ieri sera (0,74%). BPVZ
    (simulazione) vede effetti con il dealer al 18-19% del flusso: **nostra estrapolazione**, su NQ oggi
    l'effetto della copertura sarebbe piccolo anche in B. DPS: la GEX e' un tetto del flusso, non il
-   flusso (**lettura nostra**, [sintesi](../../../quant/paper/ricerche/2026-10-15-gamma-0dte-volatilita-intraday.md)).
+   flusso (**lettura nostra**, [sintesi](../../../../../quant/paper/ricerche/2026-10-15-gamma-0dte-volatilita-intraday.md)).
 5. **La volatilita'**: lo 0DTE prezza 1,28 volte la realizzata a 24 ore, le scadenze dal 19/10 meno di
    1. **Osservazione**: il premio sta solo sulla scadenza di oggi; la realizzata a 4 ore (14,0%) e'
    gia' piu' bassa di quella a 24.
