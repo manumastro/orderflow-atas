@@ -19,6 +19,7 @@ import {
 } from '@tabler/icons-react';
 import { Adesso } from './xray/Adesso';
 import { Es } from './xray/Es';
+import { Trinity } from './trinity/Trinity';
 import { PerStrike } from './xray/PerStrike';
 import { HeatMap } from './xray/HeatMap';
 import { Deriva } from './xray/Deriva';
@@ -30,7 +31,8 @@ import { Fonti } from './fonti/Fonti';
 import { Lettura } from './lettura/Lettura';
 
 /** Il nome del sito: si cambia qui, in una riga (D19). */
-export const MARCHIO = 'Opzioni dal vivo';
+export const MARCHIO = 'Orderflow · Options';
+export const WORKSPACE_IDS = ['xray', 'nq'] as const;
 
 export type GruppoId = 'lettura' | 'xray' | 'volatilita' | 'nq' | 'fonti';
 
@@ -79,10 +81,10 @@ export const GRUPPI: Gruppo[] = [
   },
   {
     id: 'xray',
-    titolo: 'SPX · X-Ray',
+    titolo: 'Atlas',
     sotto: 'la stima di OptionsDepth sui market maker di SPX',
     icona: IconChartHistogram,
-    breve: 'X-Ray',
+    breve: 'Atlas',
     riserva:
       'Stima di OptionsDepth su SPX (dati Cboe con il tipo di partecipante), letta dalla cache di ATAS: non è NQ, non è una misura, e nessun livello è provato come supporto o resistenza. Prezzi in ES come sul chart di ATAS (SPX più la base ES-SPX); in SPX con il filtro Prezzi. Orari di New York.',
     riservaBreve: 'stima OptionsDepth · non provato',
@@ -99,13 +101,13 @@ export const GRUPPI: Gruppo[] = [
   },
   {
     id: 'nq',
-    titolo: 'NQ · QQQ',
-    sotto: 'la gamma di NQ da tre fonti',
+    titolo: 'Trinity',
+    sotto: 'le board SPX, QQQ e NDX/NQ da fonti distinte',
     icona: IconChartCandle,
-    breve: 'NQ',
+    breve: 'Trinity',
     riserva:
       'GEX di NQ da tre fonti, tutte in prezzi di NQ e nella convenzione A (dealer lunghi call, corti put): è un’ipotesi sul segno, non una misura. Le scale sono diverse: si confrontano forma, segno e livelli. Nessun livello è provato.',
-    riservaBreve: 'segno supposto (convenzione A) · non provato',
+    riservaBreve: 'fonti e unità distinte · non provato',
   },
   {
     id: 'fonti',
@@ -134,12 +136,12 @@ export const PAGINE: Pagina[] = [
     icona: IconNotes,
   },
   {
-    percorso: 'es',
-    titolo: 'ES',
+    percorso: 'atlas',
+    titolo: 'Atlas ES',
     gruppo: 'xray',
     Componente: Es,
     filtri: tutti,
-    breve: 'workspace ES: mappa, livelli, profilo e flussi',
+    breve: 'candele ES, mappa, livelli, profilo e flussi',
     spiega: 'Panoramica di ES con i dati SPX di OptionsDepth: mappa temporale GEX, scala dei prezzi, profilo gamma, regime e flussi. I dati mancanti si dichiarano; il grafico storico mostra la seduta archiviata, non un replay certificato.',
     icona: IconChartCandle,
   },
@@ -222,6 +224,16 @@ export const PAGINE: Pagina[] = [
     icona: IconWaveSine,
   },
   {
+    percorso: 'trinity',
+    titolo: 'Trinity',
+    gruppo: 'nq',
+    Componente: Trinity,
+    filtri: { giorno: true, istante: true, prezzi: false },
+    breve: 'SPX, QQQ e NDX/NQ affiancati',
+    spiega: 'Tre board GEX con fonti distinte; SPX per scadenza, QQQ e NDX/NQ in prezzi NQ, aggregate. QQQ/NDX/NQ solo ultimo dato; non è una misura di allineamento validata.',
+    icona: IconGridDots,
+  },
+  {
     percorso: 'nq',
     titolo: 'NQ · QQQ',
     gruppo: 'nq',
@@ -245,7 +257,7 @@ export const PAGINE: Pagina[] = [
 ];
 
 /** I vecchi indirizzi che rimandano a una pagina nuova, con la stessa query (D9). */
-export const REINDIRIZZI: Record<string, string> = { tempo: 'livelli' };
+export const REINDIRIZZI: Record<string, string> = { tempo: 'livelli', es: 'atlas' };
 
 /** La pagina di un percorso, anche di uno vecchio (tempo -> livelli). */
 export const paginaDi = (percorso: string): Pagina | undefined => {

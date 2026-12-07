@@ -2,14 +2,14 @@
 // la classe "gruppi" (prova_pagina.py conta i link di nav.gruppi). Le icone non sono quelle delle fonti.
 
 import { NavLink, useLocation } from 'react-router';
-import { GRUPPI, PAGINE, type Pagina } from '../pagine/rotte';
+import { GRUPPI, PAGINE, WORKSPACE_IDS, type Pagina } from '../pagine/rotte';
 
 export function BarraBasso({ pagina }: { pagina: Pagina | undefined }) {
   const { search } = useLocation();
   const gruppo = pagina?.gruppo ?? 'xray';
   return (
     <nav className="barra-basso" aria-label="Gruppi (telefono)">
-      {GRUPPI.map((g) => {
+      {GRUPPI.filter(g => WORKSPACE_IDS.some(id => id === g.id)).map((g) => {
         const prima = PAGINE.find((p) => p.gruppo === g.id);
         if (!prima) return null;
         const Icona = g.icona;

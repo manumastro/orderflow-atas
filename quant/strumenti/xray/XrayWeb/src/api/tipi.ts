@@ -804,3 +804,10 @@ export interface RispostaFlusso {
   bande: Record<string, BandaFlusso>;
   nota: string;
 }
+
+/** Candele realmente lette dal bridge ATAS, solo barre M1 chiuse. */
+export interface CandelaAtlas { ts: Ms; open: number; high: number; low: number; close: number; volume: number }
+export interface RispostaCandeleAtlas {
+  radice: 'ES' | 'NQ'; giorno: string; contratto: string | null; fonte: string;
+  quando: Ms; troncato: boolean; errore: string | null; candele: CandelaAtlas[];
+}

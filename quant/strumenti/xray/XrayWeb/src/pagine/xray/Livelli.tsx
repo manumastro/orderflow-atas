@@ -8,7 +8,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { LineSeriesOption, ScatterSeriesOption } from 'echarts';
 import { useMediaQuery } from '@mantine/hooks';
 import { useMisura } from '../../api/domande';
-import type { Picco, RispostaAdesso, RispostaIntervalli, RispostaIntervalliStrike, RispostaLivelli, Scadenza, Traccia } from '../../api/tipi';
+import type { Picco, RispostaAdesso, RispostaCandeleAtlas, CandelaAtlas, RispostaIntervalli, RispostaIntervalliStrike, RispostaLivelli, Scadenza, Traccia } from '../../api/tipi';
 import { distanza, doppiaOra, num, oraDoppiaCorta, oraNY, segno } from '../../formato';
 import { indicePrima, useFiltri, type Filtri } from '../../stato/contesto';
 import { useScelte } from '../../stato/scelte';
@@ -44,7 +44,7 @@ import {
 import { disegnaMappa, serieMappa, valoreAl, type DatiMappa } from '../../viz/mappa';
 import './xray2.css';
 
-type Sfondo = 'nessuno' | 'gamma' | 'charm' | 'gex';
+type Sfondo = 'nessuno' | 'gamma' | 'charm' | 'gex' | 'vex';
 
 interface Scelte {
   sfondo: Sfondo;
@@ -54,11 +54,12 @@ interface Scelte {
 }
 
 /** I colori dello sfondo: la gamma e la GEX col segno della gamma, la charm col flusso (blu e arancio). */
-const SCALA: Record<Exclude<Sfondo, 'nessuno'>, ScalaSegno> = { gamma: segnoGamma, gex: segnoGamma, charm: segnoFlusso };
+const SCALA: Record<Exclude<Sfondo, 'nessuno'>, ScalaSegno> = { gamma: segnoGamma, gex: segnoGamma, vex: segnoFlusso, charm: segnoFlusso };
 
 const PAROLE: Record<Exclude<Sfondo, 'nessuno'>, { pos: string; neg: string }> = {
   gamma: { pos: 'freno', neg: 'acceleratore' },
   gex: { pos: 'freno', neg: 'acceleratore' },
+  vex: { pos: 'vanna positiva', neg: 'vanna negativa' },
   charm: { pos: 'comprano col tempo', neg: 'vendono col tempo' },
 };
 
@@ -119,6 +120,9 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
   const telefono = useMediaQuery('(max-width: 767px)') ?? false;
   const [s, setS] = useScelte<Scelte>(integrato ? 'es-livelli' : 'livelli', { sfondo: integrato ? 'gex' : 'nessuno', scadenza: '0dte', passo: '5', ampiezza: '1.5' });
   const ql = useMisura<RispostaLivelli>('livelli', { giorno: f.giorno, passo: 1 }, f.vivo, f.pronto);
+  const qc = useMisura<RispostaCandeleAtlas>('atlas/candele', { radice: 'ES', giorno: f.giorno }, f.vivo, f.pronto && integrato && f.es);
+  const candele = integrato && f.es && !qc.isPlaceholderData && qc.data?.giorno === f.giorno && !qc.data.troncato
+    ? qc.data.candele : undefined;
   const qa = useMisura<RispostaAdesso>('adesso', f.parametri, f.vivo, f.pronto);
   const conMappa = s.sfondo === 'gamma' || s.sfondo === 'charm';
   const qp = useMisura<RispostaIntervalli>(
@@ -129,11 +133,11 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
   );
   const qs = useMisura<RispostaIntervalliStrike>(
     'intervalli-strike',
-    { giorno: f.giorno, metrica: 'gex', scadenza: s.scadenza, passo: s.passo, ampiezza: s.ampiezza },
+    { giorno: f.giorno, metrica: s.sfondo === 'vex' ? 'vex' : 'gex', scadenza: s.scadenza, passo: s.passo, ampiezza: s.ampiezza },
     f.vivo,
-    f.pronto && s.sfondo === 'gex',
+    f.pronto && (s.sfondo === 'gex' || s.sfondo === 'vex'),
   );
-  const qSfondo = s.sfondo === 'gex' ? qs : qp;
+  const qSfondo = s.sfondo === 'gex' || s.sfondo === 'vex' ? qs : qp;
   const sfondo = s.sfondo === 'nessuno' || (integrato && qSfondo.isPlaceholderData) ? null : (qSfondo.data ?? null);
 
   // il cursore: l'istante sotto il mouse, per i valori della legenda
@@ -181,10 +185,11 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
           { valore: 'gamma', testo: 'Gamma osservata' },
           { valore: 'charm', testo: 'Charm' },
           { valore: 'gex', testo: 'GEX per strike' },
+          ...(integrato ? [{ valore: 'vex' as const, testo: 'VEX per strike' }] : []),
           { valore: 'nessuno', testo: 'Nessuno' },
         ]}
       />
-      {s.sfondo === 'gex' && (
+      {(s.sfondo === 'gex' || s.sfondo === 'vex') && (
         <Tendina<Scadenza>
           etichetta="Scadenza"
           valore={s.scadenza}
@@ -258,6 +263,10 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
           scala={sfondo && parole && s.sfondo !== 'nessuno' ? { massimo, segno: SCALA[s.sfondo], positivo: parole.pos, negativo: parole.neg, unita: 'unità di OptionsDepth, intensità relativa' } : undefined}
         >
           {sotto && <span className="nota">alle {oraDoppiaCorta(sotto.t)}</span>}
+          {integrato && <span className="nota" role="status">{candele?.length
+            ? `Candele M1 chiuse · ATAS ${qc.data?.contratto ?? 'ES'} · ultima ${oraDoppiaCorta(candele.at(-1)!.ts + 60_000)}`
+            : !f.es ? 'Prezzo SPX di riferimento (non candele ES)' : qc.isFetching ? 'Candele ATAS in arrivo' : 'Candele ATAS non disponibili: linea di riferimento X-Ray'}</span>}
+          {integrato && s.sfondo === 'vex' && <span className="nota">VEX sperimentale · scala distinta</span>}
               {integrato && s.sfondo !== 'nessuno' && !sfondo && (
                 <span className="nota" role="status">{qSfondo.isError ? 'Mappa non disponibile' : 'Mappa in aggiornamento'}</span>
               )}
@@ -273,7 +282,7 @@ export function Livelli({ integrato = false }: { integrato?: boolean } = {}) {
       sotto="Livelli dal file dei livelli di OptionsDepth (un passo al minuto); ogni traccia di flip è un flip solo, interrotta quando nasce o muore. Lo sfondo è la mappa per intervalli, scala tagliata al 98° percentile."
     >
       <Esito q={ql} rotta="livelli">
-        {(d) => <GraficoLivelli d={d} f={f} sfondo={sfondo} scelte={s} massimo={massimo} onCursore={setCursore} />}
+        {(d) => <GraficoLivelli d={d} f={f} sfondo={sfondo} scelte={s} massimo={massimo} onCursore={setCursore} candele={candele} />}
       </Esito>
     </Scheda>
   );
@@ -330,9 +339,10 @@ interface PropsGrafico {
   scelte: Scelte;
   massimo: number;
   onCursore: (t: number | null) => void;
+  candele?: CandelaAtlas[] | undefined;
 }
 
-function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore }: PropsGrafico) {
+function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore, candele }: PropsGrafico) {
   const P = f.p;
   const ts = f.ts;
 
@@ -414,12 +424,16 @@ function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore }: PropsGrafi
         basso = lo - margine;
         alto = hi + margine;
       }
+      if (candele?.length) {
+        basso = Math.min(basso, ...candele.map(c => c.low));
+        alto = Math.max(alto, ...candele.map(c => c.high));
+      }
       // gli estremi ai multipli dell'intervallo delle tacche: le etichette cadono su numeri tondi
       const passoAsse = intervalloPrezzi(basso, alto, 5);
       basso = Math.floor(basso / passoAsse) * passoAsse;
       alto = Math.ceil(alto / passoAsse) * passoAsse;
-      const t0 = Math.min(t[0] ?? 0, mappa?.immagine.t0 ?? Infinity);
-      const t1 = Math.max(ultimo, mappa?.immagine.t1 ?? -Infinity);
+      const t0 = Math.min(t[0] ?? 0, mappa?.immagine.t0 ?? Infinity, candele?.[0]?.ts ?? Infinity);
+      const t1 = Math.max(ultimo, mappa?.immagine.t1 ?? -Infinity, candele?.at(-1)?.ts ?? -Infinity);
 
       const istante: LineSeriesOption[] = ts
         ? [
@@ -453,7 +467,15 @@ function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore }: PropsGrafi
         });
       }
       const prezzo = lineaPrezzo(t, prezzi, d.vivo, `prezzo ${f.unita}`).map((x) => (fine ? x : { ...x, endLabel: { show: false } }));
-      serie.push(...picchi, ...flip, ...prezzo, ...istante);
+      serie.push(...picchi, ...flip);
+      if (candele?.length) {
+        serie.push({ type: 'candlestick', name: 'ES M1 · ATAS', dimensions: ['tempo', 'open', 'close', 'low', 'high'],
+          encode: { x: 'tempo', y: ['open', 'close', 'low', 'high'] },
+          data: candele.map(c => [c.ts, c.open, c.close, c.low, c.high]),
+          itemStyle: { color: C.freno, color0: C.acceleratore, borderColor: C.freno, borderColor0: C.acceleratore },
+          z: 5 });
+      } else serie.push(...prezzo);
+      serie.push(...istante);
 
       return {
         animation: false,
@@ -466,7 +488,7 @@ function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore }: PropsGrafi
         series: serie,
       };
     },
-    [d, P, f.unita, ts, mappa],
+    [d, P, f.unita, ts, mappa, candele],
   );
 
   // il tooltip dalla posizione: l'ora, il prezzo, il flip piu' vicino e, con lo sfondo, il valore della cella
@@ -477,6 +499,8 @@ function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore }: PropsGrafi
       const i = indicePrima(d.tempi, x);
       if (v.prezzo != null) html += rigaTip(C.prezzo, d.vivo[i] ? `prezzo ${f.unita} (spot vivo)` : `prezzo ${f.unita} (ES − base)`, num(P(v.prezzo), 2));
       if (v.flip != null) html += rigaTip(C.flip, 'flip', num(P(v.flip), 0));
+      const barra = candele?.find(c => x >= c.ts && x < c.ts + 60_000);
+      if (barra) html += rigaTip(C.prezzo, 'ES M1 · ATAS', `O ${num(barra.open, 2)} H ${num(barra.high, 2)} L ${num(barra.low, 2)} C ${num(barra.close, 2)} · Vol ${num(barra.volume, 0)}`);
       if (mappa && scelte.sfondo !== 'nessuno') {
         const c = valoreAl(mappa.dati, x, y, P);
         const parole = PAROLE[scelte.sfondo];
@@ -487,7 +511,7 @@ function GraficoLivelli({ d, f, sfondo, scelte, massimo, onCursore }: PropsGrafi
       }
       return html;
     },
-    [d, f.unita, P, mappa, scelte.sfondo],
+    [d, f.unita, P, mappa, scelte.sfondo, candele],
   );
 
   const cursore = useCallback((t: number | null) => onCursore(t == null ? null : (d.tempi[indicePrima(d.tempi, t)] ?? null)), [d.tempi, onCursore]);

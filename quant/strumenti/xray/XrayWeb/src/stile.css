@@ -720,3 +720,6 @@ a.lettura-dove:hover { color: var(--testo); }
   }
   .basso-voce.attiva { color: var(--testo); box-shadow: inset 0 2px 0 var(--testo); }
 }
+
+.strumenti-menu { border: 0; background: transparent; cursor: pointer; color: var(--testo-2); font: inherit; white-space: nowrap; }
+@media (max-width: 767px) { .strumenti-menu { display: none; } }

@@ -69,7 +69,7 @@ function Corpo() {
           {Object.entries(REINDIRIZZI).map(([da, a]) => (
             <Route key={da} path={`/${da}`} element={<Navigate to={{ pathname: `/${a}`, search }} replace />} />
           ))}
-          <Route path="*" element={<Navigate to={{ pathname: '/adesso', search }} replace />} />
+          <Route path="*" element={<Navigate to={{ pathname: '/atlas', search }} replace />} />
         </Routes>
       </main>
       <footer className="piede">{gruppoDi(pagina?.gruppo ?? 'xray').riserva}</footer>
