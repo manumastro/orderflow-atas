@@ -14,10 +14,10 @@
 - [scala-dei-tre-tempi](../../quant/studi/scala-dei-tre-tempi)
 - [vwap-tendenza](../../quant/studi/vwap-tendenza)
 
-## Studio globale
+## Studio globale (manuale e rapporti)
 
-- [il-sistema-di-studio](../../studio/il-sistema-di-studio.md)
-- [la-metodologia-agentica](../../studio/la-metodologia-agentica.md)
+- [il-sistema-di-studio](../04-manuale-tecnico/studio-agentico/il-sistema-di-studio.md)
+- [la-metodologia-agentica](../04-manuale-tecnico/studio-agentico/la-metodologia-agentica.md)
 
 - [Rapporti](../../studio/rapporti/)
 - [Macro](../../studio/macro/)
@@ -34,7 +34,8 @@
 - [giornate](../research/giornate)
 - [images](../research/images)
 - [memoria-di-orientamento](../research/memoria-di-orientamento)
-- [metodo](../research/metodo)
+- [Fonti e metodi storici](fonti-e-metodi-storici/indice-fonti-e-metodi-storici.md)
+- [Procedure archiviate](procedure-archiviate/indice-procedure-archiviate.md)
 - [sessioni](../research/sessioni)
 
 - [Corso e fonti Fabio](../../fabio_course/mappa-delle-fonti.md) — fonte di idee, non metodo autoritativo.

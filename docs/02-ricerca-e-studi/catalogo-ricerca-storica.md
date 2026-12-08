@@ -4,40 +4,10 @@
 
 Indice completo dei Markdown tracciati in `docs/research` al checkpoint. Non è un elenco di regole approvate. L'area giornate contiene anche JSON operativi consumati da strumenti: i percorsi non si spostano senza verifica. Le regole correnti sono in [AGENTS.md](../../AGENTS.md); alcune procedure precedenti sono state superate.
 
-## metodo
+## Procedure e fonti trasferite
 
-- [analisi istituzionale](../research/metodo/analisi-istituzionale.md)
-- [come l agente vede e comanda atas](../research/metodo/come-l-agente-vede-e-comanda-atas.md)
-- [come si apre un asset](../research/metodo/come-si-apre-un-asset.md)
-- [come si risponde dal vivo](../research/metodo/come-si-risponde-dal-vivo.md)
-- [contratto data bridge](../research/metodo/contratto-data-bridge.md)
-- [contratto osservativo partecipazione](../research/metodo/contratto-osservativo-partecipazione.md)
-- [gli lvn incrociati](../research/metodo/gli-lvn-incrociati.md)
-- [gli obblighi della lettura dal vivo](../research/metodo/gli-obblighi-della-lettura-dal-vivo.md)
-- [gli orari si scrivono nel fuso del mercato](../research/metodo/gli-orari-si-scrivono-nel-fuso-del-mercato.md)
-- [glossario del metodo](../research/metodo/glossario-del-metodo.md)
-- [i livelli li calcola l indicatore](../research/metodo/i-livelli-li-calcola-l-indicatore.md)
-- [i livelli statici la strada del sottoagente](../research/metodo/i-livelli-statici-la-strada-del-sottoagente.md)
-- [i pattern di esecuzione](../research/metodo/i-pattern-di-esecuzione.md)
-- [i tre modelli del live q1](../research/metodo/i-tre-modelli-del-live-q1.md)
-- [il bias del giorno](../research/metodo/il-bias-del-giorno.md)
-- [il contesto vivo](../research/metodo/il-contesto-vivo.md)
-- [il framing e il cot si leggono insieme](../research/metodo/il-framing-e-il-cot-si-leggono-insieme.md)
-- [il giro d orizzonte](../research/metodo/il-giro-d-orizzonte.md)
-- [il metodo di traderyush](../research/metodo/il-metodo-di-traderyush.md)
-- [il permesso si misura non si aspetta](../research/metodo/il-permesso-si-misura-non-si-aspetta.md)
-- [il workspace a tab](../research/metodo/il-workspace-a-tab.md)
-- [indice delle procedure](../research/metodo/indice-delle-procedure.md)
-- [la footprint e il delta per prezzo](../research/metodo/la-footprint-e-il-delta-per-prezzo.md)
-- [la gestione della posizione](../research/metodo/la-gestione-della-posizione.md)
-- [la mattina europea sull oro](../research/metodo/la-mattina-europea-sull-oro.md)
-- [la sessione di londra](../research/metodo/la-sessione-di-londra.md)
-- [le gambe di una seduta](../research/metodo/le-gambe-di-una-seduta.md)
-- [livelli sul chart](../research/metodo/livelli-sul-chart.md)
-- [profile framing](../research/metodo/profile-framing.md)
-- [sorveglianza del tape](../research/metodo/sorveglianza-del-tape.md)
-- [storia del progetto](../research/metodo/storia-del-progetto.md)
-- [triple aaa dossier](../research/metodo/triple-aaa-dossier.md)
+I documenti precedentemente in `docs/research/metodo` si consultano nei [capitoli canonici](../indice-docs.md), in particolare [fonti storiche](fonti-e-metodi-storici/indice-fonti-e-metodi-storici.md), [procedure archiviate](procedure-archiviate/indice-procedure-archiviate.md), [manuale ATAS](../04-manuale-tecnico/atas-e-bridge/indice-atas-e-bridge.md) e [lettura dal vivo](../06-lettura-dal-vivo/indice-lettura-dal-vivo.md). La [mappa di migrazione](../00-orientamento/mappa-migrazione.md) conserva ogni corrispondenza.
+
 
 ## giornate
 
@@ -120,7 +90,7 @@ Indice completo dei Markdown tracciati in `docs/research` al checkpoint. Non è 
 
 ## Rinvii ai percorsi migrati
 
-- [build-e-deploy.md](../research/build-e-deploy.md)
-- [come-lavora-l-utente.md](../research/come-lavora-l-utente.md)
-- [percorso-del-progetto.md](../research/percorso-del-progetto.md)
-- [portare-il-repo-su-un-altra-macchina.md](../research/portare-il-repo-su-un-altra-macchina.md)
+- [build-e-deploy.md](../04-manuale-tecnico/build-e-deploy.md)
+- [come-lavora-l-utente.md](../00-orientamento/come-lavora-l-utente.md)
+- [percorso-del-progetto.md](../00-orientamento/percorso-del-progetto.md)
+- [portare-il-repo-su-un-altra-macchina.md](../04-manuale-tecnico/portare-il-repo-su-un-altra-macchina.md)
