@@ -13,7 +13,7 @@ segue [`../studio-globale/modello-del-rapporto.md`](../studio-globale/modello-de
 
 `dati/macro.json` (raccolto da `studio/raccogli.py` con `studio/macro/macro.py`), da leggere **tutto**;
 `dati/ore-<strumento>.json` per cosa ha fatto lo strumento ora per ora nelle ultime 48 ore; `dati/raccolta.json` per
-l'ora e gli errori. Le fonti e i loro limiti: [`studio/macro/le-fonti-della-macro.md`](../../../studio/macro/le-fonti-della-macro.md).
+l'ora e gli errori. Le fonti e i loro limiti: [`docs/04-manuale-tecnico/studio-agentico/le-fonti-della-macro.md`](../../../docs/04-manuale-tecnico/studio-agentico/le-fonti-della-macro.md).
 
 Le chiavi di `macro.json`:
 

@@ -11,10 +11,10 @@ vicina. Il rapporto segue [`../studio-globale/modello-del-rapporto.md`](../studi
 
 ## Leggi Prima
 
-- [`docs/research/metodo/profile-framing.md`](../../../docs/research/metodo/profile-framing.md): i sei
-  passi del framing; e la **sezione 10** di [`i-tre-modelli-del-live-q1.md`](../../../docs/research/metodo/i-tre-modelli-del-live-q1.md)
+- [`docs/06-lettura-dal-vivo/procedure/profile-framing.md`](../../../docs/06-lettura-dal-vivo/procedure/profile-framing.md): i sei
+  passi del framing; e la **sezione 10** di [`i-tre-modelli-del-live-q1.md`](../../../docs/02-ricerca-e-studi/fonti-e-metodi-storici/i-tre-modelli-del-live-q1.md)
   (solo cash, composito di 90 giorni, una gaussiana per seduta, due POC, premium e discount);
-- il [`glossario-del-metodo.md`](../../../docs/research/metodo/glossario-del-metodo.md) solo per i termini
+- il [`glossario-del-metodo.md`](../../../docs/02-ricerca-e-studi/fonti-e-metodi-storici/glossario-del-metodo.md) solo per i termini
   che usi.
 
 ## I Tuoi Dati
@@ -32,7 +32,7 @@ Tutti in `dati/`, raccolti da `studio/raccogli.py` dal bridge di ATAS:
 | `range-<strumento>.json` | la durata delle barre range: percentili su 600 barre e mediana delle ultime 30, il metro per dire "veloce" o "lenta" |
 | `pannello.json` | il pannello dell'indicatore: il regime **con la sua finestra** (le ultime N barre e l'ora), la velocita' della barra in formazione **e della barra chiusa**, il livello in gioco, i veti, misurati |
 | `giro.txt` | il giro d'orizzonte intero, raccolto **dopo** la GEX: il tape, il profilo della notte, i livelli sul chart, la struttura oraria letta sugli ultimi due swing |
-| `scalini-<strumento>.json` | **gli scalini** di mese, settimana e giorno sull'ultima candela chiusa (scalino su, scalino giu', pausa, con il perche'), `insieme` (allineati o misti) e il **ping-pong** del giornaliero (i due muri dall'ultimo scalino). In `in-breve.json` sta in `orderflow.scalini`. Viene dal video del 5/11 ed e' **smentito come previsione** su NQ 2017-2024 (`quant/studi/scala-dei-tre-tempi`): si legge come descrizione, vedi [il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md) |
+| `scalini-<strumento>.json` | **gli scalini** di mese, settimana e giorno sull'ultima candela chiusa (scalino su, scalino giu', pausa, con il perche'), `insieme` (allineati o misti) e il **ping-pong** del giornaliero (i due muri dall'ultimo scalino). In `in-breve.json` sta in `orderflow.scalini`. Viene dal video del 5/11 ed e' **smentito come previsione** su NQ 2017-2024 (`quant/studi/scala-dei-tre-tempi`): si legge come descrizione, vedi [il bias del giorno](../../../docs/06-lettura-dal-vivo/procedure/il-bias-del-giorno.md) |
 | `confluenze.json` | i prezzi che order flow, gamma e COT indicano entro 15 punti, con `stesso_dato` quando due fonti leggono lo stesso numero del bridge: e' il punto di partenza del quadro, non una conclusione |
 
 **Quando lo stesso numero arriva da due fonti** (per esempio il VAL della notte), vale il pannello per i

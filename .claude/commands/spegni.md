@@ -15,10 +15,9 @@ description: Spegne il contesto vivo e ogni residuo della vecchia sorveglianza, 
 > chart smette di aggiornarsi e nessuno vede perche'.
 
 
-**Spegni tutto, adesso, e dimostra che e' spento.** Nessuna conferma: l'utente l'ha gia' data
-scrivendo il comando.
+Solo su invocazione esplicita: **ferma i processi legacy del progetto identificati e verifica**. Non fermare processi estranei o il lettore X-Ray, non cancellare disegni dell'utente. Le operazioni di pulizia sul chart richiedono lo strumento e l'ambito indicati dall'utente.
 
-1. **Ferma ogni task in esecuzione.** Chiama `TaskStop` su **ognuno** dei processi in background
+1. **Ferma solo i task legacy di sorveglianza identificati.** Usa lo strumento di arresto disponibile per i processi pertinenti in background
    ancora vivi in questa sessione — `livelli_vivi.py --ogni` in primo luogo, e qualunque residuo dei
    sorveglianti della fase chiusa (`scenari.py`, `sveglia_tape.py`, `sveglia_movimento.py`,
    `permesso_di_fatto.py`). Se non sei sicuro di quali siano attivi, guarda i `task-id` delle
@@ -44,7 +43,7 @@ scrivendo il comando.
    e pannello: restano l'ultima fotografia, e da quel momento **invecchiano in silenzio** — un
    livello vivo fermo si disegna esattamente come uno aggiornato.
 
-   Se la sessione e' finita, puliscili:
+   Solo se l'utente chiede di rimuovere quei livelli dal chart identificato, puliscili:
 
    ```bash
    python3 FabioOrderFlow/tools/bridge.py levels --chart STRUMENTO --clear

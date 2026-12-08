@@ -1,12 +1,12 @@
 # FabioOrderFlow: Estensioni ATAS
 
-Questa cartella contiene il codice che mette a disposizione i dati di ATAS per lo studio. Non contiene modelli, soglie o segnali. Il metodo che questo codice serve e' descritto nel [percorso del progetto](../docs/research/percorso-del-progetto.md).
+Questa cartella contiene il codice che mette a disposizione i dati di ATAS per lo studio. Non contiene modelli, soglie o segnali. Il metodo che questo codice serve e' descritto nel [percorso del progetto](../docs/00-orientamento/percorso-del-progetto.md).
 
 ## Due Modi Di Ottenere I Dati
 
 Il progetto e' passato per due approcci successivi. Entrambi funzionano, ma servono a cose diverse.
 
-**Il bridge, percorso attuale.** `Fabio Data Bridge` espone i dati della piattaforma su un endpoint HTTP locale. L'analisi chiede le finestre e i filtri che le servono nel momento in cui le servono, mentre ATAS resta aperto. E' il percorso da usare per qualunque studio nuovo. Contratto: [`docs/research/metodo/contratto-data-bridge.md`](../docs/research/metodo/contratto-data-bridge.md).
+**Il bridge, percorso attuale.** `Fabio Data Bridge` espone i dati della piattaforma su un endpoint HTTP locale. L'analisi chiede le finestre e i filtri che le servono nel momento in cui le servono, mentre ATAS resta aperto. E' il percorso da usare per qualunque studio nuovo. Contratto: [`docs/04-manuale-tecnico/atas-e-bridge/contratto-data-bridge.md`](../docs/04-manuale-tecnico/atas-e-bridge/contratto-data-bridge.md).
 
 **I recorder, fase di agosto 2026.** Quattro indicatori che scrivevano righe JSON nel log di ATAS, con lo schema deciso prima della cattura. Contratti e report sono in [`docs/research/archivio-2026-08/`](../docs/research/archivio-2026-08/). **Il sorgente dei quattro recorder e' stato tolto il 10 ottobre 2026**: non stavano su nessun chart, e ogni deploy li ricopiava in ATAS. Si recupera dalla storia di git, per esempio `git show ad6f5ec:FabioOrderFlow/src/Observation/PreSessionProfileRecorder.cs`; i percorsi `src/...` citati nei documenti di questa cartella sono quelli di allora.
 
@@ -27,7 +27,7 @@ cd FabioOrderFlow/src
 
 Il deploy copia la DLL in `%APPDATA%\ATAS X\Indicators` e rimuove quelle che non si distribuiscono
 piu' (lo scheletro iniziale e i recorder di agosto). **ATAS X le ricarica da solo**, senza riavvio; l'id di ogni chart pero'
-cambia. Procedura completa in [`docs/research/build-e-deploy.md`](../docs/research/build-e-deploy.md).
+cambia. Procedura completa in [`docs/04-manuale-tecnico/build-e-deploy.md`](../docs/04-manuale-tecnico/build-e-deploy.md).
 
 ## Usare Il Bridge
 
@@ -52,7 +52,7 @@ python3 FabioOrderFlow/tools/bridge.py cumulative --from 2026-09-04 --to 2026-09
 | `tools/foto_atas.py` | Fotografa le tab di ATAS una per una, solo la finestra di ATAS |
 | `tools/workspace_a_tab.py` | Costruisce il workspace a tab; `--mostra` lo legge, `--ritocca` lo corregge ad ATAS chiuso |
 
-Come si usano insieme: [`come-l-agente-vede-e-comanda-atas.md`](../docs/research/metodo/come-l-agente-vede-e-comanda-atas.md).
+Come si usano insieme: [`come-l-agente-vede-e-comanda-atas.md`](../docs/04-manuale-tecnico/atas-e-bridge/come-l-agente-vede-e-comanda-atas.md).
 
 **Il contesto e la giornata**
 

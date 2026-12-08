@@ -2,32 +2,18 @@
 
 > [AGENTS.md](../../AGENTS.md) › [Documentazione](../indice-docs.md) › [Indice](indice-orientamento.md) › **Stato e ripresa**
 
-## Checkpoint iniziale — 7 dicembre 2026
+## Checkpoint corrente — 8 dicembre 2026
 
-Baseline esaminata: `aa6028eb7f393af98ea9f774f17fe82e5fb0464c` di main. Albero Git: 1.982 voci, non troncato. L'audit ha letto istruzioni, mappa, regole NativeXS, struttura, routing XrayWeb, componenti Adesso/Livelli, API, test e strumenti di lettura. Non è stato letto ogni sorgente né verificata la macchina Windows.
+Baseline main: `a748e98b66116f110d1cf3fd1502d56852cf6974`. Primo ciclo riorganizzazione/Atlas/Trinity integrato in `34241add`; precisazione ES M1 sole palline in `a748e98b`. Il secondo ciclo trasferisce 53 documenti oltre ai 4 precedenti: pipeline quantitativa, dati/opzioni, lettura dal vivo, procedure storiche, manuale ATAS, studio agentico e lettore web. I vecchi percorsi rimangono rinvii, non copie. Vedi [mappa](mappa-migrazione.md), [audit](audit-e-migrazione.md), [decisioni](../03-decisioni/registro-decisioni.md).
 
-Pacchetto iniziale: navigazione documentale a capitoli senza spostamenti, istruzioni comuni sincronizzate, controllo strutturale e nuova vista ES su API esistenti. Modifiche in branch di revisione; nessun deploy. Stato test: da verificare su checkout locale, specialmente npm build/test/lint e browser con dati reali.
+**Verifica remota del secondo ciclo:** [CI del commit 076c839](https://github.com/manumastro/orderflow-atas/actions/runs/48025776989) completamente verde: 93 pagine canoniche e di ingresso, 14 cartelle di capitolo, 57 rinvii, 0 errori di struttura; 391 Markdown analizzati con 0 collegamenti locali a file mancanti. 11 avvisi di lunghezza su contratti tecnici e materiale storico mantenuti integri. 96 test web, 46 XrayLive, 56 Quant e 6 del generatore ATAS superati (204/204); build e lint web passati. La verifica riguarda sorgente e fixture, non il workspace ATAS reale. Cronaca dei checkpoint precedenti: [archivio](stato-storico-2026-12-07.md).
 
-Ripresa: eseguire `python -I scripts/check-docs.py`; in XrayWeb `npm ci`, `npm run build`, `npm test`, `npm run lint`; poi prove desktop 1600×900, verticale 1200×1920 e telefono 390×844, live e storico. Confrontare ES/SPX, fonte, orari e valore con viste originali. Se un test fallisce, conservare l'evidenza, correggere e ripetere. Solo dopo passare alla migrazione fisica dei documenti con mappa dei riferimenti e al completamento della dashboard.
+## Prossimo gate: consolidamento locale
 
-Piano e gate: [PLAN](../../PLAN.md), [audit](audit-e-migrazione.md), [specifica ES](../05-dashboard-es/specifica-dashboard-es.md).
+- Verificare checkout e HEAD, stato locale e eventuali cambi non pubblicati, ambiente reale e disponibilità dati ([ambiente](ambiente-e-fonti-locali.md)).
+- Eseguire i controlli documentali e le prove del repository; verificare riferimenti e istruzioni locali.
+- ATAS: identificare l'indicatore reale delle palline, configurare solo candele ES M1 e palline in una copia, conservare bridge e tab esistenti. [Procedura](../05-dashboard-es/tab-es-in-atas.md).
+- XrayWeb: verificare Atlas ES/NQ e Trinity con sorgenti reali, tempi, prezzi, assenze, mobile/desktop. [Specifiche](../05-dashboard-es/specifica-dashboard-es.md).
+- Aggiornare questo stato con log, commit, esiti e blocchi. Nessun ordine o nuova fonte; nessuna modifica alle strategie chiuse.
 
-## Secondo checkpoint — migrazione iniziale
-
-Quattro documenti sono ora nei capitoli 00 e 04, con rinvii dai percorsi precedenti. Verificate le incoerenze di precedenza del corso e della procedura di riavvio; memoria di orientamento ridotta a puntatore. Vedi [mappa di migrazione](mappa-migrazione.md). R1 parziale; nessun trasferimento dei dati, del codice o della documentazione ATAS importata. Build, lint, test e prova visiva ES ancora pendenti.
-
-## Tab ES nativa
-
-Aggiunto il generatore non distruttivo e le fixture sintetiche. Nessun workspace locale letto, nessuna tab installata. [Procedura](../05-dashboard-es/tab-es-in-atas.md). Accettazione visiva su ATAS pendente.
-
-## Checkpoint Atlas/Trinity — 7 dicembre 2026
-
-Sorgenti pubblicati sul branch di revisione: generatore tab nativa con prove sintetiche, API candele M1 del bridge, Atlas ES e NQ, Trinity SPX/QQQ/NDX o NQ con limitazioni esplicite, navigazione primaria e vecchie rotte compatibili, test frontend e server; cataloghi, audit e istruzioni di area. Fonte: [specifica web](../05-dashboard-es/specifica-dashboard-es.md), [ATAS](../05-dashboard-es/tab-es-in-atas.md), [mappa codice](../04-manuale-tecnico/mappa-del-codice.md). CI aggiunta; il suo esito va verificato, nessun build locale o visuale qui. Il repository remoto non contiene il workspace reale. Non è stata fatta una revisione semantica esaustiva di ogni sorgente. Consolidare le prove sul PC con dati veri, non inventare disponibilità di SPY o VEX storico NQ.
-
-## Verifica CI — 7 dicembre 2026
-
-La prima esecuzione remota sul commit `ff53c163` ha compilato XrayWeb, superato 46 test XrayLive, 56 test Quant e 4 test del generatore ATAS; controllo struttura 30 pagine senza errori. Il test web di integrazione ES leggeva il riepilogo prima della risposta asincrona: 95/96 passati, corretto in `76fa48ed`. L'audit globale ha individuato 12 link relativi errati nei rapporti archiviati, riparati senza cambiare il contenuto analitico. Il controllo globale è ora bloccante in CI. Consultare l'esito CI del commit finale; la prova visiva e il confronto con dati ATAS reali rimangono gate locali, non eseguiti da GitHub.
-
-## Precisazione 8 dicembre 2026 — ES M1 solo palline
-
-Il layout nativo a sette indicatori è superato. Il generatore ora conserva soltanto l'indicatore delle palline selezionato dalla configurazione locale verificata, senza inventare il Type o le impostazioni. Il consolidamento sul PC deve verificare candele normali e sole palline, senza heatmap, linee o altri pannelli; lasciare Atlas/Trinity web e gli altri chart invariati. [Procedura](../05-dashboard-es/tab-es-in-atas.md).
+Il repo remoto non consente di provare DLL, workspace o mercato sul PC. Il prompt di consolidamento è un passaggio separato richiesto dall'utente, non una nuova attività avviata qui.

@@ -42,3 +42,7 @@ Non spostare in blocco `quant/`, `studio/`, `FabioOrderFlow/` o `.claude/`: cont
 ## Secondo lotto — 7 dicembre
 
 Cataloghi completi delle pagine di ricerca storica, paper, studi e rapporti; mappa dei sorgenti e delle skill; istruzioni AGENTS di area per agenti non Claude; audit automatico e CI. Scelta implementativa: non rinominare file di dati, rapporti per fase, schede di studio o progetti con dipendenze runtime. Gli archivi e l'API ATAS importata restano separati. Non equivale a revisione semantica di ogni sorgente. Gli spostamenti ulteriori sono condizionati all'audit dei consumatori e a un beneficio concreto.
+
+## Lotto finale documentale — 8 dicembre 2026
+
+Trasferite 53 fonti canoniche in aggiunta alle quattro iniziali, inclusi metodo quantitativo, studio agentico, lettura dal vivo, fonti storiche, manuale e dashboard. Rinvii e mappa macchina preservano i vecchi percorsi. Aggiunti capitolo 06, indici di sottocartella, ambiente locale, stato compatto con cronaca separata, decisioni D-007/D-008. Verifica ricorsiva e audit globale in CI. Le dipendenze runtime e le evidenze storiche restano dove sono; non si cambia codice per estetica. Non si dichiara una revisione semantica di ogni funzione.

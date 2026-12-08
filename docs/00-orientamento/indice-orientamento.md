@@ -15,3 +15,7 @@
 - [Stato storico dell'11 ottobre](stato-storico-2026-10-11.md) — non operativo.
 
 - [Audit automatico del repository](audit-automatico.md)
+
+- [Storia del progetto](storia-del-progetto.md) — cronologia di baseline e discontinuità.
+- [Ambiente e fonti locali](ambiente-e-fonti-locali.md) — ciò che non è contenuto nel clone.
+- [Cronaca della migrazione 7–8 dicembre](stato-storico-2026-12-07.md) — checkpoint superati.

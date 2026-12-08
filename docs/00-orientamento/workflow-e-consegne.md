@@ -14,3 +14,7 @@ La ricerca quantitativa, l'ingestione, la dashboard e l'analisi di seduta sono f
 ## Consegna riprendibile
 
 Aggiornare [stato e ripresa](stato-e-ripresa.md) con branch/commit, pacchetto concluso, file e prove, risultato verificato, blocchi, prossimi interventi con criterio di accettazione. Segnalare ciò che richiede il PC Windows, ATAS, bridge o archivio locale. Non presentare una review statica o una fixture come prova live. Le scelte tecniche ordinarie nella riorganizzazione sono delegate; nuove fonti, cambi strategici e trading automatico non sono impliciti nel mandato.
+
+## Collaborazione tra agenti e ambiente locale
+
+Un unico piano nel repo; nessuna memoria parallela di regole. L'agente remoto modifica sorgenti e documenti e verifica la CI; l'agente locale verifica checkout, build installate, licenze, feed e rendering ATAS. Il passaggio di consegne deve riferire un commit preciso, i log, i file toccati e i gate ancora aperti. Il secondo agente non riparte da zero e non cambia lo scope senza una decisione registrata. Per le risorse che non sono nel clone, leggere [ambiente e fonti locali](ambiente-e-fonti-locali.md).
