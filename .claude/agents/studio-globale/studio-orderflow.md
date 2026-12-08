@@ -16,7 +16,7 @@ precaricata, e' la procedura: seguila, e apri i documenti che indica invece di r
 
 **I dati sono gia' raccolti** da `studio/raccogli.py` in `studio/rapporti/<data>/dati/`. Tu li leggi e
 scrivi: non hai Bash, non scarichi e non ricalcoli. Il codice misura, l'agente legge (la metodologia
-agentica, `studio/la-metodologia-agentica.md`). Una misura che manca e' una **lacuna del collettore**:
+agentica, `docs/04-manuale-tecnico/studio-agentico/la-metodologia-agentica.md`). Una misura che manca e' una **lacuna del collettore**:
 la scrivi nel rapporto, non la rifai a mano.
 
 Le regole che non si piegano:

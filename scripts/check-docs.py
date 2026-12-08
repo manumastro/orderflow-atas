@@ -1,7 +1,10 @@
-"""Check the first migration scope (new chapters, PLAN and shared instructions).
-Legacy research and imported ATAS API are not yet subject to the chapter format.
+"""Check all numbered documentation chapters and canonical migration redirects.
+
+Imported ATAS reference, historical reports, raw sources and study-specific filenames
+keep their existing layout. audit-repo.py --strict checks their local Markdown links.
 """
 from pathlib import Path
+import json
 import re
 import subprocess
 import sys
@@ -13,7 +16,7 @@ LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
 
 
 def links(path):
-    body = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
+    body = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8-sig"), flags=re.S)
     for value in LINK.findall(body):
         if re.match(r"(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#)", value):
             continue
@@ -23,27 +26,32 @@ def links(path):
 def main():
     errors = []
     warnings = []
-    folders = sorted(p for p in DOCS.iterdir() if p.is_dir() and re.match(r"^\d\d-", p.name))
+    chapters = sorted(p for p in DOCS.iterdir() if p.is_dir() and re.match(r"^\d\d-", p.name))
     root_index = DOCS / "indice-docs.md"
     pages = [root_index, ROOT / "PLAN.md", ROOT / "AGENTS.md", ROOT / "CLAUDE.md"]
-    expected = {}
+    indexes = {}
+    folders = [folder for chapter in chapters for folder in [chapter, *sorted(p for p in chapter.rglob("*") if p.is_dir())]]
     for folder in folders:
-        indexes = list(folder.glob("indice-*.md"))
-        if len(indexes) != 1:
-            errors.append(f"{folder.name}: expected exactly one index")
-            continue
-        expected[folder] = indexes[0]
+        candidates = sorted(folder.glob("indice-*.md"))
+        if len(candidates) != 1:
+            errors.append(f"{folder.relative_to(ROOT)}: expected exactly one index")
+        else:
+            indexes[folder] = candidates[0]
         pages.extend(sorted(folder.glob("*.md")))
-        targets = set(links(indexes[0]))
-        for page in folder.glob("*.md"):
-            if page != indexes[0] and page.resolve() not in targets:
-                errors.append(f"{indexes[0].name}: missing {page.name}")
     if not folders:
         errors.append("no numbered chapters")
+    for folder, index in indexes.items():
+        targets = set(links(index))
+        for page in folder.glob("*.md"):
+            if page != index and page.resolve() not in targets:
+                errors.append(f"{index.relative_to(ROOT)}: missing {page.name}")
+        for child in folder.iterdir():
+            if child.is_dir() and child in indexes and indexes[child].resolve() not in targets:
+                errors.append(f"{index.relative_to(ROOT)}: missing child {indexes[child].name}")
     root_targets = set(links(root_index)) if root_index.exists() else set()
-    for index in expected.values():
-        if index.resolve() not in root_targets:
-            errors.append(f"root index missing {index.name}")
+    for chapter in chapters:
+        if chapter in indexes and indexes[chapter].resolve() not in root_targets:
+            errors.append(f"root index missing {indexes[chapter].name}")
     names = set()
     for page in pages:
         if not page.is_file():
@@ -53,14 +61,27 @@ def main():
             errors.append(f"duplicate name {page.name}")
         names.add(page.name.lower())
         if page.is_relative_to(DOCS):
-            lines = page.read_text(encoding="utf-8").splitlines()
+            lines = page.read_text(encoding="utf-8-sig").splitlines()
             if len(lines) < 3 or not lines[0].startswith("# ") or not lines[2].startswith("> [AGENTS.md]("):
-                errors.append(f"{page.name}: title/breadcrumb missing")
+                errors.append(f"{page.relative_to(ROOT)}: title/breadcrumb missing")
             if len(lines) > 300:
-                warnings.append(f"{page.name}: consider splitting ({len(lines)} lines)")
+                warnings.append(f"{page.relative_to(ROOT)}: long document ({len(lines)} lines); preserve cited contracts/history")
         for target in links(page):
             if not target.is_relative_to(ROOT) or not target.exists():
-                errors.append(f"{page.name}: unresolved {target}")
+                errors.append(f"{page.relative_to(ROOT)}: unresolved {target}")
+    manifest = json.loads((ROOT / "scripts/docs-migrations.json").read_text(encoding="utf-8"))
+    moves = {**manifest["previous"], **manifest["moves"]}
+    if len(set(moves.values())) != len(moves):
+        errors.append("duplicate canonical destination in manifest")
+    numbered = set(p.resolve() for p in pages if p.is_relative_to(DOCS))
+    for old, new in moves.items():
+        source, target = ROOT / old, ROOT / new
+        if not source.is_file() or not target.is_file() or target.resolve() not in numbered:
+            errors.append(f"invalid migration {old} -> {new}")
+        elif target.resolve() not in set(links(source)):
+            errors.append(f"missing canonical redirect {old} -> {new}")
+        elif len(source.read_text(encoding="utf-8-sig").splitlines()) > 20:
+            errors.append(f"migration redirect is a duplicated document: {old}")
     result = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/sync-agent-instructions.py"), "--check"])
     if result.returncode:
         errors.append("agent instructions out of sync")
@@ -68,7 +89,7 @@ def main():
         print("WARNING:", warning)
     for error in errors:
         print("ERROR:", error)
-    print(f"{len(pages)} pages, {len(errors)} errors, {len(warnings)} warnings (migration scope only)")
+    print(f"{len(pages)} pages, {len(folders)} chapter folders, {len(moves)} redirects, {len(errors)} errors, {len(warnings)} length warnings")
     return int(bool(errors))
 
 

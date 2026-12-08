@@ -46,10 +46,10 @@ ordine**: il metodo e' distribuito, non c'e' una lezione che lo riassume.
 ## I Documenti Che Ne Discendono
 
 ```text
-docs/research/metodo/i-tre-modelli-del-live-q1.md    i tre modelli, il vocabolario, il regime,
+docs/02-ricerca-e-studi/fonti-e-metodi-storici/i-tre-modelli-del-live-q1.md    i tre modelli, il vocabolario, il regime,
                                                      la sessione, il COT, il framing, i timeframe
-docs/research/metodo/i-pattern-di-esecuzione.md      la libreria dei setup, stop, bersagli, ingressi
-docs/research/metodo/la-gestione-della-posizione.md  break even, parziali, conto in R, size, budget
+docs/02-ricerca-e-studi/fonti-e-metodi-storici/i-pattern-di-esecuzione.md      la libreria dei setup, stop, bersagli, ingressi
+docs/02-ricerca-e-studi/fonti-e-metodi-storici/la-gestione-della-posizione.md  break even, parziali, conto in R, size, budget
 ```
 
 Ogni riga di quei tre file cita il minuto da cui viene, nella forma `[3 · 22:12]` = `fabio_3.txt`,
@@ -64,7 +64,7 @@ ivbaaa/1.webp ... 7.webp
 Le sette pagine dello **Strategy Dossier v3.0 - The Triple AAA Setup**: il gate dell'IVB a 30
 minuti, i tre modelli del Tier 02, le tre tecniche di esecuzione, la libreria dei pattern e la
 checklist giornaliera. Sono immagini: la trascrizione integrale, pagina per pagina, e' in
-[`../docs/research/metodo/triple-aaa-dossier.md`](../docs/research/metodo/triple-aaa-dossier.md).
+[`../docs/02-ricerca-e-studi/fonti-e-metodi-storici/triple-aaa-dossier.md`](../docs/02-ricerca-e-studi/fonti-e-metodi-storici/triple-aaa-dossier.md).
 
 Quando dossier e immagine divergono, vince l'immagine. Quando dossier e live divergono, **vince il
 live**.
