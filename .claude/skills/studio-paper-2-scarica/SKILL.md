@@ -6,7 +6,7 @@ argument-hint: "<file della ricerca>"
 
 # Fase 2: Scaricare
 
-Il passo 3 di [`quant/metodo/1-come-si-cercano-le-idee.md`](../../../quant/metodo/1-come-si-cercano-le-idee.md):
+Il passo 3 di [`docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md`](../../../docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md):
 aprilo, contiene la procedura Playwright provata su SSRN.
 
 ## Per Ogni Chiave Scelta Nel File Della Ricerca

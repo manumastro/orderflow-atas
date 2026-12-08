@@ -13,11 +13,11 @@ Chi e' posizionato, e **dove stava il prezzo quando si e' posizionato**. Il rapp
 
 Apri, non riassumere a memoria:
 
-- [`docs/research/metodo/i-tre-modelli-del-live-q1.md`](../../../docs/research/metodo/i-tre-modelli-del-live-q1.md),
+- [`docs/02-ricerca-e-studi/fonti-e-metodi-storici/i-tre-modelli-del-live-q1.md`](../../../docs/02-ricerca-e-studi/fonti-e-metodi-storici/i-tre-modelli-del-live-q1.md),
   **sezione 9**: i sei passi del live, con i minuti;
-- [`docs/research/metodo/il-framing-e-il-cot-si-leggono-insieme.md`](../../../docs/research/metodo/il-framing-e-il-cot-si-leggono-insieme.md):
+- [`docs/06-lettura-dal-vivo/procedure/il-framing-e-il-cot-si-leggono-insieme.md`](../../../docs/06-lettura-dal-vivo/procedure/il-framing-e-il-cot-si-leggono-insieme.md):
   il passo "si torna sul prezzo";
-- [`docs/research/metodo/analisi-istituzionale.md`](../../../docs/research/metodo/analisi-istituzionale.md),
+- [`docs/06-lettura-dal-vivo/procedure/analisi-istituzionale.md`](../../../docs/06-lettura-dal-vivo/procedure/analisi-istituzionale.md),
   solo le conclusioni: la metrica cross-index non ha retto; Legacy e TFF non sono sinonimi.
 
 ## I Tuoi Dati

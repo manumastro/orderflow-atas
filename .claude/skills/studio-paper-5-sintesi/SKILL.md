@@ -6,7 +6,7 @@ argument-hint: "<file della ricerca> [idea:<studio>]"
 
 # Fase 5: La Sintesi
 
-Il passo 6 di [`quant/metodo/1-come-si-cercano-le-idee.md`](../../../quant/metodo/1-come-si-cercano-le-idee.md).
+Il passo 6 di [`docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md`](../../../docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md).
 Leggi tutte le analisi verificate della ricerca, per intero.
 
 ## 1. La Sintesi Nel File Della Ricerca
@@ -29,7 +29,7 @@ righe con il link al file della ricerca.
 ## 3. La Scheda Dell'Idea, Solo Se Chiesta
 
 Se l'orchestratore ti passa `idea:<studio>`: scrivi o aggiorna `quant/studi/<studio>/1-idea.md` con
-il modello di [`quant/metodo/1-come-si-scrive-un-idea.md`](../../../quant/metodo/1-come-si-scrive-un-idea.md)
+il modello di [`docs/01-metodo-quantitativo/pipeline/1-come-si-scrive-un-idea.md`](../../../docs/01-metodo-quantitativo/pipeline/1-come-si-scrive-un-idea.md)
 (aprilo): paper, finding, perche', cosa la ucciderebbe, varianti dichiarate prima di provarle. Il
 paper non si copia: le regole si scrivono dopo. **Non scrivere codice e non lanciare backtest**: la
 fase 1 del metodo finisce con la scheda.
