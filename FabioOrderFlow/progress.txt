@@ -931,3 +931,4 @@ DICHIARA su chi lo porta; il colore resta come ripiego e al massimo dice
 2026-12-07 — Tab ES nativa: generatore workspace in copia, indicatori X-Ray esistenti, fixture e manuale. Nessuna modifica al workspace reale.
 2026-12-07 — Atlas e Trinity: candele ATAS M1 vere (ES/NQ), esposizioni separate, fallback dichiarati, compatibilità rotte e test. Cataloghi completi di ricerca, paper, studi e rapporti; mappa codice, agenti, audit e workflow CI. Da consolidare build, test e workspace sul PC.
 2026-12-08 — Precisazione utente: ES M1 in ATAS solo candele e palline dell'indicatore già in uso. Generatore ridotto a un pannello e un indicatore esistente, selezione verificata sul PC; nessuna modifica web o locale.
+2026-12-08 — Migrazione documentale: 53 fonti trasferite nei capitoli 01/02/04/05/06 e 00, oltre ai quattro trasferimenti iniziali. Rinvii compatibili, indici ricorsivi, registro D-007/D-008, stato corrente separato dalla cronaca. Nessuna modifica runtime o dati.
