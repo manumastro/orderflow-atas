@@ -27,3 +27,7 @@ Sorgenti pubblicati sul branch di revisione: generatore tab nativa con prove sin
 ## Verifica CI — 7 dicembre 2026
 
 La prima esecuzione remota sul commit `ff53c163` ha compilato XrayWeb, superato 46 test XrayLive, 56 test Quant e 4 test del generatore ATAS; controllo struttura 30 pagine senza errori. Il test web di integrazione ES leggeva il riepilogo prima della risposta asincrona: 95/96 passati, corretto in `76fa48ed`. L'audit globale ha individuato 12 link relativi errati nei rapporti archiviati, riparati senza cambiare il contenuto analitico. Il controllo globale è ora bloccante in CI. Consultare l'esito CI del commit finale; la prova visiva e il confronto con dati ATAS reali rimangono gate locali, non eseguiti da GitHub.
+
+## Precisazione 8 dicembre 2026 — ES M1 solo palline
+
+Il layout nativo a sette indicatori è superato. Il generatore ora conserva soltanto l'indicatore delle palline selezionato dalla configurazione locale verificata, senza inventare il Type o le impostazioni. Il consolidamento sul PC deve verificare candele normali e sole palline, senza heatmap, linee o altri pannelli; lasciare Atlas/Trinity web e gli altri chart invariati. [Procedura](../05-dashboard-es/tab-es-in-atas.md).

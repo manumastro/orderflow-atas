@@ -6,6 +6,8 @@
 
 Il mandato del 7 dicembre 2026 richiede due prodotti: [tab ES nativa in ATAS X](tab-es-in-atas.md) e XrayWeb come terminale di contesto con due workspace principali, Atlas e Trinity. Riferimento funzionale (non replica dei modelli, dati o software commerciali): [Atlas field guide](https://www.skylit.ai/docs/guides/atlas), [Heatseeker/Trinity](https://www.skylit.ai/docs/guides/heatseeker), consultati il 7 dicembre 2026. Non acquisire API Skylit, dark pool, flow premium per trade, classificazioni proprietary o SPY inesistenti nelle fonti del progetto.
 
+Precisazione 8 dicembre: la tab ATAS ES M1 è soltanto candele e palline dell'indicatore già in uso; questa modifica non riduce le funzioni del web. Vedi [tab nativa](tab-es-in-atas.md).
+
 ## Atlas
 
 - `#/atlas` (ES): candele OHLCV reali M1 chiuse da ATAS sul grafico centrale quando disponibili; livelli storici, flip, picchi e heatmap GEX 0DTE per default; selettori gamma, charm, GEX/VEX, scadenze, ampiezza, intervallo, zoom. Il profilo gamma, scala prezzi, regime, volatilità, pressione e flusso per gruppo riusano le viste originali. Se manca il bridge o la base, il riferimento X-Ray è una linea dichiarata, non candela sintetica. Se si sceglie SPX, non mostrare candele ES come SPX.

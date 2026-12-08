@@ -16,3 +16,5 @@ Mandato: repository organizzato sul modello NativeXS, tab ES dentro ATAS X, Xray
 | R5 consolidamento | CI/checkout, test, confronto con ATAS, correzioni e misura; stato corrente nel checkpoint | [stato e ripresa](docs/00-orientamento/stato-e-ripresa.md) |
 
 Il passaggio al PC riguarda compilazione, verifica visuale e installazione controllata della tab su una COPIA del workspace. Non presentare il merge del sorgente come una prova tecnica. Le prove e gli impedimenti vanno nel checkpoint, non in conversazione.
+
+Precisazione dell'8 dicembre: per R4, la tab nativa ES M1 deve avere solo candele e palline dell'indicatore esistente, senza heatmap, linee o pannelli secondari. [Procedura vincolante](docs/05-dashboard-es/tab-es-in-atas.md). Atlas e Trinity web restano invariati.

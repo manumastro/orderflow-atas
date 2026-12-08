@@ -121,3 +121,6 @@ Le regole che valgono solo su una parte del repository si caricano da sole quand
 parte, e stanno in [`.claude/rules/`](.claude/rules/): il framework quantitativo, i dati e il
 bridge, l'indicatore e il deploy, il file della giornata, il file delle regole dei livelli, la
 metodologia agentica (skill, agenti, `studio/`).
+
+
+Precisazione utente (8 dicembre 2026): la tab ATAS ES M1 deve mostrare solo candele e palline dell'indicatore già in uso, nessun altro overlay o pannello. Seguire [procedura tab ES](docs/05-dashboard-es/tab-es-in-atas.md); verificare il tipo e le impostazioni reali sul PC. Non ridurre le funzioni Atlas/Trinity web.
