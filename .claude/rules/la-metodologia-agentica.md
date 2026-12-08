@@ -3,13 +3,14 @@ paths:
   - ".claude/skills/**"
   - ".claude/agents/**"
   - "studio/**"
+  - "docs/04-manuale-tecnico/studio-agentico/**"
 ---
 
 # La Metodologia Agentica
 
 Si carica quando si toccano skill, agenti o lo studio. Il documento e'
-`studio/la-metodologia-agentica.md` (le dodici regole); i due sistemi che la applicano e le lezioni
-del primo giro, `studio/il-sistema-di-studio.md`.
+`docs/04-manuale-tecnico/studio-agentico/la-metodologia-agentica.md` (le dodici regole); i due sistemi che la applicano e le lezioni
+del primo giro, `docs/04-manuale-tecnico/studio-agentico/il-sistema-di-studio.md`.
 
 - **Prima si raccoglie, poi si legge**: un collettore deterministico prende tutti i dati, gli agenti
   d'analisi partono dopo, su file, **senza Bash** (`tools:` lo impone). Una misura che manca e' una
