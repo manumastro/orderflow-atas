@@ -59,6 +59,7 @@ import gli_scalini  # noqa: E402  gli scalini di mese, settimana e giorno, e il 
 import le_quattro_tab  # noqa: E402
 import macro  # noqa: E402
 import scala_dei_tempi as scala  # noqa: E402
+import nodi_nel_tempo  # noqa: E402  le mappe dei nodi di gamma (king, spostamenti, crescita), dal server della pagina X-Ray
 import xray_query  # noqa: E402  X-Ray (OptionsDepth su SPX) dalla cache di ATAS, gia' decifrata da XrayLive
 import sedute as orari  # noqa: E402  gli orari delle sedute, nel fuso del mercato e convertiti per data
 
@@ -560,7 +561,7 @@ def main() -> int:
     # essere riscritti, cosi' un rapporto gia' scritto resta legato ai dati che ha letto.
     vecchio = cartella / "raccolta.json"
     manifesto: dict = json.loads(vecchio.read_text(encoding="utf-8")) if vecchio.exists() else {}
-    file_di = {"macro": ["macro.json"], "cot": ["cot.json"], "gex": [f"gex-{x}.json" for x in strumenti_gex] + ["xray.json", "opzioni-vive.json"],
+    file_di = {"macro": ["macro.json"], "cot": ["cot.json"], "gex": [f"gex-{x}.json" for x in strumenti_gex] + ["xray.json", "opzioni-vive.json", "mappe.json"],
                "orderflow": ["tab-ruoli.json", "quattro-tab.txt", "giro.txt", "pannello.json", f"sedute-{S}.json", f"ore-{S}.json",
                              f"range-{S}.json", f"scalini-{S}.json", f"quattro-domande-{S}.json"]}
     da_archiviare = [f for fonte in fonti for f in file_di[fonte] if (cartella / f).exists()]
@@ -593,6 +594,9 @@ def main() -> int:
             lavori.append(pool.submit(lambda: scrivi(cartella, "xray.json", passo(
                 manifesto, "xray", "xray.json", lambda: xray_query.riassunto_dati(xray_query.DEFAULT_DIR)
                 | {"in_prezzi_di_es": xray_query.livelli_es()}) or {})))
+            # le mappe dei nodi (2 dicembre 2026): king, spostamenti e crescita, per SPX (X-Ray), ES e NQ (catene CME)
+            lavori.append(pool.submit(lambda: scrivi(cartella, "mappe.json", passo(
+                manifesto, "mappe", "mappe.json", nodi_nel_tempo.mappe) or {})))
             # la GEX viva di NQ (non piu' di ES: su ES vale solo X-Ray) e la volatilita' ricostruita (2 novembre 2026): le scrive il server della
             # pagina ogni minuto in quant/dati/volatilita/; qui si fotografa l'ultimo stato, in meno di un secondo
             lavori.append(pool.submit(lambda: scrivi(cartella, "opzioni-vive.json", passo(

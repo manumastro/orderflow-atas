@@ -1,293 +1,175 @@
+// Scarica la documentazione per sviluppatori di ATAS (https://docs.atas.net) in docs/atas/.
+//
+// Dal novembre 2026 il sito e' DocFX (prima era Doxygen, sotto /en/, e questo script lo leggeva da
+// navtreedata.js, che non esiste piu'). Due parti:
+//   guide/  gli articoli, presi gia' in markdown dagli indirizzi che il sito elenca in /llms.txt;
+//   api/    il riferimento delle classi, una pagina per tipo, dalla sitemap, convertito da HTML.
+// Riscrive solo guide/ e api/: ai-connect/ (dall'MCP di ATAS) e gli archivi restano.
+//
+//   node scripts/scrape-atas-docs.mjs [cartella di uscita, default docs/atas]
+
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 
-const BASE_URL = 'https://docs.atas.net/en/';
-const OUTPUT_DIR = path.resolve('docs/atas');
-const INTERNAL_HOST = 'docs.atas.net';
+const SITE = 'https://docs.atas.net/';
+const OUT = path.resolve(process.argv[2] ?? 'docs/atas');
+const PARALLEL = 8;
 
-const decodeEntities = (input) => input
-  .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-  .replace(/&#x([0-9a-fA-F]+);/g, (_, code) => String.fromCharCode(parseInt(code, 16)))
-  .replace(/&nbsp;/g, ' ')
-  .replace(/&amp;/g, '&')
-  .replace(/&lt;/g, '<')
-  .replace(/&gt;/g, '>')
-  .replace(/&quot;/g, '"')
-  .replace(/&#39;/g, "'");
+const decodeEntities = (s) => s
+  .replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))
+  .replace(/&#x([0-9a-fA-F]+);/g, (_, c) => String.fromCharCode(parseInt(c, 16)))
+  .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const stripTags = (s) => decodeEntities(s.replace(/<[^>]+>/g, ''));
+const squash = (s) => s.replace(/\r/g, '').replace(/\t/g, ' ').replace(/[  ]+\n/g, '\n')
+  .replace(/\n{3,}/g, '\n\n').replace(/[ ]{2,}/g, ' ').trim();
 
-const stripTags = (input) => decodeEntities(input.replace(/<[^>]+>/g, ''));
-
-const normalizeWhitespace = (text) => text
-  .replace(/\r/g, '')
-  .replace(/\t/g, ' ')
-  .replace(/[ \u00a0]+\n/g, '\n')
-  .replace(/\n{3,}/g, '\n\n')
-  .replace(/[ ]{2,}/g, ' ')
-  .trim();
-
-const tableToMarkdown = (tableHtml) => {
-  const rows = [...tableHtml.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)]
-    .map((match) => [...match[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)]
-      .map((cell) => normalizeWhitespace(stripTags(cell[1]))));
-
-  if (!rows.length) return '';
-
-  const width = Math.max(...rows.map((row) => row.length));
-  const normalizedRows = rows.map((row) => {
-    const copy = [...row];
-    while (copy.length < width) copy.push('');
-    return copy;
-  });
-
-  const header = normalizedRows[0];
-  const separator = new Array(width).fill('---');
-  const body = normalizedRows.slice(1);
-  return [header, separator, ...body]
-    .map((row) => `| ${row.join(' | ')} |`)
-    .join('\n');
-};
-
-const getCategory = (page) => {
-  if (page === 'index.html') return 'guides';
-  if (page === 'README_8md.html') return 'api/overviews';
-  if (page.startsWith('md_')) return 'guides';
-  if (page.includes('-members.html')) return 'api/members';
-  if (page.startsWith('class')) return 'api/classes';
-  if (page.startsWith('interface')) return 'api/interfaces';
-  if (page.startsWith('namespace')) return 'api/namespaces';
-  if (page.startsWith('struct')) return 'api/structs';
-  if (page.startsWith('dir_')) return 'api/directories';
-  if (/_8cs\.html$|_8g\.html$/.test(page)) return 'api/files';
-  return 'api/overviews';
-};
-
-const pageToOutputPath = (page) => path.posix.join(getCategory(page), page.replace(/\.html$/, '.md'));
-
-const relativeDocLink = (fromOutputPath, toPage, anchor = '') => {
-  const target = pageToOutputPath(toPage);
-  const fromDir = path.posix.dirname(fromOutputPath);
-  const rel = path.posix.relative(fromDir, target) || path.posix.basename(target);
-  return `${rel.startsWith('.') ? rel : `./${rel}`}${anchor}`;
-};
-
-const slugToMarkdownPath = (href, currentOutputPath) => {
-  if (!href) return href;
-  if (href.startsWith('mailto:') || href.startsWith('tel:')) return href;
-
-  let anchor = '';
-  const anchorIndex = href.indexOf('#');
-  if (anchorIndex >= 0) {
-    anchor = href.slice(anchorIndex);
-    href = href.slice(0, anchorIndex);
-  }
-
-  try {
-    const url = new URL(href, BASE_URL);
-    if (url.host !== INTERNAL_HOST) return url.toString();
-    const fileName = path.posix.basename(url.pathname);
-    if (!fileName.endsWith('.html')) return url.toString();
-    return relativeDocLink(currentOutputPath, fileName, anchor);
-  } catch {
-    if (href.endsWith('.html')) return relativeDocLink(currentOutputPath, href, anchor);
-    return href + anchor;
-  }
-};
-
-const htmlToMarkdown = (html, currentOutputPath) => {
-  let text = html;
-
-  text = text.replace(/<script[\s\S]*?<\/script>/gi, '');
-  text = text.replace(/<style[\s\S]*?<\/style>/gi, '');
-  text = text.replace(/<img[^>]*alt="([^"]*)"[^>]*>/gi, '$1');
-  text = text.replace(/<img[^>]*>/gi, '');
-
-  text = text.replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
-    const label = normalizeWhitespace(stripTags(inner)) || href;
-    return `[${label}](${slugToMarkdownPath(href, currentOutputPath)})`;
-  });
-
-  text = text.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (_, code) => {
-    const cleaned = decodeEntities(code).replace(/<[^>]+>/g, '').trimEnd();
-    return `\n\n\`\`\`\n${cleaned}\n\`\`\`\n\n`;
-  });
-
-  text = text.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, (_, code) => `\`${normalizeWhitespace(decodeEntities(code))}\``);
-  text = text.replace(/<table[^>]*>([\s\S]*?)<\/table>/gi, (_, table) => `\n\n${tableToMarkdown(table)}\n\n`);
-
-  for (let level = 6; level >= 1; level -= 1) {
-    const pattern = new RegExp(`<h${level}[^>]*>([\\s\\S]*?)<\\/h${level}>`, 'gi');
-    text = text.replace(pattern, (_, inner) => {
-      const heading = normalizeWhitespace(stripTags(inner));
-      return heading ? `\n\n${'#'.repeat(level)} ${heading}\n\n` : '';
-    });
-  }
-
-  text = text.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, inner) => {
-    const item = normalizeWhitespace(stripTags(inner));
-    return item ? `- ${item}\n` : '';
-  });
-
-  text = text.replace(/<br\s*\/?>/gi, '\n');
-  text = text.replace(/<\/p>/gi, '\n\n');
-  text = text.replace(/<\/div>/gi, '\n\n');
-  text = text.replace(/<\/ul>/gi, '\n');
-  text = text.replace(/<\/ol>/gi, '\n');
-  text = text.replace(/<[^>]+>/g, '');
-
-  text = decodeEntities(text);
-  text = text.replace(/[ \t]+\n/g, '\n');
-  text = text.replace(/\n{3,}/g, '\n\n');
-  return normalizeWhitespace(text);
-};
-
-const extractTitle = (html, fallbackSlug) => {
-  const titleMatch = html.match(/<div class="title">([\s\S]*?)<\/div>/i)
-    || html.match(/<title>([\s\S]*?)<\/title>/i);
-  const title = titleMatch ? normalizeWhitespace(stripTags(titleMatch[1])) : fallbackSlug;
-  return title.replace(/^ATAS:\s*/i, '').trim();
-};
-
-const extractContent = (html) => {
-  const contentsStart = html.indexOf('<div class="contents">');
-  if (contentsStart >= 0) {
-    const afterStart = html.slice(contentsStart);
-    const endMarker = afterStart.indexOf('<!-- contents -->');
-    if (endMarker >= 0) return afterStart.slice(0, endMarker);
-    const docEnd = afterStart.indexOf('</div><!-- PageDoc -->');
-    if (docEnd >= 0) return afterStart.slice(0, docEnd);
-    return afterStart;
-  }
-
-  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-  return bodyMatch ? bodyMatch[1] : html;
-};
-
-const getInternalLinks = (html) => {
-  const links = new Set();
-  for (const match of html.matchAll(/href="([^"]+)"/gi)) {
-    const href = match[1];
+const fetchText = async (url, tries = 3) => {
+  for (let i = 1; ; i += 1) {
     try {
-      const url = new URL(href, BASE_URL);
-      if (url.host === INTERNAL_HOST && url.pathname.startsWith('/en/') && url.pathname.endsWith('.html')) {
-        links.add(path.posix.basename(url.pathname));
-      }
-    } catch {
-      if (/^[^#?]+\.html(?:#.*)?$/.test(href)) {
-        links.add(href.split('#')[0]);
-      }
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`HTTP ${r.status} per ${url}`);
+      return await r.text();
+    } catch (e) {
+      if (i >= tries) throw e;
+      await new Promise((ok) => setTimeout(ok, 1000 * i));
     }
   }
-  return [...links];
 };
 
-const fetchText = async (url) => {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Failed ${response.status} for ${url}`);
-  return response.text();
-};
-
-const getSeedPages = async () => {
-  const navtree = await fetchText(new URL('navtreedata.js', BASE_URL));
-  const pages = new Set(['index.html']);
-  for (const match of navtree.matchAll(/"([^"]+\.html)"/g)) pages.add(match[1]);
-  return [...pages];
-};
-
-const ensureCleanDir = async () => {
-  await rm(OUTPUT_DIR, { recursive: true, force: true });
-  await mkdir(OUTPUT_DIR, { recursive: true });
-};
-
-const writePage = async ({ page, title, html }) => {
-  const outputPath = pageToOutputPath(page);
-  const fullPath = path.join(OUTPUT_DIR, outputPath);
-  await mkdir(path.dirname(fullPath), { recursive: true });
-
-  const markdownBody = htmlToMarkdown(extractContent(html), outputPath);
-  const url = new URL(page, BASE_URL).toString();
-  const markdown = [`# ${title}`, '', `Source: ${url}`, '', markdownBody].join('\n');
-  await writeFile(fullPath, `${markdown.trim()}\n`, 'utf8');
-
-  return { page, title, outputPath, url };
-};
-
-const buildSectionReadme = async (title, folder, pages) => {
-  const lines = [`# ${title}`, ''];
-  for (const page of pages) {
-    lines.push(`- [${page.title}](./${path.posix.basename(page.outputPath)})`);
+// un link del sito diventa un percorso relativo dentro docs/atas, se la pagina e' fra quelle scaricate
+const localLink = (href, fromFile, base = SITE) => {
+  let url;
+  try { url = new URL(href, base); } catch { return href; }
+  if (url.host !== 'docs.atas.net') return href;
+  let target = null;
+  if (url.pathname.startsWith('/api/') && url.pathname.endsWith('.html')) {
+    target = path.posix.join('api', path.posix.basename(url.pathname).replace(/\.html$/, '.md'));
+  } else if (url.pathname.startsWith('/md/en/') || url.pathname.startsWith('/en/')) {
+    target = path.posix.join('guide', url.pathname.replace(/^\/(md\/)?en\//, '').replace(/\.html$/, '.md'));
   }
-  lines.push('');
-  const target = path.join(OUTPUT_DIR, folder, 'README.md');
-  await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, lines.join('\n'), 'utf8');
+  if (!target) return href;
+  const rel = path.posix.relative(path.posix.dirname(fromFile), target);
+  return rel + (url.hash || '');
+};
+
+const tableToMarkdown = (html) => {
+  const rows = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map((m) => [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => squash(stripTags(c[1])).replace(/\n+/g, ' ').replace(/\|/g, '\\|')));
+  if (!rows.length) return '';
+  const w = Math.max(...rows.map((r) => r.length));
+  const norm = rows.map((r) => [...r, ...Array(w - r.length).fill('')]);
+  return [norm[0], Array(w).fill('---'), ...norm.slice(1)].map((r) => `| ${r.join(' | ')} |`).join('\n');
+};
+
+const htmlToMarkdown = (html, file, base) => {
+  let t = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<img[^>]*alt="([^"]*)"[^>]*>/gi, '$1').replace(/<img[^>]*>/gi, '');
+  t = t.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (_, code) => `\n\n\`\`\`\n${decodeEntities(code.replace(/<[^>]+>/g, '')).trimEnd()}\n\`\`\`\n\n`);
+  t = t.replace(/<table[^>]*>([\s\S]*?)<\/table>/gi, (_, tb) => `\n\n${tableToMarkdown(tb)}\n\n`);
+  t = t.replace(/<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
+    const label = squash(stripTags(inner)) || href;
+    return href.startsWith('#') ? label : `[${label}](${localLink(href, file, base)})`;
+  });
+  t = t.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, (_, c) => `\`${squash(decodeEntities(c.replace(/<[^>]+>/g, '')))}\``);
+  for (let l = 6; l >= 1; l -= 1) {
+    t = t.replace(new RegExp(`<h${l}[^>]*>([\\s\\S]*?)<\\/h${l}>`, 'gi'), (_, inner) => {
+      const h = squash(stripTags(inner));
+      return h ? `\n\n${'#'.repeat(l)} ${h}\n\n` : '';
+    });
+  }
+  t = t.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, inner) => { const i = squash(stripTags(inner)); return i ? `- ${i}\n` : ''; });
+  t = t.replace(/<dt[^>]*>([\s\S]*?)<\/dt>/gi, (_, inner) => `\n**${squash(stripTags(inner))}**\n`);
+  t = t.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|dd|dl|ul|ol|section)>/gi, '\n\n').replace(/<[^>]+>/g, '');
+  return squash(decodeEntities(t));
+};
+
+const pool = async (items, work) => {
+  const results = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    while (next < items.length) {
+      const i = next; next += 1;
+      results[i] = await work(items[i], i);
+    }
+  }));
+  return results;
+};
+
+const write = async (rel, text) => {
+  const full = path.join(OUT, rel);
+  await mkdir(path.dirname(full), { recursive: true });
+  await writeFile(full, `${text.trim()}\n`, 'utf8');
 };
 
 const main = async () => {
-  await ensureCleanDir();
+  const today = new Date().toISOString().slice(0, 10);
+  await rm(path.join(OUT, 'guide'), { recursive: true, force: true });
+  await rm(path.join(OUT, 'api'), { recursive: true, force: true });
 
-  const queue = await getSeedPages();
-  const visited = new Set();
-  const rawPages = [];
+  // le guide: llms.txt elenca ogni articolo con il suo indirizzo markdown
+  const llms = await fetchText(new URL('llms.txt', SITE));
+  const guides = [];
+  let section = '';
+  for (const line of llms.split('\n')) {
+    const h = line.match(/^##\s+(.+)/);
+    if (h) section = h[1].trim();
+    const m = line.match(/^-\s+\[([^\]]+)\]\((https:\/\/docs\.atas\.net\/md\/[^)]+\.md)\)/);
+    if (m) guides.push({ title: m[1], url: m[2], section });
+  }
+  await pool(guides, async (g) => {
+    g.file = path.posix.join('guide', new URL(g.url).pathname.replace(/^\/md\/(en\/)?/, ''));
+    let md = await fetchText(g.url);
+    md = md.replace(/\]\((https:\/\/docs\.atas\.net\/[^)\s]+)\)/g, (_, href) => `](${localLink(href, g.file)})`);
+    await write(g.file, `<!-- Fonte: ${g.url}, scaricata il ${today} -->\n\n${md}`);
+  });
 
-  while (queue.length) {
-    const page = queue.shift();
-    if (visited.has(page)) continue;
-    visited.add(page);
-
-    const html = await fetchText(new URL(page, BASE_URL));
-    rawPages.push({ page, html, title: extractTitle(html, page.replace(/\.html$/, '')) });
-
-    for (const link of getInternalLinks(html)) {
-      if (!visited.has(link)) queue.push(link);
+  // il riferimento: una pagina per tipo, dalla sitemap
+  const sitemap = await fetchText(new URL('sitemap.xml', SITE));
+  const apiUrls = [...sitemap.matchAll(/<loc>([^<]+\/api\/[^<]+\.html)<\/loc>/g)].map((m) => m[1]);
+  const failed = [];
+  const api = (await pool(apiUrls, async (url) => {
+    const name = path.posix.basename(new URL(url).pathname).replace(/\.html$/, '');
+    const file = path.posix.join('api', `${name}.md`);
+    try {
+      const html = await fetchText(url);
+      const art = html.match(/<article[^>]*>([\s\S]*?)<\/article>/i);
+      const title = squash(stripTags((html.match(/<title>([\s\S]*?)<\/title>/i) || [, name])[1])).replace(/\s*\|.*$/, '');
+      await write(file, `<!-- Fonte: ${url}, scaricata il ${today} -->\n\n${htmlToMarkdown(art ? art[1] : html, file, url)}`);
+      return { name, title, file };
+    } catch (e) {
+      failed.push(`${url}: ${e.message}`);
+      return null;
     }
-  }
+  })).filter(Boolean);
 
-  const pages = [];
-  for (const rawPage of rawPages) {
-    pages.push(await writePage(rawPage));
-  }
-
-  pages.sort((a, b) => a.outputPath.localeCompare(b.outputPath));
-
-  const sections = new Map();
-  for (const page of pages) {
-    const folder = path.posix.dirname(page.outputPath);
-    if (!sections.has(folder)) sections.set(folder, []);
-    sections.get(folder).push(page);
-  }
-
-  for (const [folder, items] of sections.entries()) {
-    items.sort((a, b) => a.title.localeCompare(b.title));
-    const sectionTitle = folder.split('/').map((part) => part[0].toUpperCase() + part.slice(1)).join(' / ');
-    await buildSectionReadme(sectionTitle, folder, items);
-  }
-
-  const rootLines = [
-    '# ATAS Documentation',
-    '',
-    `Source root: ${BASE_URL}`,
-    `Generated: ${new Date().toISOString()}`,
-    `Pages: ${pages.length}`,
-    '',
-    '## Sections',
-    '',
-    '- [Guides](./guides/README.md)',
-    '- [API Classes](./api/classes/README.md)',
-    '- [API Interfaces](./api/interfaces/README.md)',
-    '- [API Members](./api/members/README.md)',
-    '- [API Namespaces](./api/namespaces/README.md)',
-    '- [API Structs](./api/structs/README.md)',
-    '- [API Files](./api/files/README.md)',
-    '- [API Directories](./api/directories/README.md)',
-    '- [API Overviews](./api/overviews/README.md)',
-    ''
+  // gli indici
+  const bySection = new Map();
+  for (const g of guides) bySection.set(g.section, [...(bySection.get(g.section) ?? []), g]);
+  const lines = [
+    '# La Documentazione Per Sviluppatori Di ATAS', '',
+    `Fonte: ${SITE} (DocFX), scaricata il ${today} con \`node scripts/scrape-atas-docs.mjs\`. Testo di ATAS, non modificato;`,
+    'i link fra le pagine sono stati resi relativi. Quando l\'API non e\' chiara si ispezionano gli assembly installati',
+    '(`.claude/rules/indicatore-e-deploy.md`): la documentazione dichiara di seguire il ramo di sviluppo.', '',
+    '- `guide/`: gli articoli', `- \`api/\`: il riferimento, ${api.length} pagine ([indice](api/indice.md))`,
+    '- `ai-connect/`: il server MCP di ATAS X (istruzioni, strumenti, ATAS Script), scritto da `FabioOrderFlow/tools/atas_mcp.py`',
+    '- `archivio-2026-06-doxygen/`: la copia del vecchio sito, del 14 giugno 2026', '',
   ];
+  for (const [s, gs] of bySection) {
+    lines.push(`## ${s}`, '', ...gs.map((g) => `- [${g.title}](${g.file})`), '');
+  }
+  await write('indice.md', lines.join('\n'));
+  const ns = new Map();
+  for (const a of api.sort((x, y) => x.name.localeCompare(y.name))) {
+    const n = a.name.split('.').slice(0, -1).join('.') || a.name;
+    ns.set(n, [...(ns.get(n) ?? []), a]);
+  }
+  const idx = ['# Il Riferimento Dell\'API Di ATAS', '', `${api.length} pagine, dalla sitemap di ${SITE}, ${today}.`, ''];
+  for (const [n, as] of ns) idx.push(`## ${n}`, '', ...as.map((a) => `- [${a.title}](${path.posix.basename(a.file)})`), '');
+  await write('api/indice.md', idx.join('\n'));
 
-  await writeFile(path.join(OUTPUT_DIR, 'README.md'), rootLines.join('\n'), 'utf8');
-  console.log(`Saved ${pages.length} pages to ${OUTPUT_DIR}`);
+  console.log(`guide ${guides.length}, api ${api.length}, fallite ${failed.length} -> ${OUT}`);
+  if (failed.length) console.log(failed.join('\n'));
 };
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+main().catch((e) => { console.error(e); process.exit(1); });

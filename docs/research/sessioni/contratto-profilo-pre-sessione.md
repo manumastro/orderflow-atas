@@ -178,6 +178,6 @@ Se l'indicatore viene aggiunto dopo l'apertura e il chart non ha caricato l'over
 - `fabio_course/fabio2.txt`
 - `fabio_course/fabio3.txt`
 - `fabio_course/fabio-course-model-map.md`
-- `docs/atas/guides/md_DataFeedsCore_2Docs_2en_20025__ReceivingProcessingData.md`
-- `docs/atas/guides/md_DataFeedsCore_2Docs_2en_20130__AddingLogging.md`
+- `docs/atas/archivio-2026-06-doxygen/guides/md_DataFeedsCore_2Docs_2en_20025__ReceivingProcessingData.md`
+- `docs/atas/archivio-2026-06-doxygen/guides/md_DataFeedsCore_2Docs_2en_20130__AddingLogging.md`
 - `FabioOrderFlow/src/Observation/HistoricalCumulativeContextRecorder.cs`

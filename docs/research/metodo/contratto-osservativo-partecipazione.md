@@ -202,10 +202,10 @@ Dopo l'approvazione di questo contratto, il solo artefatto tecnico ammesso e' un
 - `fabio_course/fabio2.txt`
 - `fabio_course/fabio3.txt`
 - `fabio_course/fabio-course-model-map.md`
-- `docs/atas/guides/md_DataFeedsCore_2Docs_2en_20025__ReceivingProcessingData.md`
-- `docs/atas/api/classes/classATAS_1_1Indicators_1_1CumulativeTrade.md`
-- `docs/atas/api/classes/classATAS_1_1Indicators_1_1CumulativeTradesRequest.md`
-- `docs/atas/api/classes/classATAS_1_1Indicators_1_1IndicatorCandle.md`
-- `docs/atas/api/classes/classATAS_1_1Indicators_1_1PriceVolumeInfo.md`
-- `docs/atas/api/classes/classATAS_1_1Indicators_1_1MarketDataArg.md`
+- `docs/atas/archivio-2026-06-doxygen/guides/md_DataFeedsCore_2Docs_2en_20025__ReceivingProcessingData.md`
+- `docs/atas/archivio-2026-06-doxygen/api/classes/classATAS_1_1Indicators_1_1CumulativeTrade.md`
+- `docs/atas/archivio-2026-06-doxygen/api/classes/classATAS_1_1Indicators_1_1CumulativeTradesRequest.md`
+- `docs/atas/archivio-2026-06-doxygen/api/classes/classATAS_1_1Indicators_1_1IndicatorCandle.md`
+- `docs/atas/archivio-2026-06-doxygen/api/classes/classATAS_1_1Indicators_1_1PriceVolumeInfo.md`
+- `docs/atas/archivio-2026-06-doxygen/api/classes/classATAS_1_1Indicators_1_1MarketDataArg.md`
 - `https://helpdesk.deepcharts.com/portal/en/kb/articles/different-types-of-input-data-for-indicators`

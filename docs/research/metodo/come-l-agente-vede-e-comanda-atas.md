@@ -27,6 +27,11 @@ nessuno se ne accorga ([`contratto-data-bridge.md`](contratto-data-bridge.md), `
 La strada 1 e la 2 richiedono che il **Fabio Data Bridge** sia caricato su almeno un chart. Nel
 workspace a tab e' su tutti e quattro.
 
+**La quinta strada, dal 12 novembre 2026: l'MCP di ATAS** ("AI Connect", ATAS X 8.0.16). E' di ATAS, non
+nostra: da' le foto dei chart, i numeri di alcuni indicatori di ATAS, il comando del workspace
+(indicatori, giorni caricati, modelli) con l'annullamento, e lo stato delle DLL caricate. **I dati per
+studi, giro e backtest restano sul bridge.** Mappa, regole e divieti: [l-mcp-di-atas](l-mcp-di-atas.md).
+
 ## Voglio Sapere... Uso...
 
 Gli id dei chart **cambiano a ogni deploy e a ogni riapertura**: si leggono ogni volta con
@@ -196,6 +201,11 @@ copia. Toglierli dal file non basta; si tolgono con `disegni --togli` su ogni ch
 - **L'id del chart e l'indice `bar` cambiano a ogni ricarica**: si chiedono, non si ricordano.
 
 ## Cosa Non Si Puo' Ancora Fare, Dichiarato
+
+Dal 12 novembre 2026 l'MCP di ATAS ([l-mcp-di-atas](l-mcp-di-atas.md)) copre parte di quello che qui
+sotto non si poteva: le impostazioni di un indicatore si cambiano ad ATAS aperto (`settings_patch`), la
+configurazione di un chart si salva come modello (`templates_save`), e i numeri di alcuni indicatori di
+ATAS si leggono (`indicators_get_values`). Le righe restano per la strada del bridge.
 
 - **Aprire menu e finestre di dialogo di ATAS**, per esempio le impostazioni di un indicatore. Le
   impostazioni si cambiano nel file, ad ATAS chiuso.

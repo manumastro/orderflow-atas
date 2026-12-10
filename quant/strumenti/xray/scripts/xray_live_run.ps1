@@ -30,6 +30,13 @@ if (-not $created) {
 }
 
 while ($true) {
+    # senza ATAS il lettore non ha nulla da leggere e resterebbe in piedi per niente
+    if (-not (Get-Process -Name OFT.PlatformX -ErrorAction SilentlyContinue)) {
+        "[$(Get-Date -Format o)] ATAS X non in esecuzione: non avvio il lettore" |
+            Out-File -LiteralPath $log -Encoding utf8 -Append
+        exit 0
+    }
+
     if ((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).Length -gt 5MB) {
         Move-Item -LiteralPath $log -Destination ($log + '.1') -Force
     }
@@ -40,6 +47,13 @@ while ($true) {
     & dotnet $dll --watch --serve --interval $Interval --out $OutDir *>&1 |
         ForEach-Object { $_.ToString() } |
         Out-File -LiteralPath $log -Encoding utf8 -Append
+
+    # exit 6 = ATAS chiuso: il lettore e' uscito con lui, il lanciatore non riprova
+    if ($LASTEXITCODE -eq 6) {
+        "[$(Get-Date -Format o)] ATAS X chiuso: il lettore e' uscito (exit 6), il lanciatore esce" |
+            Out-File -LiteralPath $log -Encoding utf8 -Append
+        exit 0
+    }
 
     # esce se un'altra istanza tiene il mutex o se si e' fermato: riprova fra un minuto
     Start-Sleep -Seconds 60

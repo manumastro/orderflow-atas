@@ -41,6 +41,14 @@ lettore li divide in famiglie, `<metrica>__<variante>`:
 | `pressure__0dte` | **Hedge Pressure**: delta da coprire sugli 0DTE, minuto per minuto | 31 agosto |
 | `observed` · `forecast` · `nextday` (senza greca) | blocchi del formato vecchio, fino al 7 ottobre | - |
 
+**Quale indicatore porta quale famiglia** (misurato il 12 novembre 2026, togliendoli uno alla volta dal
+chart ESZ6 3m: [l-mcp-di-atas](../../docs/research/metodo/l-mcp-di-atas.md#la-prova-della-ram)). Ne
+bastano tre: **Flow** porta i `dex__*_0dte`; **Implied Volatility** porta `gex__mm_next_expiry`,
+`gex__mm_opex`, `vex__mm_next_expiry` e `vex__mm_opex`; **Hedge Pressure** porta `pressure__0dte`. Le
+altre 13 famiglie (livelli, profili osservati e previsti, `gex__mm_0dte`, `vex__mm_0dte`, `dex__*_all`)
+sono arrivate anche senza nessun indicatore X-Ray sul chart. Gli altri nove indicatori servono a chi
+guarda il chart, non alla pagina. Tutti e dodici insieme valgono 1-2 GB della memoria di ATAS, non i 17.
+
 ## Come Si Leggono
 
 **Il segno e' quello della posizione stimata del gruppo**. Lo si e' verificato il 30 ottobre:

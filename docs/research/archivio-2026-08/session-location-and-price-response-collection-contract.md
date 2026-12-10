@@ -181,4 +181,4 @@ Alla conclusione, aggiornare `FabioOrderFlow/FabioOrderFlow.md` e aggiungere una
 - `docs/research/archivio-2026-08/cumulative-trade-footprint-description-contract.md`
 - `docs/research/archivio-2026-08/cumulative-trade-footprint-description-2026-08-04.md`
 - `docs/research/archivio-2026-08/session-location-and-price-response-description-2026-08-04.md`
-- `docs/atas/guides/md_DataFeedsCore_2Docs_2en_20025__ReceivingProcessingData.md`
+- `docs/atas/archivio-2026-06-doxygen/guides/md_DataFeedsCore_2Docs_2en_20025__ReceivingProcessingData.md`

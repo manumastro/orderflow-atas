@@ -462,24 +462,374 @@
     "esito": "NQZ6 apre 26.878,5, min 26.751 (ora 08), 27.209 alle 12:29; ESZ6 7.451"
   },
   {
+    "data": "2026-11-09",
+    "ora": "15:30-22:00",
+    "evento": "Rimbalzo della tecnologia in cassa, causa non nei feed",
+    "peso": "contesto",
+    "esito": "NQZ6 27.316 -> 28.005, ESZ6 7.467 -> 7.572; QQQ +3,5%, SMH +5,1%, NVDA -4,3%"
+  },
+  {
     "data": "2026-11-10",
     "ora": "10:00",
     "evento": "Waller (Fed) parla",
     "peso": "medio",
-    "esito": ""
+    "esito": "rialzo a dic. probabile, anche 50 pb (CNBC); ora 10 NQZ6 min -152, ESZ6 -25, recuperati"
+  },
+  {
+    "data": "2026-11-10",
+    "ora": "13:00",
+    "evento": "Nvidia: il caso Huang pesa sui chip; IPO Anthropic dal 19/11",
+    "peso": "contesto",
+    "esito": "NQZ6 13:00-14:20 27.911 -> min 27.845; ESZ6 7.576 -> 7.566"
   },
   {
     "data": "2026-11-10",
     "ora": "14:30",
     "evento": "Inflazione CPI USA ottobre m/m (att. 0,3%, prec. 0,6%)",
     "peso": "alto",
-    "esito": ""
+    "esito": "0,35% m/m (FRED); ora 14 NQZ6 -273 (min 27.590), ESZ6 -64; ora 15 recupero"
   },
   {
     "data": "2026-11-10",
     "ora": "14:30",
     "evento": "CPI core m/m, senza cibo ed energia (att. 0,2%, prec. 0,3%)",
     "peso": "alto",
+    "esito": "0,30% m/m (FRED); 2A +17 pb a 4,73%, 10A +10 pb; +50 pb a dic. 4,5 -> 11%"
+  },
+  {
+    "data": "2026-11-11",
+    "ora": "tutto il giorno",
+    "evento": "Veterans Day USA: obbligazioni chiuse, azioni aperte",
+    "peso": "contesto",
+    "esito": "NQZ6, ESZ6, ZT=F e fed funds quotano; 10 anni a contanti quasi fermo"
+  },
+  {
+    "data": "2026-11-11",
+    "ora": "notte 10-11",
+    "evento": "CoreWeave alza le stime: torna il tema AI",
+    "peso": "contesto",
+    "esito": "NQZ6 00:00-04:59 +312, ESZ6 +36; alle 15:09 NQZ6 +469, ESZ6 +63"
+  },
+  {
+    "data": "2026-11-11",
+    "ora": "14:16",
+    "evento": "Goolsbee (Fed): il CPI e' 'quasi preoccupante'",
+    "peso": "medio",
+    "esito": "NQZ6 ora 14 28.355 -> 28.374, nessuna mossa propria"
+  },
+  {
+    "data": "2026-11-12",
+    "ora": "14:30",
+    "evento": "Sussidi di disoccupazione USA (att. 194 mila, prec. 189)",
+    "peso": "medio",
+    "esito": "200 mila (att. 194), FRED ICSA; ora 14 NQZ6 -56 (min 28.013,75), ESZ6 -11,5 (min 7.572)"
+  },
+  {
+    "data": "2026-11-12",
+    "ora": "giornata",
+    "evento": "Nvidia: Jensen Huang lascia la guida (CNBC)",
+    "peso": "contesto",
+    "esito": "NVDA -4,34% (Yahoo), QQQ -0,32%, RSP -0,87%; NQZ6 ore 15-22 da 28.124,5 a 28.401,5"
+  },
+  {
+    "data": "2026-11-13",
+    "ora": "14:30",
+    "evento": "PPI USA ottobre m/m (att. 0,4%, prec. 1,3%; core 0,3%, prec. 0,7%)",
+    "peso": "alto",
+    "esito": "0,35% m/m (att. 0,4), 6,5% a/a; core 0,58 (FRED PPICOR); ora 14 NQZ6 +195, ESZ6 +36"
+  },
+  {
+    "data": "2026-11-13",
+    "ora": "21:30",
+    "evento": "COT (posizioni di martedi' 10)",
+    "peso": "contesto",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-16",
+    "ora": "notte e 13:00-14:30",
+    "evento": "Nvidia: voci sul ritorno di Huang, stretta sui chip alla Cina",
+    "peso": "contesto",
+    "esito": "NQZ6 28.279 -> 27.554 (ora 13), ESZ6 7.614 -> 7.520; NQ=F -1,3%, ES=F -0,6%"
+  },
+  {
+    "data": "2026-11-16",
+    "ora": "18:00",
+    "evento": "Discorso del presidente della Fed Warsh",
+    "peso": "alto",
+    "esito": "produttivita' e IA, niente tassi ne' dicembre (Fed); ora 18 NQZ6 -141, ESZ6 -25"
+  },
+  {
+    "data": "2026-11-16",
+    "ora": "15:30-22:00",
+    "evento": "Vendite sull'AI in cassa prima di Nvidia e dell'IPO Anthropic",
+    "peso": "contesto",
+    "esito": "NQZ6 27.644 -> 27.285 (min 27.235), ESZ6 7.532 -> 7.439; SMH -5,1%, RSP -1,0%"
+  },
+  {
+    "data": "2026-11-17",
+    "ora": "13:30",
+    "evento": "Musalem (Fed): 'diversi' rialzi entro la primavera, forse quattro",
+    "peso": "medio",
+    "esito": "ora 13 NQZ6 -45, ESZ6 -13; 2 anni quasi fermo (ZT=F -0,04)"
+  },
+  {
+    "data": "2026-11-17",
+    "ora": "14:30",
+    "evento": "Vendite al dettaglio USA ott. (att. 0,1-0,2% m/m, prec. 0,8; core 0,4)",
+    "peso": "alto",
+    "esito": "+0,21% m/m, senza auto +0,63 (FRED); ora 14 NQZ6 +2, ESZ6 -6; 10A +2 pb"
+  },
+  {
+    "data": "2026-11-17",
+    "ora": "prima delle 15:30",
+    "evento": "Trimestrale HD (EPS att. 3,86 $), S&P non tech",
+    "peso": "medio",
+    "esito": "esito non nei dati (il collettore non porta gli esiti delle trimestrali)"
+  },
+  {
+    "data": "2026-11-17",
+    "ora": "16:00-17:00",
+    "evento": "Vendita in apertura di cassa, nessuna notizia nei dati",
+    "peso": "contesto",
+    "esito": "NQZ6 27.314 -> 26.658,5 (-655), ESZ6 7.433 -> 7.308 (-125); 11 settori su 11 in calo"
+  },
+  {
+    "data": "2026-11-17",
+    "ora": "dopo le 22:00",
+    "evento": "Trimestrale NVDA (EPS att. 2,49 $), primo dopo l'uscita di Huang",
+    "peso": "alto",
+    "esito": "sopra le stime (titoli); NQZ6 27.085 -> 27.610 (+525), ESZ6 7.364 -> 7.435 (+71)"
+  },
+  {
+    "data": "2026-11-18",
+    "ora": "02:00-03:00",
+    "evento": "Dollaro al massimo di 19 mesi sulle scommesse di rialzo (Reuters)",
+    "peso": "contesto",
+    "esito": "ora 02 NQZ6 27.451 -> 27.144 (-307), ESZ6 -45; DXY 103,79, massimo dell'anno"
+  },
+  {
+    "data": "2026-11-18",
+    "ora": "13:20",
+    "evento": "Waller (Fed): forse serve un rialzo di mezzo punto",
+    "peso": "medio",
+    "esito": "ora 13 NQZ6 -89 (min 27.170), ESZ6 -15; 10A fermo a 5,10%, oro -2%"
+  },
+  {
+    "data": "2026-11-18",
+    "ora": "16:30",
+    "evento": "Scorte EIA di greggio, settimana al 13/11 (att. +0,4 M barili)",
+    "peso": "medio",
+    "esito": "+3,38 M; benzina +5,19, Cushing -1,21 (EIA); XLE -3,3%, WTI -0,8% stamani"
+  },
+  {
+    "data": "2026-11-18",
+    "ora": "15:30-22:00",
+    "evento": "Cassa: NVDA -2,9% al minimo dell'anno dopo la trimestrale",
+    "peso": "contesto",
+    "esito": "QQQ +0,4%, SPY -0,3%, XLE -3,3%; chiusura circa NQ 27.188, ES 7.340 (Yahoo)"
+  },
+  {
+    "data": "2026-11-18",
+    "ora": "20:00",
+    "evento": "Verbali del FOMC del 28/10 (fermi, voto 10-2)",
+    "peso": "alto",
+    "esito": "quasi tutti per altri rialzi, mezzo punto possibile (titoli); 10A 5,07 (-3 pb)"
+  },
+  {
+    "data": "2026-11-19",
+    "ora": "notte",
+    "evento": "IPO record di Anthropic (oltre 81 mld $), debutto oggi sul Nasdaq",
+    "peso": "contesto",
+    "esito": "alle 10:27 NQ=F +1,7% (circa +457), ES=F +0,9% (circa +68) (Yahoo)"
+  },
+  {
+    "data": "2026-11-19",
+    "ora": "14:30",
+    "evento": "Philly Fed (att. 20,6, prec. 20,9) e sussidi (att. 198 mila)",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-20",
+    "ora": "16:00",
+    "evento": "Michigan finale (att. 51,7, prec. 51,0; attese d'inflazione 4,3%)",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-19",
+    "ora": "prima delle 15:30",
+    "evento": "Trimestrale WMT (EPS att. 0,64 $), S&P non tech",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-20",
+    "ora": "cassa",
+    "evento": "Scadenza mensile delle opzioni (terzo venerdi')",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-24",
+    "ora": "16:00",
+    "evento": "Fiducia consumatori Conference Board",
+    "peso": "medio",
+    "esito": "103,3; ottobre rivisto 91,9; consenso circa 92,4. Fonte AP 24/11."
+  },
+  {
+    "data": "2026-11-25",
+    "ora": "14:30",
+    "evento": "PCE core USA, ottobre",
+    "peso": "alto",
+    "esito": "PCE annuo 3,8%; core annuo 3,3%; prec. 3,6% e 3,1%."
+  },
+  {
+    "data": "2026-11-25",
+    "ora": "14:30",
+    "evento": "PIL USA 3T, seconda stima",
+    "peso": "alto",
+    "esito": "PIL 3T seconda stima +4,3% annualizzato; prima stima +3,4%."
+  },
+  {
+    "data": "2026-11-25",
+    "ora": "14:30",
+    "evento": "Sussidi disoccupazione USA",
+    "peso": "alto",
+    "esito": "189.000 (settimana al 21/11); prec. 202.000. Fonte FRED ICSA."
+  },
+  {
+    "data": "2026-11-25",
+    "ora": "14:30",
+    "evento": "Ordini beni durevoli USA",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-25",
+    "ora": "16:00",
+    "evento": "Vendite nuove case USA",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-11-25",
+    "ora": "21:00",
+    "evento": "Beige Book Fed",
+    "peso": "medio",
+    "esito": "Uscito; il contenuto non e' fra i dati raccolti."
+  },
+  {
+    "data": "2026-11-26",
+    "ora": "",
+    "evento": "Thanksgiving: festivita USA",
+    "peso": "contesto",
+    "esito": "Cassa chiusa; NQ fra 26.131 e 26.436, ES fra 7.187 e 7.257."
+  },
+  {
+    "data": "2026-11-27",
+    "ora": "19:00",
+    "evento": "Black Friday: cassa USA chiude alle 13:00 di New York",
+    "peso": "contesto",
+    "esito": "15:19 NQ 26.624,5, ES 7.294; lun 30/11 00:00 riapre NQ 26.824,75, ES 7.318 (bridge)"
+  },
+  {
+    "data": "2026-12-01",
+    "ora": "16:00",
+    "evento": "ISM manifattura (att. 55,0, prec. 55,5) e JOLTS (att. 7,44 mln)",
+    "peso": "medio",
+    "esito": "dato non nei dati (esiti vuoto); NQZ6 ora 16 27.412 -> 27.446, min 27.153"
+  },
+  {
+    "data": "2026-12-03",
+    "ora": "12:46-14:49",
+    "evento": "Allarme crittografia quantistica (NSA), bitcoin -13%",
+    "peso": "contesto",
+    "esito": "NQZ6 ore 12-13 27.248 -> 27.069, minimo 27.012, delta -824"
+  },
+  {
+    "data": "2026-12-03",
+    "ora": "14:30",
+    "evento": "Sussidi di disoccupazione USA (non nel calendario raccolto)",
+    "peso": "medio",
+    "esito": "dato non trovato (2 ricerche); NQZ6 ora 14 +200, delta +1.080; 10A -3 pb"
+  },
+  {
+    "data": "2026-12-03",
+    "ora": "16:00",
+    "evento": "ISM servizi (att. 54,6, prec. 54,5)",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-12-04",
+    "ora": "14:30",
+    "evento": "Occupati non agricoli (att. 92 mila, prec. 165), disocc. 4,1%",
+    "peso": "alto",
+    "esito": ""
+  },
+  {
+    "data": "2026-12-04",
+    "ora": "14:30",
+    "evento": "Salari orari m/m (att. 0,3%, prec. 0,4%)",
+    "peso": "alto",
+    "esito": ""
+  },
+  {
+    "data": "2026-12-04",
+    "ora": "16:00",
+    "evento": "Michigan preliminare (att. 53,4, prec. 51,0; attese infl. 4,3%)",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-12-02",
+    "ora": "22:00",
+    "evento": "Trimestrale Salesforce (CRM), dopo la chiusura",
+    "peso": "medio",
+    "esito": "CRM -10% pre-mercato (Yahoo); NQZ6 ora 00 del 3/12 -170, delta -1.520"
+  },
+  {
+    "data": "2026-12-09",
+    "ora": "20:00",
+    "evento": "FOMC (3/12: Polymarket +25 pb 95,1%, future ZQ +35 pb)",
+    "peso": "alto",
+    "esito": "+25 pb unanime, altri rialzi nel 2027; NQZ6 min 26.370, chiude 26.886 (pre 26.804)"
+  },
+  {
+    "data": "2026-12-09",
+    "ora": "22:00",
+    "evento": "Trimestrale Broadcom (AVGO), dopo la chiusura",
+    "peso": "medio",
+    "esito": "numeri non nei dati (2 ricerche); NQZ6 ora 22 26.310-27.050, AVGO +0,3% pre-mercato"
+  },
+  {
+    "data": "2026-12-10",
+    "ora": "14:30",
+    "evento": "CPI novembre (att. m/m -0,1%, a/a 3,7%; core 0,2% e 2,9%)",
+    "peso": "alto",
+    "esito": "m/m -0,08%, a/a 3,73%; core +0,24% m/m, 2,93% a/a; NQZ6 ora 14 -119, ES -34"
+  },
+  {
+    "data": "2026-12-10",
+    "ora": "22:00",
+    "evento": "Trimestrale Costco (COST), dopo la chiusura",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-12-11",
+    "ora": "20:00",
+    "evento": "Waller (Fed) parla, il giorno dopo il rialzo",
+    "peso": "medio",
+    "esito": ""
+  },
+  {
+    "data": "2026-12-14",
+    "ora": "22:00",
+    "evento": "Trimestrale Oracle (ORCL), dopo la chiusura",
+    "peso": "medio",
     "esito": ""
   }
 ]

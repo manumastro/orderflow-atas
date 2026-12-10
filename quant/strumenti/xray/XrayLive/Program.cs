@@ -48,6 +48,11 @@ internal static class Program
     private static int _archiveDays;
     private static volatile bool _sweeping;
     private static volatile bool _sweepNow;
+    private static volatile bool _done;
+    private static volatile bool _atasChiuso;
+
+    /// <summary>Uscita perche' ATAS X e' stato chiuso: il lanciatore non deve riprovare.</summary>
+    private const int UscitaAtasChiuso = 6;
 
     private static int Main(string[] args)
     {
@@ -75,6 +80,32 @@ internal static class Program
         }
 
         if (compact) return Compatta.Esegui(_out);
+
+        // Vita legata ad ATAS X: finche' l'app non gira non si carica il plugin (il file
+        // resta libero per patch e update) e quando l'app si chiude il lettore esce da solo.
+        // Un lettore orfano tiene aperti il plugin in Indicators e OFT.Rendering.dll.
+        if (watch)
+        {
+            if (!AtasRunning())
+            {
+                Console.WriteLine("ATAS X non in esecuzione: attendo (nessun assembly caricato)");
+                while (!AtasRunning()) Thread.Sleep(5000);
+                Console.WriteLine("ATAS X in esecuzione: parto");
+            }
+
+            // Sorveglianza continua (anche se ATAS c'era gia' all'avvio): un giro della cache puo'
+            // durare minuti, quindi la fine di ATAS non si puo' aspettare a fine giro. Il thread
+            // alza solo la bandiera; il giro in corso si chiude pulito al primo file.
+            new Thread(() =>
+            {
+                while (!_atasChiuso)
+                {
+                    Thread.Sleep(3000);
+                    if (!AtasRunning()) _atasChiuso = true;
+                }
+            })
+            { IsBackground = true, Name = "vita-atas" }.Start();
+        }
 
         _plugin = Arg(args, "--plugin") ?? Cache.FindPlugin(AppData()) ?? "";
         _cache = Arg(args, "--cache") ?? Path.Combine(AppData(), "OptionsDataCache");
@@ -129,6 +160,12 @@ internal static class Program
         while (!stop)
         {
             Thread.Sleep(1000);
+            if (_atasChiuso || !AtasRunning())
+            {
+                Console.WriteLine("ATAS X chiuso: esco (DLL liberate)");
+                _atasChiuso = true;
+                break;
+            }
             if (!_sweepNow && (DateTime.UtcNow - _lastSweep).TotalSeconds < interval)
                 continue;
             _sweepNow = false;
@@ -138,8 +175,10 @@ internal static class Program
 
         fsw.EnableRaisingEvents = false;
         servitore?.Ferma();
-        WriteStatus();
-        return 0;
+        bool atasChiuso = _atasChiuso || !AtasRunning();
+        _done = true;
+        WriteStatus();          // alive=false: chi legge lo stato sa che il lettore non c'e' piu'
+        return atasChiuso ? UscitaAtasChiuso : 0;
     }
 
     // ---------------------------------------------------------------- server
@@ -190,6 +229,7 @@ internal static class Program
         long written = 0;
         foreach (var file in files)
         {
+            if (_atasChiuso) break;          // ATAS chiuso: non si allunga il giro
             if (Seen.Contains(file)) continue;
             try
             {
@@ -344,7 +384,7 @@ internal static class Program
     {
         var status = new JsonObject
         {
-            ["alive"] = true,
+            ["alive"] = !_done,
             ["pid"] = Environment.ProcessId,
             ["startedUtc"] = Started.ToString("O", CultureInfo.InvariantCulture),
             ["lastSweepUtc"] = _lastSweep.ToString("O", CultureInfo.InvariantCulture),
@@ -430,6 +470,10 @@ internal static class Program
             sb.Append(char.IsLetterOrDigit(ch) || ch is '_' or '-' or '.' ? ch : '_');
         return sb.ToString();
     }
+
+    // ATAS X su Windows gira come OFT.PlatformX: e' il processo che tiene aperta la cache.
+    private static bool AtasRunning() =>
+        System.Diagnostics.Process.GetProcessesByName("OFT.PlatformX").Length > 0;
 
     private static string AppData() => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ATAS X");

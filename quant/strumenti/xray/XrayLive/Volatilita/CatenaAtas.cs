@@ -19,11 +19,14 @@ internal sealed class CatenaAtas
 {
     private static readonly TimeZoneInfo NY = Cassa.NewYork;
     private readonly HttpClient _http;
-    public string Indirizzo { get; }
+    private readonly string _configurato;
+
+    /// <summary>L'indirizzo di adesso: quello annunciato dal bridge, se l'indirizzo dato e' il predefinito.</summary>
+    public string Indirizzo => Server.IndirizzoDelBridge.Di(_configurato);
 
     public CatenaAtas(string indirizzo)
     {
-        Indirizzo = indirizzo.TrimEnd('/');
+        _configurato = indirizzo.TrimEnd('/');
         _http = new HttpClient { Timeout = TimeSpan.FromSeconds(200) };
     }
 

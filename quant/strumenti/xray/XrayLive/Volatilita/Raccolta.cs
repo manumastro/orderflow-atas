@@ -486,6 +486,7 @@ internal sealed class Raccolta
         {
             var s = Gex.Giro(radice, adesso);
             Riga(GiornoNY(adesso), GexViva.RigaArchivio(s), $"gex-{radice}.jsonl");
+            Riga(GiornoNY(adesso), GexViva.RigaNodi(s), $"nodi-{radice}.jsonl");
         });
     }
 

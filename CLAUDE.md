@@ -65,6 +65,7 @@ stop; 16 ottobre 2026), e valgono gli obblighi della lettura discrezionale, tutt
 
 ## Regole Di Lavoro
 
+- **Contesto condiviso fra agenti**: ogni agente aggiorna i documenti canonici e il passaggio di consegne nel repository; non lascia decisioni o stato operativo solo nella propria memoria o conversazione. La regola comune e' in [AGENTS.md](AGENTS.md); la cronaca Skylit/ATAS del 24 novembre e' in [sessioni](docs/research/sessioni/2026-11-24-skylit-atas-e-passaggio-agenti.md).
 - **Nessuna regola operativa e' approvata.** Superare i cancelli dice che la prova non ha smentito
   la strategia, non che la strategia va usata.
 - **Le fasi chiuse restano chiuse**: il modello 40R come modello (le sue lezioni di metodo sono
@@ -91,6 +92,11 @@ stop; 16 ottobre 2026), e valgono gli obblighi della lettura discrezionale, tutt
   chart di ATAS, ed e' l'unica GEX che si mostra, in prezzi di ES** (5 novembre 2026): la regola e' in
   x-ray-in-vivo, "Come si legge". Cosa sono: [x-ray-in-vivo](quant/metodo/x-ray-in-vivo.md);
   **come si leggono insieme, in cassa e nello studio**: [come-si-leggono-le-opzioni-dal-vivo](quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md).
+- **L'MCP di ATAS si usa, ma mai per gli ordini** (12 novembre 2026): AI Connect di ATAS X da' foto
+  dei chart, numeri degli indicatori e comando del workspace; i dati di studi e backtest restano sul
+  bridge. Ordini, replay e connessioni sono vietati in `.claude/settings.json`; il token sta in
+  `ATAS_MCP_TOKEN`, mai nel repo. Prima di toccare un chart se ne salva il modello. La regola:
+  [l-mcp-di-atas](docs/research/metodo/l-mcp-di-atas.md).
 - **L'utente sta imparando le opzioni**: quando se ne parla, ogni termine si spiega in parole semplici,
   con cosa significa per il prezzo e quanto e' provato. La regola: `.claude/skills/studio-globale/SKILL.md`,
   "Le regole che valgono per tutte le fasi".

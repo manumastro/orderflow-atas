@@ -12,6 +12,13 @@
         "C:/Users/emanu/AppData/Local/ms-playwright-mcp/profilo-orderflow"
       ],
       "env": {}
+    },
+    "atas": {
+      "type": "http",
+      "url": "http://127.0.0.1:4823/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ATAS_MCP_TOKEN}"
+      }
     }
   }
 }

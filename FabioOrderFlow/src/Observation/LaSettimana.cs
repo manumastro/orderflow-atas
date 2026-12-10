@@ -35,6 +35,10 @@ public sealed partial class DataBridge
     [Range(1, 30)]
     public int SettimanaSedute { get; set; } = 10;
 
+    [Display(Name = "Session labels", GroupName = "Settimana",
+        Description = "Scrive sopra ogni seduta il giorno, il ruolo, la value area, il POC e lo spostamento del valore. Spento: restano solo il profilo e le linee (2 dicembre 2026, richiesta dell'utente).")]
+    public bool SettimanaScritte { get; set; } = true;
+
     private sealed record SedutaDellaSettimana(DateTime Giorno, int Da, int A, ProfiloFinestra P, bool InCorso);
 
     private SedutaDellaSettimana[] _settimana = Array.Empty<SedutaDellaSettimana>();
@@ -216,6 +220,11 @@ public sealed partial class DataBridge
             }
 
             // LA TESTA, sopra il massimo della seduta: giorno, nome, valore, spostamento.
+            if (!SettimanaScritte)
+            {
+                continue;
+            }
+
             var testa = new List<string>
             {
                 $"{Giorni[(int)s.Giorno.DayOfWeek][..3]} {s.Giorno:dd}{(sigla.Length > 0 ? "  " + sigla : string.Empty)}",

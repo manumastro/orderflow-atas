@@ -6,6 +6,8 @@ argument-hint: "[cartella del rapporto]"
 
 # Fase 3: La Gamma
 
+**Integrazione 24 novembre 2026:** la lettura comprende obbligatoriamente i nodi dell'indicatore sul workspace Skylit, i livelli di sessione e valore, e le verifiche di fonte, freschezza e conversione previste in [`quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md`](../../../quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md#integrazione-obbligatoria-nodi-sul-workspace-skylit-24-novembre-2026). Se i dati o la visualizzazione non sono verificabili, documentare la lacuna; non attribuire indipendenza a pagina e chart che leggono lo stesso dato.
+
 Come si coprono i dealer, e quindi se il mercato tende a **smorzare** o ad **amplificare** i movimenti.
 Il rapporto segue [`../studio-globale/modello-del-rapporto.md`](../studio-globale/modello-del-rapporto.md).
 
@@ -87,6 +89,20 @@ saltate), lo dichiari come limite del dato: non si rifa' il calcolo.
 
 ## Leggi, Nell'Ordine
 
+0. **Le mappe, prima di tutto** (2 dicembre 2026: e' il centro dello studio, vedi la skill
+   dell'orchestratore, "Lo studio si organizza intorno alle mappe"). Da `dati/mappe.json` (lo stesso file
+   in `dati-ES/`; contiene ES e NQ), per `SPXW` (X-Ray, scadenza di oggi: comanda), `SPX tutte`, `ES` e
+   `NQ`, `NQ 0DTE`:
+   - **il king**: strike, segno, valore; **i suoi spostamenti** nella seduta, con l'ora;
+   - **i nodi sopra e sotto il prezzo** nell'ultima mappa, con il segno, la forza in % del king
+     (`pct_king`) e la crescita in 10 minuti (`var10`); le soglie di Skylit, dichiarate come loro: sotto il
+     20-30% del king un nodo conta poco (vuoto), sopra il 30% e' un ostacolo;
+   - **la forma**: positivi (frenano) o negativi (fanno correre) sopra e sotto; **il segno non dice la direzione**;
+   - **chi e' cresciuto e chi si e' spento** (`variazioni`, e il confronto fra i `passi`);
+   - **le mappe sono d'accordo?** 3 su 3, 2 su 3, ognuna per conto suo; in dubbio vale SPX;
+   - **ogni livello di SPX con il prezzo di ES accanto**: strike + `base_es_meno_spx`, dichiarata.
+   Se `mappe.json` manca o ha `finestra` diversa da "cassa", lo dichiari (X-Ray spento, o prima dell'apertura).
+
 1. **Il regime** (convenzione A, quella dei fornitori e di ATAS): la GEX totale, il prezzo sopra o sotto
    lo zero gamma e quanto lontano; tutte le scadenze, entro sette giorni, lo 0DTE.
 2. **La convenzione B** [GPP]: dove pesa di piu' la copertura se i dealer fossero corti di tutto. Il
@@ -122,6 +138,12 @@ saltate), lo dichiari come limite del dato: non si rifa' il calcolo.
 8. **I paper**, come ipotesi e non come regola (BDLM, BB, e i finding della sintesi piu' recente).
 
 ## Scrivi `3-gamma.md`
+
+**Subito dopo In parole semplici, la sezione `## Le Mappe`** (2 dicembre 2026): una tabella per SPX
+(colonne: SPX, ES, segno, forza, in 10 minuti; il king in grassetto; sopra e sotto il prezzo), due o tre
+righe per NQ e per ES (catena), poi "Le mappe sono d'accordo?", "Cosa e' cambiato" e "Cosa farebbe
+cambiare la lettura". In parole semplici si apre con la riga delle mappe: cosa c'e' sopra, cosa c'e' sotto,
+dove sta il king e cosa sta facendo. Negli agganci per il quadro vanno i nodi piu' forti, con SPX in prezzi di ES.
 
 Una sezione **X-Ray** breve (5-8 righe) dopo il regime: freschezza, segno stimato dei market maker,
 zeri e picchi di SPX (nello studio di ES in prezzi di ES, senza confronto con la convenzione A); la riserva ogni volta (stima di un

@@ -21,7 +21,8 @@ internal sealed class Bordi
 {
     private static readonly string[] Giorni = { "lun", "mar", "mer", "gio", "ven", "sab", "dom" };
 
-    private readonly string _indirizzo;
+    private readonly string _configurato;
+    private string _indirizzo => IndirizzoDelBridge.Di(_configurato);
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
     private readonly ConcurrentDictionary<string, (DateTime quando, List<Bordo> bordi, string? nota)> _cache = new();
 
@@ -29,7 +30,7 @@ internal sealed class Bordi
 
     public Bordi(string indirizzo, ScaliniDalPonte? scalini = null)
     {
-        _indirizzo = indirizzo.TrimEnd('/');
+        _configurato = indirizzo.TrimEnd('/');
         _scalini = scalini ?? new ScaliniDalPonte(indirizzo);
     }
 

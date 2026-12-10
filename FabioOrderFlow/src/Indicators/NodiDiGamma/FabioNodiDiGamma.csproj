@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>FabioNodiDiGamma</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Una DLL a parte dal Data Bridge: un deploy dei nodi non ricarica i chart che usano il bridge.
+       LeSedute.cs e' lo stesso file: gli orari restano definiti in un posto solo. -->
+  <ItemGroup>
+    <Compile Include="..\..\Observation\NodiDiGamma.cs" Link="NodiDiGamma.cs" />
+    <Compile Include="..\..\Observation\LeSedute.cs" Link="LeSedute.cs" />
+  </ItemGroup>
+</Project>

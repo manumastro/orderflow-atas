@@ -225,6 +225,7 @@ volatilita' e gli scalini).
 | `/api/previsione?tipo&greca&asOf` | una previsione intera, e l'elenco di tutte quelle del giorno; dal 5 novembre `zeri` (il flip previsto), `seduta`, `taglioScadenza`, `alPrezzo`, `sintesi` |
 | `/api/quattro-domande?radice=ES\|NQ&giorno&ts` | **(5 novembre 2026)** le opzioni in quattro domande: il regime (con "segnali opposti" quando il prezzo e lo 0DTE non concordano), il meteo, i muri vicini ai bordi del valore, il grilletto. Tutti i prezzi in ES (o NQ). La regola sta in `Server/QuattroDomande.cs`, una copia sola: `xray_query.quattro_domande` la legge da qui |
 | `/api/scalini?radice=NQ\|ES&giorno` | **(5 novembre 2026)** gli scalini di mese, settimana e giorno e il ping-pong del giornaliero, dal chart Daily del continuo con lo scarto del rollover. La regola sta in `Server/Scalini.cs`, una copia sola: la usano i bordi del valore, e `FabioOrderFlow/tools/gli_scalini.py` (il giro e lo studio) e' il client. Le chiavi sono quelle del dizionario Python di prima; senza bridge o senza il chart, 503 con l'`errore` |
+| `/api/nodi?radice=ES\|NQ&giorni&da&massimo&ampiezza` | **(24 novembre 2026)** i nodi di gamma nel tempo per l'indicatore *Nodi di gamma* di ATAS: per fonte (su ES X-Ray `SPXW`, `SPXW+1`, `SPX`, `SPX tutte` e la catena `ES`, `ES 0DTE`; su NQ la catena `NQ`, `NQ 0DTE`), una colonna al minuto `[ts, riferimento, [[strike, valore], ...]]` con gli strike piu' forti. `da` (ms) chiede solo le colonne nuove; senza `da` c'e' anche `volatilita`, le chiusure giornaliere di VIX o VXN per i livelli sigma. La regola sta in `Server/Nodi.cs`; il documento e' [i-nodi-di-gamma-sul-chart](../../../docs/research/metodo/i-nodi-di-gamma-sul-chart.md) |
 
 ### La Gestione
 
@@ -449,3 +450,10 @@ dati e il task. Quando si cambia il lettore, si cambia qui.
   mentre qualcuno guarda.
 - La chiave dipende dal MachineGuid e dall'utente di Windows: su un altro PC o con un altro utente la
   cache di ATAS e' un'altra, e va letta li'.
+- **Quando ATAS aggiorna il plugin X-Ray** (7 dicembre 2026, 15:17), il plugin nuovo puo' non lasciarsi
+  leggere: tipi WPF (`PresentationCore`) che il lettore non carica, e id delle stringhe cifrate cambiati.
+  `Cache.DeriveKey` salta i metodi illeggibili e, se il plugin nuovo fallisce, ricava la chiave dalle sue
+  copie in `Indicators\Backups` (`<guid>_backup_*.dll`, la piu' recente prima), ognuna nel suo
+  `AssemblyLoadContext`. Il log lo dice ("chiave dalla copia ..."). La formula della chiave non e'
+  cambiata: lo stesso giorno 416 chunk nuovi sono stati letti con 0 errori. Se un giorno anche la
+  formula cambiasse, nessuna copia basterebbe e i chunk nuovi darebbero errori di verifica.

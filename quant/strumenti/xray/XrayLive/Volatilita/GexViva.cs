@@ -197,6 +197,26 @@ internal sealed class GexViva
         totale0 = s.Oggi?.Totale, zero0 = s.Oggi?.Zero, callWall0 = s.Oggi?.CallWall, putWall0 = s.Oggi?.PutWall,
     };
 
+    /// <summary>
+    /// La riga di un minuto dei nodi (nodi-NQ.jsonl, nodi-ES.jsonl; 24 novembre 2026): gli strike con la GEX
+    /// netta piu' grande in valore assoluto, di tutte le scadenze e dello 0DTE, dal piu' forte. Servono ai
+    /// pallini dell'indicatore "Nodi di gamma" (<see cref="Server.Nodi"/>): gex-*.jsonl tiene solo il riassunto.
+    /// </summary>
+    public static object RigaNodi(Stato s, int massimo = 40)
+    {
+        static double[][] Forti(Profilo? p, int massimo) => p is null
+            ? Array.Empty<double[]>()
+            : p.Strike.Select(x => new[] { x.strike, Math.Round(x.call + x.put, 2) }).Where(x => x[1] != 0)
+                .OrderByDescending(x => Math.Abs(x[1])).Take(massimo).ToArray();
+        return new
+        {
+            ts = new DateTimeOffset(s.Calcolo!.Value).ToUnixTimeMilliseconds(),
+            future = s.Future,
+            tutte = Forti(s.Tutte, massimo),
+            oggi = Forti(s.Oggi, massimo),
+        };
+    }
+
     public static string Descrivi(Stato s) => string.Create(CultureInfo.InvariantCulture,
         $"{s.Strumento} {s.Righe.Count} scadenze, future {s.Future}, GEX {s.Tutte?.Totale}, zero {s.Tutte?.Zero}");
 }

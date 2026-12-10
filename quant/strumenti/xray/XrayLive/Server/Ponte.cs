@@ -60,11 +60,14 @@ internal sealed class Ponte
 
     public Ponte(string indirizzo)
     {
-        Indirizzo = indirizzo.TrimEnd('/');
+        _configurato = indirizzo.TrimEnd('/');
         _http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
     }
 
-    public string Indirizzo { get; }
+    private readonly string _configurato;
+
+    /// <summary>L'indirizzo di adesso: quello annunciato dal bridge, se l'indirizzo dato e' il predefinito.</summary>
+    public string Indirizzo => IndirizzoDelBridge.Di(_configurato);
 
     public sealed record Base(double? Valore, int Campioni, string? Giorno, string Fonte);
 

@@ -3,4 +3,7 @@
   <Folder Name="/Indicators/DataBridge/">
     <Project Path="Indicators/DataBridge/FabioDataBridge.csproj" />
   </Folder>
+  <Folder Name="/Indicators/NodiDiGamma/">
+    <Project Path="Indicators/NodiDiGamma/FabioNodiDiGamma.csproj" />
+  </Folder>
 </Solution>

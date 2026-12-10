@@ -1,4 +1,34 @@
 {
+  "permissions": {
+    "deny": [
+      "mcp__atas__orders_place",
+      "mcp__atas__orders_place_oco",
+      "mcp__atas__orders_modify",
+      "mcp__atas__orders_cancel",
+      "mcp__atas__positions_close",
+      "mcp__atas__following_start",
+      "mcp__atas__following_set_group",
+      "mcp__atas__following_set_follower",
+      "mcp__atas__trading_set_lock",
+      "mcp__atas__trading_set_account",
+      "mcp__atas__trading_set_account_sync",
+      "mcp__atas__replay_enter",
+      "mcp__atas__replay_start",
+      "mcp__atas__replay_play",
+      "mcp__atas__connectors_connect",
+      "mcp__atas__connectors_disconnect",
+      "mcp__atas__connectors_create_settings",
+      "mcp__atas__connectors_update_settings",
+      "mcp__atas__connectors_remove_settings",
+      "mcp__atas__connectors_set_auto_connect_enabled",
+      "mcp__atas__connectors_set_market_data_enabled",
+      "mcp__atas__platform_exit",
+      "mcp__atas__hotkeys_set",
+      "mcp__atas__hotkeys_reset",
+      "mcp__atas__dom_add_column",
+      "mcp__atas__commissions_set"
+    ]
+  },
   "hooks": {
     "UserPromptSubmit": [
       {

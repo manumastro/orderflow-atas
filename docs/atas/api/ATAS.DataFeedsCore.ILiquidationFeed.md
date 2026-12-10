@@ -1,0 +1,287 @@
+<!-- Fonte: https://docs.atas.net/api/ATAS.DataFeedsCore.ILiquidationFeed.html, scaricata il 2026-11-12 -->
+
+# Interface ILiquidationFeed
+
+**Namespace**
+ATAS.[DataFeedsCore](ATAS.DataFeedsCore.md)
+
+**Assembly**
+ATAS.DataFeedsCore.dll
+
+ Provides liquidation orders stream for securities
+
+```
+public interface ILiquidationFeed : IDataFeedConnector, ILoggerSource
+```
+
+**Inherited Members**
+
+ [IDataFeedConnector.IsMarketDataSubscribed(Security, SubscriptionType)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsMarketDataSubscribed_ATAS_DataFeedsCore_Security_ATAS_DataFeedsCore_SubscriptionType_)
+
+ [IDataFeedConnector.Connect()](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Connect)
+
+ [IDataFeedConnector.Disconnect()](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Disconnect)
+
+ [IDataFeedConnector.ConnectAsync()](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ConnectAsync)
+
+ [IDataFeedConnector.DisconnectAsync()](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_DisconnectAsync)
+
+ [IDataFeedConnector.RegisterOrderAsync(Order)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_RegisterOrderAsync_ATAS_DataFeedsCore_Order_)
+
+ [IDataFeedConnector.ModifyOrderAsync(Order, Order)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ModifyOrderAsync_ATAS_DataFeedsCore_Order_ATAS_DataFeedsCore_Order_)
+
+ [IDataFeedConnector.CancelOrderAsync(Order)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_CancelOrderAsync_ATAS_DataFeedsCore_Order_)
+
+ [IDataFeedConnector.CancelOrder(Order)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_CancelOrder_ATAS_DataFeedsCore_Order_)
+
+ [IDataFeedConnector.RegisterOrder(Order)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_RegisterOrder_ATAS_DataFeedsCore_Order_)
+
+ [IDataFeedConnector.ModifyOrder(Order, Order)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ModifyOrder_ATAS_DataFeedsCore_Order_ATAS_DataFeedsCore_Order_)
+
+ [IDataFeedConnector.TryGetOrder(long)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_TryGetOrder_System_Int64_)
+
+ [IDataFeedConnector.GetPosition(Portfolio, Security, TPlusLimits?)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GetPosition_ATAS_DataFeedsCore_Portfolio_ATAS_DataFeedsCore_Security_System_Nullable_ATAS_DataFeedsCore_TPlusLimits__)
+
+ [IDataFeedConnector.ClosePositionAsync(Position)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ClosePositionAsync_ATAS_DataFeedsCore_Position_)
+
+ [IDataFeedConnector.ClosePositionsAsync(Portfolio)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ClosePositionsAsync_ATAS_DataFeedsCore_Portfolio_)
+
+ [IDataFeedConnector.GoFlatAsync(Portfolio)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GoFlatAsync_ATAS_DataFeedsCore_Portfolio_)
+
+ [IDataFeedConnector.SubscribeToMarketData(IEnumerable, SubscriptionType)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SubscribeToMarketData_System_Collections_Generic_IEnumerable_ATAS_DataFeedsCore_Security__ATAS_DataFeedsCore_SubscriptionType_)
+
+ [IDataFeedConnector.SubscribeToMarketData(Security, SubscriptionType)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SubscribeToMarketData_ATAS_DataFeedsCore_Security_ATAS_DataFeedsCore_SubscriptionType_)
+
+ [IDataFeedConnector.UnsubscribeFromMarketData(IEnumerable, SubscriptionType)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_UnsubscribeFromMarketData_System_Collections_Generic_IEnumerable_ATAS_DataFeedsCore_Security__ATAS_DataFeedsCore_SubscriptionType_)
+
+ [IDataFeedConnector.UnsubscribeFromMarketData(Security, SubscriptionType)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_UnsubscribeFromMarketData_ATAS_DataFeedsCore_Security_ATAS_DataFeedsCore_SubscriptionType_)
+
+ [IDataFeedConnector.SearchSecurities(SecurityFilter)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SearchSecurities_ATAS_DataFeedsCore_SecurityFilter_)
+
+ [IDataFeedConnector.SearchSecuritiesAsync(SecurityFilter)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SearchSecuritiesAsync_ATAS_DataFeedsCore_SecurityFilter_)
+
+ [IDataFeedConnector.GetRoutes(Security)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GetRoutes_ATAS_DataFeedsCore_Security_)
+
+ [IDataFeedConnector.GetPortfolios(Security)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GetPortfolios_ATAS_DataFeedsCore_Security_)
+
+ [IDataFeedConnector.GetTradingPortfolio(Portfolio, Security)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GetTradingPortfolio_ATAS_DataFeedsCore_Portfolio_ATAS_DataFeedsCore_Security_)
+
+ [IDataFeedConnector.ChangeMarginParametersAsync(Position, bool?, decimal?)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ChangeMarginParametersAsync_ATAS_DataFeedsCore_Position_System_Nullable_System_Boolean__System_Nullable_System_Decimal__)
+
+ [IDataFeedConnector.ChangeIsolatedMarginAsync(Position, decimal)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ChangeIsolatedMarginAsync_ATAS_DataFeedsCore_Position_System_Decimal_)
+
+ [IDataFeedConnector.CalcLiquidationPrice(Position, decimal)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_CalcLiquidationPrice_ATAS_DataFeedsCore_Position_System_Decimal_)
+
+ [IDataFeedConnector.CalcIsolatedMarginChangeRange(Position)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_CalcIsolatedMarginChangeRange_ATAS_DataFeedsCore_Position_)
+
+ [IDataFeedConnector.ConvertCurrency(Security, string, string, decimal, decimal?, bool)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ConvertCurrency_ATAS_DataFeedsCore_Security_System_String_System_String_System_Decimal_System_Nullable_System_Decimal__System_Boolean_)
+
+ [IDataFeedConnector.CalcMaxOrderVolume(OrderTypes, Security, Portfolio, OrderDirections, decimal?)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_CalcMaxOrderVolume_ATAS_DataFeedsCore_OrderTypes_ATAS_DataFeedsCore_Security_ATAS_DataFeedsCore_Portfolio_ATAS_DataFeedsCore_OrderDirections_System_Nullable_System_Decimal__)
+
+ [IDataFeedConnector.CalcOrderCost(OrderTypes, Security, Portfolio, OrderDirections, decimal?, decimal, out object, bool)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_CalcOrderCost_ATAS_DataFeedsCore_OrderTypes_ATAS_DataFeedsCore_Security_ATAS_DataFeedsCore_Portfolio_ATAS_DataFeedsCore_OrderDirections_System_Nullable_System_Decimal__System_Decimal_System_Object__System_Boolean_)
+
+ [IDataFeedConnector.GetSecurityTradingOptions(Security)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GetSecurityTradingOptions_ATAS_DataFeedsCore_Security_)
+
+ [IDataFeedConnector.GetMyTradesAsync(Portfolio, Security, DateTime, DateTime)](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_GetMyTradesAsync_ATAS_DataFeedsCore_Portfolio_ATAS_DataFeedsCore_Security_System_DateTime_System_DateTime_)
+
+ [IDataFeedConnector.Id](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Id)
+
+ [IDataFeedConnector.IsSupportedServerOCO](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedServerOCO)
+
+ [IDataFeedConnector.IsSupportedStopOrders](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedStopOrders)
+
+ [IDataFeedConnector.IsSupportedTradingFunctions](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedTradingFunctions)
+
+ [IDataFeedConnector.IsConnected](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsConnected)
+
+ [IDataFeedConnector.ConnectionState](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ConnectionState)
+
+ [IDataFeedConnector.MarketDataDelayPeriod](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MarketDataDelayPeriod)
+
+ [IDataFeedConnector.IsSupportedRussianMarket](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedRussianMarket)
+
+ [IDataFeedConnector.IsSupportedAmericanFutures](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedAmericanFutures)
+
+ [IDataFeedConnector.IsSupportedAmericanStocks](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedAmericanStocks)
+
+ [IDataFeedConnector.IsSupportedCrypto](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedCrypto)
+
+ [IDataFeedConnector.IsSupportedCfd](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedCfd)
+
+ [IDataFeedConnector.IsSupportedMaxOrderCalculation](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedMaxOrderCalculation)
+
+ [IDataFeedConnector.IsSupportedServerTime](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedServerTime)
+
+ [IDataFeedConnector.MarketDataStreamEnabled](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MarketDataStreamEnabled)
+
+ [IDataFeedConnector.AllowUpdatePositionsPnL](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_AllowUpdatePositionsPnL)
+
+ [IDataFeedConnector.Factory](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Factory)
+
+ [IDataFeedConnector.DefaultTimeSyncManager](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_DefaultTimeSyncManager)
+
+ [IDataFeedConnector.ExchangeInfoProvider](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ExchangeInfoProvider)
+
+ [IDataFeedConnector.DataPath](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_DataPath)
+
+ [IDataFeedConnector.LatencyManager](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_LatencyManager)
+
+ [IDataFeedConnector.SubscriptionStatistics](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SubscriptionStatistics)
+
+ [IDataFeedConnector.IsFullLicense](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsFullLicense)
+
+ [IDataFeedConnector.NeedRebatesCheck](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NeedRebatesCheck)
+
+ [IDataFeedConnector.IsSupportedGoFlat](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_IsSupportedGoFlat)
+
+ [IDataFeedConnector.Securities](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Securities)
+
+ [IDataFeedConnector.Portfolios](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Portfolios)
+
+ [IDataFeedConnector.MyTrades](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MyTrades)
+
+ [IDataFeedConnector.Orders](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Orders)
+
+ [IDataFeedConnector.Positions](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Positions)
+
+ [IDataFeedConnector.RefreshSecuritiesTime](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_RefreshSecuritiesTime)
+
+ [IDataFeedConnector.HasPendingActions](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_HasPendingActions)
+
+ [IDataFeedConnector.ServerMode](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ServerMode)
+
+ [IDataFeedConnector.ReconnectOnFirstConnect](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ReconnectOnFirstConnect)
+
+ [IDataFeedConnector.ConnectionStateChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_ConnectionStateChanged)
+
+ [IDataFeedConnector.Connected](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Connected)
+
+ [IDataFeedConnector.Disconnected](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Disconnected)
+
+ [IDataFeedConnector.NewMyTrades](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewMyTrades)
+
+ [IDataFeedConnector.NewOrders](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewOrders)
+
+ [IDataFeedConnector.NewPositions](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewPositions)
+
+ [IDataFeedConnector.NewPortfolios](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewPortfolios)
+
+ [IDataFeedConnector.NewSecurities](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewSecurities)
+
+ [IDataFeedConnector.RemoveSecurities](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_RemoveSecurities)
+
+ [IDataFeedConnector.OrderChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_OrderChanged)
+
+ [IDataFeedConnector.OrdersRegisterFailed](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_OrdersRegisterFailed)
+
+ [IDataFeedConnector.OrdersCancelFailed](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_OrdersCancelFailed)
+
+ [IDataFeedConnector.OrderModifyFailed](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_OrderModifyFailed)
+
+ [IDataFeedConnector.PortfoliosChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_PortfoliosChanged)
+
+ [IDataFeedConnector.PositionsChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_PositionsChanged)
+
+ [IDataFeedConnector.BestBidAskUpdates](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_BestBidAskUpdates)
+
+ [IDataFeedConnector.MarketDepthsUpdate](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MarketDepthsUpdate)
+
+ [IDataFeedConnector.MarketDepthsReset](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MarketDepthsReset)
+
+ [IDataFeedConnector.MarketByOrdersReset](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MarketByOrdersReset)
+
+ [IDataFeedConnector.MarketByOrderChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_MarketByOrderChanged)
+
+ [IDataFeedConnector.NewTrades](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewTrades)
+
+ [IDataFeedConnector.NewMboTrade](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewMboTrade)
+
+ [IDataFeedConnector.SecurityChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SecurityChanged)
+
+ [IDataFeedConnector.SecuritySummaryChanged](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SecuritySummaryChanged)
+
+ [IDataFeedConnector.Error](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_Error)
+
+ [IDataFeedConnector.SearchSecuritiesResult](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_SearchSecuritiesResult)
+
+ [IDataFeedConnector.RegisterSecurityResult](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_RegisterSecurityResult)
+
+ [IDataFeedConnector.NewNews](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_NewNews)
+
+ [IDataFeedConnector.RebateReceived](ATAS.DataFeedsCore.IDataFeedConnector.md#ATAS_DataFeedsCore_IDataFeedConnector_RebateReceived)
+
+ [ILoggerSource.LoggerId](Utils.Common.Logging.ILoggerSource.md#Utils_Common_Logging_ILoggerSource_LoggerId)
+
+ [ILoggerSource.LoggerName](Utils.Common.Logging.ILoggerSource.md#Utils_Common_Logging_ILoggerSource_LoggerName)
+
+ [ILoggerSource.LoggingLevel](Utils.Common.Logging.ILoggerSource.md#Utils_Common_Logging_ILoggerSource_LoggingLevel)
+
+ [ILoggerSource.ParentLoggerSource](Utils.Common.Logging.ILoggerSource.md#Utils_Common_Logging_ILoggerSource_ParentLoggerSource)
+
+ [ILoggerSource.ChildLoggerSources](Utils.Common.Logging.ILoggerSource.md#Utils_Common_Logging_ILoggerSource_ChildLoggerSources)
+
+ [ILoggerSource.LoggerSettingsChanged](Utils.Common.Logging.ILoggerSource.md#Utils_Common_Logging_ILoggerSource_LoggerSettingsChanged)
+
+**Extension Methods**
+
+ [Extensions.CanSubscribeMarketData(IDataFeedConnector)](ATAS.DataFeedsCore.Extensions.md#ATAS_DataFeedsCore_Extensions_CanSubscribeMarketData_ATAS_DataFeedsCore_IDataFeedConnector_)
+
+ [Extensions.CreateOrderToClosePosition(IDataFeedConnector, Position, decimal?, bool)](ATAS.DataFeedsCore.Extensions.md#ATAS_DataFeedsCore_Extensions_CreateOrderToClosePosition_ATAS_DataFeedsCore_IDataFeedConnector_ATAS_DataFeedsCore_Position_System_Nullable_System_Decimal__System_Boolean_)
+
+ [Extensions.ConvertToMyTrade(T, Portfolio, Security, Action)](ATAS.DataFeedsCore.Extensions.md#ATAS_DataFeedsCore_Extensions_ConvertToMyTrade__1___0_ATAS_DataFeedsCore_Portfolio_ATAS_DataFeedsCore_Security_System_Action_ATAS_DataFeedsCore_MyTrade___0__)
+
+ [LoggerHelper.DisposeLogger(object)](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_DisposeLogger_System_Object_)
+
+ [LoggerHelper.LogDebug(object, string, params object?[])](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_LogDebug_System_Object_System_String_System_Object___)
+
+ [LoggerHelper.LogError(object, string, Exception, bool)](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_LogError_System_Object_System_String_System_Exception_System_Boolean_)
+
+ [LoggerHelper.LogError(object, string, params object?[])](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_LogError_System_Object_System_String_System_Object___)
+
+ [LoggerHelper.LogFatal(object, string, Exception, bool)](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_LogFatal_System_Object_System_String_System_Exception_System_Boolean_)
+
+ [LoggerHelper.LogInfo(object, string, params object?[])](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_LogInfo_System_Object_System_String_System_Object___)
+
+ [LoggerHelper.LogWarn(object, string, params object?[])](Utils.Common.Logging.LoggerHelper.md#Utils_Common_Logging_LoggerHelper_LogWarn_System_Object_System_String_System_Object___)
+
+## Methods
+
+### SubscribeToLiquidationData(IEnumerable?)
+
+ Subscribes to liquidation order stream.
+
+```
+void SubscribeToLiquidationData(IEnumerable? securities = null)
+```
+
+#### Parameters
+
+**`securities` IEnumerable**
+
+ An optional list of securities to subscribe, null will subscribe to all available securities
+
+### UnsubscribeFromLiquidationData(IEnumerable?)
+
+ Removes subscription for liquidation orders
+
+```
+void UnsubscribeFromLiquidationData(IEnumerable? securities = null)
+```
+
+#### Parameters
+
+**`securities` IEnumerable**
+
+## Events
+
+### NewLiquidations
+
+ Fires when new liquidation comes from exchange
+
+```
+event Action> NewLiquidations
+```
+
+#### Event Type
+
+**Action>**

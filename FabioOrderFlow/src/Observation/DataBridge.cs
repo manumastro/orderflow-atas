@@ -1227,7 +1227,7 @@ public sealed partial class DataBridge : Indicator
         // assenza. Un chart vuoto non dice se manca il dato o manca il disegno.
         try
         {
-            RenderWatchPanel(context);
+            // Il bridge continua a misurare e pubblicare i dati, senza pannello sul chart.
         }
         catch (Exception errore)
         {
@@ -1289,11 +1289,11 @@ public sealed partial class DataBridge : Indicator
         // dalle regole, e un guasto qui non puo' portarsi via il resto.
         try
         {
-            DisegnaLeZone(context, area, dataRight);
+            // Le zone vengono disegnate dall'indicatore Nodi di gamma.
             DisegnaGliLvn(context, area, dataRight);
             if (ruolo == RuoloDelChart.Seduta)
             {
-                DisegnaLegenda(context, area);
+                // Nessuna legenda del bridge sul chart.
             }
         }
         catch (Exception errore)

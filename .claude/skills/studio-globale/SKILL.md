@@ -21,6 +21,32 @@ che ogni fase rispetta in [`modello-del-rapporto.md`](modello-del-rapporto.md).
 uno dopo l'altro, e quattro fasi hanno preso un'ora. Ora il codice misura tutto una volta, gli
 agenti leggono file e non hanno Bash, e il confronto fra le fasi lo fa solo il quadro.
 
+## Lo Studio Si Organizza Intorno Alle Mappe
+
+Dal 2 dicembre 2026, decisione dell'utente ("questo e' lo studio che deve essere fatto, con macro, COT
+eccetera, come oggi ma piu' organizzato"): **il centro dello studio e' la lettura a mappe dei nodi di
+gamma**, nello stile dei post di Skylit e con i nostri dati. Macro, COT e order flow restano, come
+gradini intorno. Il comando dal vivo e' [`/mappe`](../../commands/mappe.md); lo schema e le regole sono
+gli stessi.
+
+| gradino | fase | cosa da' alla lettura |
+|---|---|---|
+| il mondo | 1 macro | il contesto: tassi, volatilita', dollaro, il calendario del giorno |
+| le posizioni | 2 COT | chi e' lungo e chi e' corto, a settimane |
+| **le mappe** | **3 gamma** | **il king e i suoi spostamenti, i nodi sopra e sotto il prezzo, chi cresce e chi si spegne, su SPX (X-Ray), ES e NQ; se le mappe sono d'accordo** |
+| il prezzo | 4 order flow | dove sta il prezzo rispetto al valore e ai nodi, se assorbe o rompe |
+| il quadro | 5 | le mappe al centro, con cosa le conferma e cosa le smentisce dagli altri gradini |
+
+- **Il codice misura** (`studio/nodi_nel_tempo.py`, dentro la fonte `gex` del collettore: `dati/mappe.json`),
+  **l'agente legge e interpreta**: la scheda non si da' vuota.
+- **SPX comanda** (e' l'unica mappa che cambia davvero in cassa), e **ogni suo livello si scrive con il
+  prezzo di ES accanto**: strike + base ES-SPX, dichiarata. NQ resta nei suoi punti.
+- **Una forma sola non basta**: si leggono le mappe insieme, poi il prezzo. Conta il movimento (un king
+  che si sposta, un nodo che cresce in fretta) piu' della foto ferma.
+- I limiti si dicono ogni volta: X-Ray e' la stima di OptionsDepth, in unita' non dichiarate; le catene
+  CME di ES e NQ usano l'open interest di ieri; SPY, QQQ e NDX mancano; **nessun nodo e' provato come
+  livello**. Niente segnali.
+
 ## La Velocita' E' Un Requisito
 
 Richiesta dell'utente del 15 ottobre 2026: "lo studio deve essere veloce". **Lo studio intero sta sotto
@@ -94,7 +120,7 @@ spiegare: si misura dove va il tempo e si toglie lavoro agli agenti, non control
    - lancia la raccolta in background;
    - appena i file di una fase sono riscritti dopo l'avvio, sposta il suo rapporto vecchio e lancia il
      suo agente. Macro: `macro.json`. COT: `cot.json`. Order flow: `tab-ruoli.json`, `sedute-<strumento>.json`,
-     `pannello.json`. Gamma: `gex-<strumento>.json` (e `xray.json`, X-Ray su SPX, in meno di un secondo);
+     `pannello.json`. Gamma: `gex-<strumento>.json` (e `xray.json`, X-Ray su SPX, e `mappe.json`, i nodi nel tempo, in pochi secondi);
    - dagli agenti che partono prima della fine, di' che `raccolta.json` sara' riscritto dopo.
 
    Il quadro parte solo a raccolta finita e a rapporti consegnati. Leggi `dati/raccolta.json`: per ogni
@@ -127,6 +153,8 @@ spiegare: si misura dove va il tempo e si toglie lavoro agli agenti, non control
    all'umano"; lo schema fisso a gradini, "piu' chiaro e schematico"). Nell'ordine:
    - la sezione **In parole semplici** di `5-quadro.md`, com'e': il punto, i gradini dal piu' ampio
      al piu' vicino, i prezzi da guardare, quando, cambia idea se, quanto e' provato, le parole;
+   - dentro quella sezione c'e' **la tabella delle mappe** (2 dicembre 2026): va riportata intera, con i
+     prezzi di SPX e di ES;
    - l'eta' dei dati di ogni fase, in una riga.
 
    Il testo si prende da `5-quadro.md`, senza aggiungere niente. Le sezioni tecniche (gli agganci, le

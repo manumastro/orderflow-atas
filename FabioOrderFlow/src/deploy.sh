@@ -33,8 +33,10 @@ copy_indicator() {
 }
 
 copy_indicator "DataBridge" "FabioDataBridge"
+# i nodi di gamma (24 novembre 2026): una DLL a parte, con il suo indicatore "Nodi di gamma"
+copy_indicator "NodiDiGamma" "FabioNodiDiGamma"
 
-echo "FabioDataBridge.dll deployed to $atas_ind."
+echo "FabioDataBridge.dll and FabioNodiDiGamma.dll deployed to $atas_ind."
 # ATAS X ricarica l'indicatore da solo dopo la copia, e in replay non perde la posizione:
 # verificato il 20 settembre 2026 ricaricando il motore dei livelli col replay fermo. Il vecchio
 # ATAS 8 invece richiedeva il riavvio, ed e' da li' che veniva l'istruzione precedente.

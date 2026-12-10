@@ -141,4 +141,43 @@ internal sealed class Yahoo
         _cache[chiave] = (DateTime.UtcNow, punti);
         return punti;
     }
+
+    private readonly ConcurrentDictionary<string, (DateTime quando, List<(string giorno, double v)> chiusure)> _giornaliere = new();
+
+    /// <summary>
+    /// Le chiusure giornaliere di un indice (^VIX, ^VXN) negli ultimi tre mesi, per giorno di New York (24 novembre
+    /// 2026): servono ai livelli sigma dell'indicatore "Nodi di gamma". Si rileggono al massimo ogni 30 minuti.
+    /// </summary>
+    public List<(string giorno, double v)> ChiusureGiornaliere(string simbolo)
+    {
+        if (_giornaliere.TryGetValue(simbolo, out var c) && DateTime.UtcNow - c.quando < TimeSpan.FromMinutes(30)) return c.chiusure;
+        string url = $"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(simbolo)}?interval=1d&range=3mo";
+        var out_ = new List<(string, double)>();
+        try
+        {
+            using var doc = JsonDocument.Parse(_http.GetStringAsync(url).GetAwaiter().GetResult());
+            var r = doc.RootElement.GetProperty("chart").GetProperty("result")[0];
+            if (r.TryGetProperty("timestamp", out var tss))
+            {
+                var chiusure = r.GetProperty("indicators").GetProperty("quote")[0].GetProperty("close");
+                int i = 0;
+                foreach (var t in tss.EnumerateArray())
+                {
+                    var v = chiusure[i++];
+                    if (v.ValueKind != JsonValueKind.Number) continue;
+                    string giorno = Raccolta.GiornoNY(DateTimeOffset.FromUnixTimeSeconds(t.GetInt64()).UtcDateTime);
+                    out_.Add((giorno, Math.Round(v.GetDouble(), 2)));
+                }
+            }
+            Ok(simbolo);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException or KeyNotFoundException
+                                       or InvalidOperationException or IndexOutOfRangeException)
+        {
+            Errore(simbolo, ex.Message);
+            if (c.chiusure is { Count: > 0 }) return c.chiusure;
+        }
+        _giornaliere[simbolo] = (DateTime.UtcNow, out_);
+        return out_;
+    }
 }

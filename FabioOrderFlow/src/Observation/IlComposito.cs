@@ -240,8 +240,8 @@ public sealed partial class DataBridge
         }
 
         var font = new RenderFont("Arial", Math.Max(7, LevelFontSize - 1));
-        var arancio = Color.FromArgb(255, 247, 150, 70);
-        var oro = Color.FromArgb(255, 255, 213, 79);
+        var arancio = Color.FromArgb(255, 108, 148, 214);
+        var oro = Color.FromArgb(255, 235, 235, 235);
 
         // IL PROFILO, sul quarto destro dell'area dei dati.
         var larghezza = Math.Max(80, (dataRight - area.Left) / 4);
@@ -305,6 +305,8 @@ public sealed partial class DataBridge
 
         // DOVE STA IL PREZZO, in alto a sinistra: sul composito grezzo, e su quello aggiustato al
         // rollover quando l'M1 c'e'. Se i due dicono cose diverse, vale l'aggiustato.
+        return; // Il composito resta visibile, senza il pannello descrittivo.
+#pragma warning disable CS0162
         var prezzoOra = GetCandle(CurrentBar - 1).Close;
         var testa = new List<(string Testo, Color Colore)>
         {
@@ -332,5 +334,6 @@ public sealed partial class DataBridge
             context.DrawString(testo, font, colore, area.Left + 10, yTesto);
             yTesto += altoRiga;
         }
+#pragma warning restore CS0162
     }
 }

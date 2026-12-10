@@ -46,6 +46,7 @@ internal sealed class Servitore
     private readonly Bordi _bordi;
     private readonly ScaliniDalPonte _scalini;
     private readonly QuattroDomande _quattro;
+    private readonly Nodi _nodi;
     private readonly CancellationTokenSource _stop = new();
     private readonly DateTime _avviato = DateTime.UtcNow;
     private WebApplication? _app;
@@ -67,9 +68,12 @@ internal sealed class Servitore
         string datiVol = Path.GetFullPath(Path.Combine(root, "..", "volatilita"));
         string repo = Path.GetFullPath(Path.Combine(root, "..", "..", ".."));
         _raccolta = new Volatilita.Raccolta(datiVol, bridge, repo);
-        _vol = new Volatilita.MisureVol(_magazzino, _ponte, _misure, _raccolta, new Volatilita.Yahoo(), StatoXray, _bordi);
+        var yahoo = new Volatilita.Yahoo();
+        _vol = new Volatilita.MisureVol(_magazzino, _ponte, _misure, _raccolta, yahoo, StatoXray, _bordi);
         // le opzioni in quattro domande (5 novembre 2026): la regola sta qui, xray_query.py la legge da /api/quattro-domande
         _quattro = new QuattroDomande(_misure, _vol, _bordi);
+        // i nodi di gamma nel tempo, per l'indicatore di ATAS (24 novembre 2026)
+        _nodi = new Nodi(_magazzino, _misure, _raccolta, yahoo);
         // le letture dal vivo dell'agente (2 novembre 2026): le scrive scripts/scrivi_lettura.py, la pagina le mostra
         // con il prezzo di adesso dello strumento dell'ultima lettura (5 novembre 2026), dal bridge
         _letture = new Letture(Path.GetFullPath(Path.Combine(root, "..", "letture")), radice => _raccolta.PrezzoDi(radice, DateTime.UtcNow));
@@ -177,6 +181,11 @@ internal sealed class Servitore
             var s = _scalini.Di(r, string.IsNullOrEmpty(giorno) ? null : giorno);
             return s.Misura is { } m ? Results.Json(m) : Results.Json(new { errore = s.Errore }, statusCode: 503);
         });
+        // i nodi di gamma nel tempo per l'indicatore "Nodi di gamma" di ATAS (24 novembre 2026): per fonte, al minuto,
+        // gli strike piu' forti; `da` (ms) per chiedere solo le colonne nuove
+        api.MapGet("/nodi", (string? radice, int? giorni, long? da, int? massimo, double? ampiezza) =>
+            Results.Json(_nodi.Di(Scelta(radice?.ToUpperInvariant(), "ES", "ES", "NQ"), giorni is >= 1 and <= 10 ? giorni.Value : 3, da,
+                massimo is >= 1 and <= 40 ? massimo.Value : 20, Ampiezza(ampiezza, 3))));
         api.MapGet("/es/gex-confronto", (string? giorno, long? ts) => Con(giorno, g => _vol.EsConfronto(g, ts), ts));
 
         app.StartAsync().GetAwaiter().GetResult();

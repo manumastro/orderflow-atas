@@ -201,7 +201,7 @@ public sealed partial class DataBridge
         // orizzontali intere di tre sedute, piu' la banda di oggi, riempivano il chart.
         var livelli = LeZone().Where(z => !z.Oggi)
             .SelectMany(z => new[] { (P: z.Vah, S: "VAH", Z: z), (P: z.Poc, S: "POC", Z: z), (P: z.Val, S: "VAL", Z: z) })
-            .Select(x => (x.P, Y: ChartInfo.GetYByPrice(x.P, false), Testo: $"{x.Z.Sigla} {x.S} CASH", x.Z.Colore))
+            .Select(x => (x.P, Y: ChartInfo.GetYByPrice(x.P, false), Testo: $"{x.Z.Sigla} {x.S} CASH", Colore: Color.FromArgb(180, 205, 220, 240)))
             .ToList();
         var chiuse = livelli.Where(x => x.Y >= area.Top + alto && x.Y <= area.Bottom).OrderBy(x => x.Y).ToList();
         var ultimoAlto = int.MinValue;
@@ -279,7 +279,7 @@ public sealed partial class DataBridge
                     }
 
                     var dentro = fascia + po.Passo > z.Val && fascia <= z.Vah;
-                    context.FillRectangle(Color.FromArgb(dentro ? 70 : 28, z.Colore),
+                    context.FillRectangle(Color.FromArgb(dentro ? 70 : 28, 108, 148, 214),
                         new Rectangle(area.Left, yAlto, Math.Max(1, (int)(volume / massimo * 140)), Math.Max(1, yBasso - yAlto - 1)));
                 }
             }
@@ -299,8 +299,8 @@ public sealed partial class DataBridge
                 ultimoBasso = yTesto + sz.Height;
                 var x = area.Left + 4;
                 context.FillRectangle(Color.FromArgb(170, 0, 0, 0), new Rectangle(x - 2, yTesto, sz.Width + 6, sz.Height));
-                context.DrawString(testo, font, z.Colore, x, yTesto);
-                context.DrawLine(new RenderPen(Color.FromArgb(230, z.Colore), sigla == "POC" ? 3 : 2),
+                context.DrawString(testo, font, Color.FromArgb(205, 220, 240), x, yTesto);
+                context.DrawLine(new RenderPen(Color.FromArgb(180, 108, 148, 214), sigla == "POC" ? 2 : 1),
                     area.Left, y, x + sz.Width + 4, y);
             }
         }

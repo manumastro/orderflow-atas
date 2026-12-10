@@ -39,9 +39,39 @@ internal static class Cache
 
     // ---------------------------------------------------------------- chiave
 
+    /// <summary>
+    /// La chiave dal plugin; se il plugin nuovo non si lascia leggere (un aggiornamento di ATAS cambia
+    /// gli id delle stringhe, 7 dicembre 2026), dalle sue copie in Indicators\Backups, la piu' recente
+    /// prima: la formula della chiave non cambia con il plugin, e la cache resta la stessa.
+    /// </summary>
     public static byte[] DeriveKey(string pluginPath, string atasDir)
     {
-        AssemblyLoadContext.Default.Resolving += (ctx, name) =>
+        var tentativi = new List<string> { pluginPath };
+        string backups = Path.Combine(Path.GetDirectoryName(pluginPath)!, "Backups");
+        if (Directory.Exists(backups))
+            tentativi.AddRange(Directory.EnumerateFiles(backups,
+                    Path.GetFileNameWithoutExtension(pluginPath) + "_backup_*.dll")
+                .OrderByDescending(f => f, StringComparer.Ordinal));
+
+        var errori = new List<Exception>();
+        foreach (var dll in tentativi)
+        {
+            try
+            {
+                var key = DeriveKeyDa(dll, atasDir);
+                if (dll != pluginPath)
+                    Console.Error.WriteLine($"chiave dalla copia {Path.GetFileName(dll)}: il plugin nuovo non si legge ({errori[0].GetBaseException().Message})");
+                return key;
+            }
+            catch (Exception e) { errori.Add(e); }
+        }
+        throw new AggregateException("chiave non ricavabile dal plugin ne' dalle sue copie", errori);
+    }
+
+    private static byte[] DeriveKeyDa(string pluginPath, string atasDir)
+    {
+        var alc = new AssemblyLoadContext("xray-chiave-" + Path.GetFileName(pluginPath));
+        alc.Resolving += (ctx, name) =>
         {
             foreach (var dir in new[] { atasDir, Path.GetDirectoryName(pluginPath)! })
             {
@@ -52,12 +82,21 @@ internal static class Cache
             return null;
         };
 
-        var asm = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(pluginPath));
+        var asm = alc.LoadFromAssemblyPath(Path.GetFullPath(pluginPath));
         var resolver = SafeTypes(asm)
-            .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
-                .Where(m => m.ReturnType == typeof(string)
-                            && m.GetParameters().Length == 1
-                            && m.GetParameters()[0].ParameterType == typeof(int)))
+            .SelectMany(SafeStaticMethods)
+            .Where(m =>
+            {
+                // dal 7 dicembre 2026 il plugin ha metodi con tipi WPF (PresentationCore) che qui
+                // non si caricano: un metodo illeggibile si salta, non ferma il lettore
+                try
+                {
+                    return m.ReturnType == typeof(string)
+                           && m.GetParameters().Length == 1
+                           && m.GetParameters()[0].ParameterType == typeof(int);
+                }
+                catch (Exception e) when (e is FileNotFoundException or FileLoadException or TypeLoadException) { return false; }
+            })
             .FirstOrDefault() ?? throw new InvalidOperationException("decifratore di stringhe non trovato");
 
         string Str(int id) => (string)resolver.Invoke(null, new object[] { id })!;
@@ -412,6 +451,12 @@ internal static class Cache
             // si ripiega sul nome macchina
         }
         return null;
+    }
+
+    private static IEnumerable<MethodInfo> SafeStaticMethods(Type t)
+    {
+        try { return t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic); }
+        catch (Exception e) when (e is FileNotFoundException or FileLoadException or TypeLoadException) { return []; }
     }
 
     private static IEnumerable<Type> SafeTypes(Assembly a)

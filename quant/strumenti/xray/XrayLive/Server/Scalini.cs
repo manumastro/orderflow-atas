@@ -234,11 +234,12 @@ internal sealed class ScaliniDalPonte
 {
     public sealed record Lettura(Dictionary<string, object?>? Misura, Scalini.PingPong? PingPong, string? Errore);
 
-    private readonly string _indirizzo;
+    private readonly string _configurato;
+    private string _indirizzo => IndirizzoDelBridge.Di(_configurato);
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
     private readonly ConcurrentDictionary<string, (DateTime quando, Lettura l)> _cache = new();
 
-    public ScaliniDalPonte(string indirizzo) => _indirizzo = indirizzo.TrimEnd('/');
+    public ScaliniDalPonte(string indirizzo) => _configurato = indirizzo.TrimEnd('/');
 
     /// <summary>Con <paramref name="giorno"/> passato: le giornate chiuse prima della sua cassa (09:30 di New York).</summary>
     public Lettura Di(string radice, string? giorno = null)

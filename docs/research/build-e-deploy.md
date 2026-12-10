@@ -24,6 +24,17 @@ hook, ne' in un file di giornata, ne' in un comando. Lo si chiede al bridge.
 (Il vecchio ATAS 8 il riavvio lo richiedeva, ed e' da li' che veniva la regola precedente, che
 diceva il contrario.)
 
+**Che la DLL nuova sia caricata lo dice ATAS** (dal 12 novembre 2026, con il suo MCP): dopo il deploy,
+
+```bash
+python FabioOrderFlow/tools/atas_mcp.py chiama extensions_get_state
+```
+
+riporta per ogni file delle cartelle `Indicators` ed `Extensions` se ATAS l'ha caricato, saltato, trovato
+bloccato o non caricato, e perche'. Se ATAS non l'ha ancora ricaricato, `extensions_reload` lo fa e da'
+lo stesso rapporto. Il bridge, che dopo una ricarica cambia id, si ritrova con `bridge.py charts`.
+Come si usa l'MCP: [`metodo/l-mcp-di-atas.md`](metodo/l-mcp-di-atas.md).
+
 ---
 
 ## Un `git pull` Non Porta L'Indicatore

@@ -28,6 +28,13 @@ non per rifare un'analisi.
 
 ## 2. Scrivi `5-quadro.md`
 
+**Le mappe stanno al centro** (2 dicembre 2026, decisione dell'utente; la skill dell'orchestratore, "Lo
+studio si organizza intorno alle mappe"). In **In parole semplici**, dopo il punto e prima dei prezzi da
+guardare, metti **la tabella delle mappe** presa dalla sezione `Le Mappe` di `3-gamma.md` (SPX con il
+prezzo di ES accanto, poi NQ), con "le mappe sono d'accordo?" in una riga. I gradini macro, COT e order
+flow dicono ciascuno **cosa conferma e cosa smentisce** quella lettura. "Cambia idea se" parte dagli
+spostamenti del king e dai nodi che si spengono. La riserva resta: nessun nodo e' provato come livello.
+
 Oltre alle sezioni del modello:
 
 - **In parole semplici e' la sezione piu' importante del quadro** (21 ottobre 2026): e' quella che

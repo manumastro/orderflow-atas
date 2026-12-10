@@ -36,6 +36,12 @@ usarla, le regole di quel documento: **si fotografa solo la finestra di ATAS e l
 **i disegni dell'utente non si cancellano senza chiedere**, e **il file del workspace si scrive solo
 ad ATAS chiuso**.
 
+**L'MCP di ATAS e' una strada in piu', non al posto del bridge** (12 novembre 2026): foto dei chart,
+numeri degli indicatori di ATAS, comando del workspace con `changes_undo`. **Nessun ordine**: gli
+strumenti di trading, replay e connessioni sono vietati in `.claude/settings.json` e in
+`FabioOrderFlow/tools/atas_mcp.py`. Prima di toccare un chart si salva il suo modello
+(`templates_save`). Mappa e regole: `docs/research/metodo/l-mcp-di-atas.md`.
+
 **Il pannello si legge, non si ricostruisce.** `bridge.py panel` restituisce le righe gia'
 composte — livello in gioco, lato di arrivo, sforzo, condizioni, veti — ed e' quello che l'utente
 ha davanti, carattere per carattere. **Rifare quei conti dalle candele e' un errore**, anche se

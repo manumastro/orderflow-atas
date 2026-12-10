@@ -39,6 +39,8 @@ C# .NET 10.
 | **Cosa si guarda prima di rispondere**: il giro d'orizzonte e il quadro | [`docs/research/metodo/il-giro-d-orizzonte.md`](docs/research/metodo/il-giro-d-orizzonte.md) |
 | **Come si risponde dal vivo**: direzione, forma, livelli come porte, termini | [`docs/research/metodo/come-si-risponde-dal-vivo.md`](docs/research/metodo/come-si-risponde-dal-vivo.md) |
 | **Come l'agente legge e comanda ATAS**: dati, interfaccia, file del workspace, foto delle tab | [`docs/research/metodo/come-l-agente-vede-e-comanda-atas.md`](docs/research/metodo/come-l-agente-vede-e-comanda-atas.md) |
+| **L'MCP di ATAS** (AI Connect, dall'11 novembre 2026): cosa da', i divieti, la prova della RAM | [`docs/research/metodo/l-mcp-di-atas.md`](docs/research/metodo/l-mcp-di-atas.md) |
+| **Stato condiviso Skylit/ATAS del 24 novembre** e passaggio tra agenti | [`docs/research/sessioni/2026-11-24-skylit-atas-e-passaggio-agenti.md`](docs/research/sessioni/2026-11-24-skylit-atas-e-passaggio-agenti.md) |
 | **Il workspace ATAS**: quattro tab, cosa mostra ciascuna e perche' | [`docs/research/metodo/il-workspace-a-tab.md`](docs/research/metodo/il-workspace-a-tab.md) |
 | **Chi calcola i livelli** e con quale vocabolario | [`docs/research/metodo/i-livelli-li-calcola-l-indicatore.md`](docs/research/metodo/i-livelli-li-calcola-l-indicatore.md) |
 | **Build e deploy**, e cosa un `git pull` non porta | [`docs/research/build-e-deploy.md`](docs/research/build-e-deploy.md) |
@@ -79,7 +81,7 @@ docs/research/giornate/    una analisi per giornata di mercato
 docs/research/sessioni/    profili di sessione e descrizioni settimanali
 docs/research/cot/         contesto istituzionale: COT e Tradingster
 docs/research/archivio-*/  le fasi chiuse, conservate come evidenza
-docs/atas/                 documentazione tecnica dell'API ATAS
+docs/atas/                 documentazione tecnica dell'API ATAS (indice.md; ai-connect/ per l'MCP)
 FabioOrderFlow/            le estensioni ATAS e gli strumenti di analisi
 prop/                      esecuzione: mercato guida, sizing, fee, regole delle prop
 ```
