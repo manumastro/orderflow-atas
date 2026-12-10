@@ -22,7 +22,7 @@ aggiunte qui sotto.
 ## 1. Leggi
 
 `1-macro.md`, `2-cot.md`, `3-gamma.md`, `4-orderflow.md`, per intero (quelli che ci sono: un rapporto
-mancato si dichiara). E [`docs/research/metodo/il-framing-e-il-cot-si-leggono-insieme.md`](../../../docs/research/metodo/il-framing-e-il-cot-si-leggono-insieme.md),
+mancato si dichiara). E [`docs/06-lettura-dal-vivo/procedure/il-framing-e-il-cot-si-leggono-insieme.md`](../../../docs/06-lettura-dal-vivo/procedure/il-framing-e-il-cot-si-leggono-insieme.md),
 sezione "Il quadro": cosa contiene e cosa no. Puoi aprire i JSON di `dati/` per controllare un numero,
 non per rifare un'analisi.
 
@@ -62,7 +62,7 @@ Oltre alle sezioni del modello:
   livello della gamma sta vicino a un bordo del valore o a un muro del ping-pong, con il regime che
   `confluenze.json` porta in `regime`. La lettura del video (col freno il muro tiene, con l'acceleratore si
   rompe) si scrive come ipotesi non provata, mai come regola:
-  [il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md).
+  [il bias del giorno](../../../docs/06-lettura-dal-vivo/procedure/il-bias-del-giorno.md).
 - **Le contraddizioni** fra le fasi, scritte e non risolte a forza.
 - **Gli orari di oggi**: gli eventi con l'ora italiana e cosa potrebbero cambiare del quadro.
 - **Cosa smentirebbe il quadro**: i fatti osservabili che lo renderebbero sbagliato.

@@ -28,5 +28,4 @@ file nel repo e si rilancia il comando.
 
 **How to apply:** un fatto con conseguenza operativa — una regola, una soglia, una procedura — si
 scrive **nel repo**, nel documento pertinente, con la riga datata in `FabioOrderFlow/progress.txt`.
-Qui restano solo [[dove-siamo]] e [[la-storia-del-progetto]], che vanno **aggiornati** quando
-cambia la fase, non lasciati invecchiare.
+Qui restano solo [[dove-siamo]], puntatore ad AGENTS/PLAN/stato corrente, e [[la-storia-del-progetto]], cronaca. Quando cambia la fase si aggiorna lo stato canonico nel repo, non una seconda copia nella memoria.

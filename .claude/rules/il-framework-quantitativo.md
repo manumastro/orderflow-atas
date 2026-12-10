@@ -1,13 +1,14 @@
 ---
 paths:
   - "quant/**"
+  - "docs/01-metodo-quantitativo/**"
 ---
 
 # Il Framework Quantitativo
 
-La metodologia e' `quant/metodo/la-metodologia-istituzionale.md` (come da transcript, comanda); la
-mappa e le aggiunte del framework, `quant/il-metodo-quantitativo.md`; una pagina per fase in
-`quant/metodo/<n>-*.md`; i dati `quant/metodo/i-dati-da-atas.md`. Le idee: `quant/studi/<idea>/`.
+La metodologia e' `docs/01-metodo-quantitativo/pipeline/la-metodologia-istituzionale.md` (come da transcript, comanda); la
+mappa e le aggiunte del framework, `docs/01-metodo-quantitativo/il-metodo-quantitativo.md`; una pagina per fase in
+`docs/01-metodo-quantitativo/pipeline/<n>-*.md`; i dati `docs/01-metodo-quantitativo/dati-e-opzioni/i-dati-da-atas.md`. Le idee: `quant/studi/<idea>/`.
 Un'aggiunta del framework si dichiara come aggiunta, mai come se la dicesse il transcript.
 
 **Compilare e provare** (da `quant/framework`):
@@ -46,4 +47,4 @@ Quant.Cli/bin/Release/net10.0/quant.exe <comando>
 6. **Gli orari sono di New York, convertiti per data**: una strategia scrive la cassa come minuti
    di New York (`Calendario.AperturaCassa`, `Contesto.OggiAlle`), mai come ore UTC. Un UTC fisso
    sbaglia ogni seduta d'inverno, cioe' meta' dello storico:
-   `docs/research/metodo/gli-orari-si-scrivono-nel-fuso-del-mercato.md`.
+   `docs/04-manuale-tecnico/atas-e-bridge/gli-orari-si-scrivono-nel-fuso-del-mercato.md`.

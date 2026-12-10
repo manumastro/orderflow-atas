@@ -1,0 +1,12 @@
+.trinity-comandi { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.trinity-comandi h1 { margin: 0; font-size: 1.15rem; }
+.trinity-comandi > div:first-child { flex: 1 1 300px; }
+.trinity .scheda { min-width: 0; }
+.trinity-board, .trinity .heat { max-height: clamp(360px, calc(100vh - 270px), 1100px); min-height: 0; overflow: auto; }
+.trinity-board table { width: 100%; font-variant-numeric: tabular-nums; border-collapse: collapse; }
+.trinity-board td, .trinity-board th { padding: 3px 7px; text-align: right; white-space: nowrap; }
+.trinity-board thead { position: sticky; top: 0; z-index: 1; background: var(--superficie-2); }
+.trinity-spot td { border-top: 2px solid var(--prezzo); }
+.trinity-nodo { outline: 1px solid var(--testo); outline-offset: -2px; font-weight: 700; }
+.trinity-livelli { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: var(--t-piccolo); }
+@media (max-width: 1199px) { .trinity > .scheda { grid-column: span 12; } .trinity-board, .trinity .heat { max-height: 620px; } }

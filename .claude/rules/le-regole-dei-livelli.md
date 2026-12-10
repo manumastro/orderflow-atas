@@ -6,8 +6,10 @@ paths:
 
 # Scrivere Il File Delle Regole
 
+Queste sono regole del formato tecnico del chart, non autorizzazione a produrre segnali, scenari armati o ordini. Dal 16 ottobre le letture sono descrittive. I riferimenti a scenari, bersagli e pareggi sotto valgono soltanto come semantica dei campi legacy, non come obbligo di generare nuovi scenari.
+
 Tipi, finestre, etichette e difese in
-`docs/research/metodo/i-livelli-li-calcola-l-indicatore.md`.
+`docs/04-manuale-tecnico/atas-e-bridge/i-livelli-li-calcola-l-indicatore.md`.
 
 ```bash
 python3 FabioOrderFlow/tools/bridge.py rules --chart NQZ6 --file <questo file>

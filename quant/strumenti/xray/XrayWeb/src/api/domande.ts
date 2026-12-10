@@ -1,7 +1,7 @@
 // Le domande al server, con la cache di TanStack Query. "Dal vivo" (l'ultimo istante dell'ultima
 // giornata) si richiede ogni 15 secondi; un istante passato non cambia, e non si richiede.
 
-import { keepPreviousData, useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
 import { chiedi, nonDisponibile, type Parametri } from './client';
 import type {
   RispostaBase,
@@ -27,7 +27,6 @@ export function useMisura<T>(percorso: string, parametri: Parametri, vivo: boole
     queryKey: [percorso, parametri],
     queryFn: ({ signal }) => chiedi<T>(percorso, parametri, signal),
     enabled: attiva,
-    placeholderData: keepPreviousData,
     refetchInterval: vivo ? RITMO_MS : false,
     staleTime: vivo ? 0 : Infinity,
   });
@@ -42,7 +41,6 @@ export function useNuova<T>(percorso: string, parametri: Parametri = {}, attiva 
     queryKey: [percorso, parametri],
     queryFn: ({ signal }) => chiedi<T>(percorso, parametri, signal),
     enabled: attiva,
-    placeholderData: keepPreviousData,
     retry: (volte, errore) => !nonDisponibile(errore) && volte < 2,
     refetchInterval: (q) => (nonDisponibile(q.state.error) ? RITMO_ASSENTE_MS : RITMO_MS),
   });
@@ -95,7 +93,6 @@ export function useQuattroDomande(
     queryKey: ['quattro-domande', p],
     queryFn: ({ signal }) => chiedi<RispostaQuattroDomande>('quattro-domande', p, signal),
     enabled: attiva,
-    placeholderData: keepPreviousData,
     retry: (volte, errore) => !nonDisponibile(errore) && volte < 2,
     refetchInterval: (q) => (nonDisponibile(q.state.error) ? RITMO_ASSENTE_MS : fermo ? false : RITMO_MS),
     staleTime: fermo ? Infinity : 0,

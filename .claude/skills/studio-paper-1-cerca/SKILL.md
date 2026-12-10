@@ -6,7 +6,7 @@ argument-hint: "<domanda> [filone] [quanti] [file della ricerca]"
 
 # Fase 1: Cercare E Verificare
 
-I passi 1 e 2 di [`quant/metodo/1-come-si-cercano-le-idee.md`](../../../quant/metodo/1-come-si-cercano-le-idee.md):
+I passi 1 e 2 di [`docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md`](../../../docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md):
 aprilo e seguilo. Qui c'e' solo cosa consegni.
 
 ## Come Cerchi
@@ -24,7 +24,7 @@ Titolo, autori, affiliazione, anno, identificativo (SSRN `abstract_id`, DOI, arX
 (preprint o rivista), revisione fra pari, **dove c'e' un PDF libero** (url diretto) e se la pagina e'
 dietro Cloudflare (SSRN, ResearchGate). Un candidato che non trovi alla fonte non entra.
 
-**SSRN si apre con Playwright**, come in `quant/metodo/1-come-si-cercano-le-idee.md`, passo 3: la ricerca
+**SSRN si apre con Playwright**, come in `docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md`, passo 3: la ricerca
 del sito e' `https://papers.ssrn.com/searchresults.cfm?term=<parole>` (`sol3/results.cfm` da' 500). **Il
 browser e' uno solo, con i cookie della verifica: non chiuderlo mai** (niente `browser_close`) e riusa la
 scheda aperta (`browser_tabs` `list`). Se compare la verifica di Cloudflare, fermati e rispondi

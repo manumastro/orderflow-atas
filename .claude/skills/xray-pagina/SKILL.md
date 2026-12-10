@@ -5,9 +5,11 @@ description: "La pagina locale di X-Ray e delle fonti (quant/strumenti/xray/Xray
 
 # La Pagina Di X-Ray: XrayWeb
 
+> Direzione attuale (D-006/D-007): [specifiche Atlas/Trinity](../../../docs/05-dashboard-es/specifica-dashboard-es.md). La [tab nativa ES M1](../../../docs/05-dashboard-es/tab-es-in-atas.md) è separata: solo candele e palline. Non ripristinare il vecchio menu a cinque gruppi.
+
 La pagina disegna, **non calcola**: i numeri arrivano gia' pronti dal server `XrayLive --serve`
-(porta 8790, C#). Il significato dei dati sta in `quant/metodo/x-ray-in-vivo.md`, lo strumento in
-`quant/strumenti/xray/x-ray-lettore-e-dashboard.md`. Il server serve `XrayWeb/dist`.
+(porta 8790, C#). Il significato dei dati sta in `docs/01-metodo-quantitativo/dati-e-opzioni/x-ray-in-vivo.md`, lo strumento in
+`docs/05-dashboard-es/x-ray-lettore-e-dashboard.md`. Il server serve `XrayWeb/dist`.
 
 ## Lo Stack E Perche'
 
@@ -23,14 +25,12 @@ La pagina disegna, **non calcola**: i numeri arrivano gia' pronti dal server `Xr
 Versioni **esatte** nel `package.json` (niente `^`), rilasciate da almeno due settimane, controllate
 con `npm view <pacchetto> time`. TypeScript resta alla 6.0 finche' `typescript-eslint` non supporta la 7.
 
-## La Forma: In Stile QuantData
+## La Forma: terminale Atlas e Trinity
 
-Dal **5 novembre 2026, per decisione dell'utente**, la pagina e' un software in stile QuantData, non un
-documento. Le regole che restano sono qui.
+Dal 7 dicembre 2026 la pagina è un terminale di contesto con due workspace principali, Atlas e Trinity. Restano le regole di leggibilità e provenienza stabilite a novembre.
 
 - **La testata** (`header.testata`, ferma in alto, due righe, 88 px):
-  - **la barra alta** (`BarraAlta`): il marchio (`MARCHIO` in `rotte.tsx`, "Opzioni dal vivo"), il menu dei
-    cinque gruppi (`nav.gruppi`; il gruppo X-Ray apre un mega-menu con le sei pagine), l'orologio di New York e
+  - **la barra alta** (`BarraAlta`): il marchio (`MARCHIO` in `rotte.tsx`, "Orderflow · Options"), Atlas e Trinity (`WORKSPACE_IDS`), menu Strumenti, l'orologio di New York e
     d'Italia, lo stato delle quattro fonti (`SaluteFonti`: icona, stato, eta'), il comando **Impara | Veloce**;
   - **la barra del contesto** (`BarraContesto`): le pagine del gruppo come linguette (`nav.voci`) e la "i"
     della pagina, i comandi del tempo (`ComandiTempo`: giorno, istante, Dal vivo, Prezzi ES|SPX con la base
@@ -41,7 +41,7 @@ documento. Le regole che restano sono qui.
 - **La modalita' passato**: con un istante o un giorno passato la testata prende un bordo ambra e la chip
   "◷ Passato"; sempre icona e parola.
 - **Il telefono** (sotto 768 px): testata di 80 px, le pagine in un cassetto, i filtri nel cassetto ⚙, la barra
-  del tempo sostituita da ◀ ▶, e **una barra in basso** (`BarraBasso`, `nav.barra-basso`) con i cinque gruppi.
+  del tempo sostituita da ◀ ▶, e **una barra in basso** (`BarraBasso`, `nav.barra-basso`) con i due workspace principali.
   Nessuno scorrimento orizzontale a 390 px.
 - **Lo schermo verticale** (dal 9 novembre 2026, richiesta dell'utente: un monitor 1200 per 1920 in verticale;
   da 768 px, piu' alto che largo): `verticale()` in `Grafico.tsx` e `@media (orientation: portrait)` in
@@ -63,15 +63,17 @@ documento. Le regole che restano sono qui.
 - **La tessera** (`Tessera`): etichetta, valore, una riga; la fonte e' obbligatoria; il tono e' un pallino, mai
   il testo colorato; il tag ("non provato", "supposto", "sperimentale", "solo dal vivo") e' una pillola.
 
-Le dieci pagine, in `src/pagine/rotte.tsx`:
+Le rotte, in `src/pagine/rotte.tsx`:
 
-| gruppo | pagine (percorso) |
+| Workspace | Pagine |
 |---|---|
-| Lettura | Lettura (`#/lettura`) |
-| SPX · X-Ray | Adesso (`#/adesso`), Per strike (`#/strike`), Heat map (`#/heatmap`), Livelli nel tempo (`#/livelli`; `#/tempo` rimanda qui), Deriva (`#/deriva`), Previsione (`#/previsione`) |
-| Volatilita' | Volatilita' (`#/volatilita`) |
-| NQ · QQQ | NQ · QQQ (`#/nq`) |
-| Fonti | Fonti (`#/fonti`) |
+| Atlas | `#/atlas` (ES), `#/atlas-nq` (NQ); approfondimenti `adesso`, `strike`, `heatmap`, `livelli`, `deriva`, `previsione` |
+| Trinity | `#/trinity` (SPX/QQQ/NDX o NQ), `#/nq` come approfondimento |
+| Strumenti | `#/lettura`, `#/volatilita`, `#/fonti` |
+| Compatibilità | `#/es` → `#/atlas`, `#/tempo` → `#/livelli` |
+
+Atlas ES usa le candele M1 chiuse del bridge quando disponibili, con i livelli OptionsDepth; Atlas NQ usa le candele reali e i livelli CME. GEX per strike 0DTE come sfondo iniziale ES; altri sfondi selezionabili. Trinity non confronta scale incompatibili e non proietta gli snapshot correnti NQ/QQQ/NDX nello storico. Al cambio filtri nessun dato della chiave precedente. Il grafico storico non è un replay certificato. Le prove visive/live sono un gate locale.
+
 
 ## Le Cartelle
 
@@ -82,7 +84,7 @@ src/componenti/  il guscio: BarraAlta, BarraContesto, BarraTempo, BarraBasso, Me
                  il riquadro e le sue parti: Scheda, Tessera, FonteBadge, Legenda, Aiuto (la "i"), Termine (il glossario),
                  Comandi (Segmenti, Tendina, Divisore), Esito
                  i dati: Grafico, ScalaPrezzi (la colonna dei livelli), BarraInline (la barra dentro la cella), TabellaHeat
-src/pagine/      rotte.tsx (MARCHIO, GRUPPI, PAGINE, REINDIRIZZI); xray/, lettura/, volatilita/, nq/, fonti/, ognuna
+src/pagine/      rotte.tsx (MARCHIO, GRUPPI, PAGINE, REINDIRIZZI); xray/, atlas/, trinity/, lettura/, volatilita/, nq/, fonti/, ognuna
                  con le sue pagine, il suo <gruppo>.css e il suo file di prova
 src/stato/       filtri.tsx e contesto.ts (giorno, istante, prezzi dall'indirizzo; la modalita' passato), scelte.ts
                  (le scelte di pagina), spiegazioni.ts (Impara | Veloce), fonti.ts (lo stato di una fonte, per badge ed eta')
@@ -107,7 +109,7 @@ src/formato.ts   numeri all'italiana, ora di New York e italiana, distanze con l
 6. Le fixture in `src/api/esempi/` e le prove nel file del gruppo. **Le prove sono divise per gruppo**:
    `pagine/xray/xray1.test.tsx` (Adesso, Per strike, Heat map), `pagine/xray/xray2.test.tsx` (Livelli nel tempo,
    Deriva, Previsione), poi `lettura/lettura.test.tsx`, `volatilita/volatilita.test.tsx`, `nq/nq.test.tsx`,
-   `fonti/fonti.test.tsx`; i componenti comuni in `componenti/componenti.test.tsx`. La pagina va nella lista di
+   `fonti/fonti.test.tsx`, `xray/es.test.tsx`, `trinity/trinity.test.tsx`; i componenti comuni in `componenti/componenti.test.tsx`. La pagina va nella lista di
    `quant/strumenti/xray/scripts/prova_pagina.py`.
 
 ## La Pagina La Legge Anche L'Agente
@@ -124,7 +126,7 @@ richiesta dell'utente: l'agente deve leggere cio' che l'utente vede. Per questo:
   `scripts/scrivi_lettura.py`; le sue voci e i suoi controlli stanno in quello script, e la forma in
   `come-si-leggono-le-opzioni-dal-vivo.md`, "La pagina Lettura": si cambiano insieme;
 - un riquadro nuovo o rinominato si aggiunge alla tabella "Dove si legge nella pagina" di
-  `quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md`.
+  `docs/01-metodo-quantitativo/dati-e-opzioni/come-si-leggono-le-opzioni-dal-vivo.md`.
 
 ## Le Fonti E I Colori
 
@@ -158,8 +160,7 @@ richiesta dell'utente: l'agente deve leggere cio' che l'utente vede. Per questo:
   segno e la fonte la dice il badge, con la riserva "segno supposto" sempre in vista: ogni profilo ha una fonte
   sola. Yahoo non sta mai in un grafico con il segno.
 - **Il segno si legge anche senza colore**: dal verso della barra, dal "−" nei numeri, dalla parola.
-- **Il prezzo non si colora per la direzione**: le variazioni sono in inchiostro, con ▲▼ e la parola. Verde o
-  rosso sul prezzo si leggerebbero come un segnale.
+- **Le linee e le variazioni di prezzo non sono segnali**: inchiostro, ▲▼ e parola. Le candele M1 di Atlas hanno colori direzionali OHLC (chiusura rispetto all'apertura), distinti semanticamente dalla GEX: non rappresentano un segnale.
 - **La vista "Call e put"** di Per strike: le due barre nel colore del segno della misura, la call piena, la put
   tenue (45%, con il bordo).
 - Le quattro fonti hanno id fissi (`xray`, `catena`, `cboe`, `yahoo`); badge (`FonteBadge`), legenda
@@ -211,7 +212,7 @@ npx vite preview --port 4173
 python ../scripts/prova_pagina.py --url http://127.0.0.1:4173 --foto <scratchpad>/foto
 ```
 
-Poi si guarda **a occhio** ogni pagina con il Playwright MCP (desktop 1600 per 900, verticale 1200 per 1760,
+Poi si guarda **a occhio** ogni pagina con il Playwright MCP (desktop 1600 per 900, verticale 1200 per 1920,
 telefono 390 per 844):
 etichette che non si sovrappongono, il grafico grande nella prima schermata, la barra del tempo, i badge con
 l'eta', nessuno scorrimento orizzontale. Si corregge cio' che non si legge, si chiude il browser. Le foto vanno nella scratchpad, mai nel repo; `node_modules/` e

@@ -95,7 +95,7 @@ Regime da `confluenze.json`: **acceleratore al prezzo e sullo 0DTE, su NQ e su E
 
 - **Nessun muro entro soglia da un bordo del valore o da un muro del ping-pong**, su tutti e due (fase 3, domanda 3; confermato da `confluenze.json` di NQ, che non ha vicinanze gamma-valore vicino al prezzo).
 - I piu' vicini: NQ 27.500 (call e put wall) a 75 punti sopra il muro alto del ping-pong (27.425); NQ 27.000 (put wall 0DTE) a 113 sotto il VAL di venerdi'; ES 7.343,5 (acceleratore piu' forte di X-Ray) a 21 punti sopra il muro basso (7.322,25).
-- **Ipotesi del video, non provata**: col freno un muro tiene, con l'acceleratore si rompe ([il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md), ipotesi D ed E). Su 42 sedute di ES il verso misurato e' stato l'opposto (0,55 contro 0,74 del movimento atteso, p 0,24). Il passaggio di NQ attraverso 27.000 alle 08 e' un caso solo, di notte.
+- **Ipotesi del video, non provata**: col freno un muro tiene, con l'acceleratore si rompe ([il bias del giorno](../../../../../docs/research/metodo/il-bias-del-giorno.md), ipotesi D ed E). Su 42 sedute di ES il verso misurato e' stato l'opposto (0,55 contro 0,74 del movimento atteso, p 0,24). Il passaggio di NQ attraverso 27.000 alle 08 e' un caso solo, di notte.
 
 ## Le Contraddizioni
 

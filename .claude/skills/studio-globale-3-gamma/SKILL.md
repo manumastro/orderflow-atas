@@ -6,18 +6,18 @@ argument-hint: "[cartella del rapporto]"
 
 # Fase 3: La Gamma
 
-**Integrazione 24 novembre 2026:** la lettura comprende obbligatoriamente i nodi dell'indicatore sul workspace Skylit, i livelli di sessione e valore, e le verifiche di fonte, freschezza e conversione previste in [`quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md`](../../../quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md#integrazione-obbligatoria-nodi-sul-workspace-skylit-24-novembre-2026). Se i dati o la visualizzazione non sono verificabili, documentare la lacuna; non attribuire indipendenza a pagina e chart che leggono lo stesso dato.
+**Integrazione 24 novembre 2026:** la lettura comprende obbligatoriamente i nodi dell'indicatore sul workspace Skylit, i livelli di sessione e valore, e le verifiche di fonte, freschezza e conversione previste in [`quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md`](../../../docs/01-metodo-quantitativo/dati-e-opzioni/come-si-leggono-le-opzioni-dal-vivo.md#integrazione-obbligatoria-nodi-sul-workspace-skylit-24-novembre-2026). Se i dati o la visualizzazione non sono verificabili, documentare la lacuna; non attribuire indipendenza a pagina e chart che leggono lo stesso dato.
 
 Come si coprono i dealer, e quindi se il mercato tende a **smorzare** o ad **amplificare** i movimenti.
 Il rapporto segue [`../studio-globale/modello-del-rapporto.md`](../studio-globale/modello-del-rapporto.md).
 
 ## Leggi Prima
 
-- [`quant/metodo/le-opzioni-in-atas.md`](../../../quant/metodo/le-opzioni-in-atas.md), sezione "La GEX
+- [`docs/01-metodo-quantitativo/dati-e-opzioni/le-opzioni-in-atas.md`](../../../docs/01-metodo-quantitativo/dati-e-opzioni/le-opzioni-in-atas.md), sezione "La GEX
   calcolata da noi": il modello e i suoi limiti;
-- [`quant/metodo/x-ray-in-vivo.md`](../../../quant/metodo/x-ray-in-vivo.md): i dati di X-Ray (OptionsDepth
+- [`docs/01-metodo-quantitativo/dati-e-opzioni/x-ray-in-vivo.md`](../../../docs/01-metodo-quantitativo/dati-e-opzioni/x-ray-in-vivo.md): i dati di X-Ray (OptionsDepth
   su SPX), cosa sono, come si leggono e cosa non sono;
-- [`quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md`](../../../quant/metodo/come-si-leggono-le-opzioni-dal-vivo.md):
+- [`docs/01-metodo-quantitativo/dati-e-opzioni/come-si-leggono-le-opzioni-dal-vivo.md`](../../../docs/01-metodo-quantitativo/dati-e-opzioni/come-si-leggono-le-opzioni-dal-vivo.md):
   l'ordine in cui si leggono insieme volatilita', GEX viva, X-Ray e Cboe, e le trappole gia' viste;
 - [`quant/studi/opzioni-gamma-es/1-idea.md`](../../../quant/studi/opzioni-gamma-es/1-idea.md): i finding
   dei paper e cosa li ucciderebbe; e la sintesi piu' recente in `quant/paper/ricerche/` sul filone
@@ -82,7 +82,7 @@ giornata la cambiano prezzo e tempo, non posizioni nuove: l'OI e' fermo.
 - il grilletto.
 
 Su ES vengono da X-Ray, su NQ dalla GEX viva. Cosa sono e quanto sono provate:
-[il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md).
+[il bias del giorno](../../../docs/06-lettura-dal-vivo/procedure/il-bias-del-giorno.md).
 
 **Non hai Bash e non ricalcoli niente.** Se una catena e' incompleta (poche opzioni quotate, scadenze
 saltate), lo dichiari come limite del dato: non si rifa' il calcolo.

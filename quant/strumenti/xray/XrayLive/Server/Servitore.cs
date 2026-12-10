@@ -38,6 +38,7 @@ internal sealed class Servitore
     private readonly int _porta;
     private readonly Magazzino _magazzino;
     private readonly Ponte _ponte;
+    private readonly CandeleAtlas _candeleAtlas;
     private readonly Misure _misure;
     private readonly Flusso _flusso;
     private readonly Volatilita.Raccolta _raccolta;
@@ -58,6 +59,7 @@ internal sealed class Servitore
         _porta = porta;
         _magazzino = new Magazzino(root);
         _ponte = new Ponte(bridge);
+        _candeleAtlas = new CandeleAtlas(bridge);
         // i bordi del valore (VAL, VAH, POC, muri del ping-pong) dal bridge, per la scala e le quattro domande
         // gli scalini e il ping-pong (5 novembre 2026): la regola sta qui sola; il giro e lo studio la leggono da /api/scalini
         _scalini = new ScaliniDalPonte(bridge);
@@ -154,6 +156,10 @@ internal sealed class Servitore
             Con(giorno, g => _misure.Previsione(g, Scelta(tipo, "forecast", "forecast", "nextday"), Scelta(greca, "gamma", "gamma", "charm"), asOf)));
         api.MapGet("/livelli", (string? giorno, int? passo) => Con(giorno, g => _misure.Livelli(g, Passo(passo, 1))));
 
+        // Atlas: prezzi OHLCV reali, non inferiti dalla superficie delle opzioni.
+        api.MapGet("/atlas/candele", async (string? radice, string? giorno, CancellationToken ct) =>
+            Results.Json(await _candeleAtlas.Di(Scelta(radice, "ES", "ES", "NQ"),
+                string.IsNullOrEmpty(giorno) ? Volatilita.Raccolta.GiornoNY(DateTime.UtcNow) : giorno, ct)));
         api.MapGet("/fonti", () => Results.Json(_vol.Fonti()));
         api.MapGet("/vol/serie", (string? giorno) =>
             Results.Json(_vol.Serie(string.IsNullOrEmpty(giorno) ? Volatilita.Raccolta.GiornoNY(DateTime.UtcNow) : giorno)));

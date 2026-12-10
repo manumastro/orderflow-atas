@@ -1,0 +1,41 @@
+name: Repository checks
+on:
+  pull_request:
+  push:
+    branches: [main, 'refactor/**']
+permissions:
+  contents: read
+jobs:
+  docs-and-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I scripts/check-docs.py
+      - run: python -I scripts/audit-repo.py --strict
+      - run: python -m unittest discover -s FabioOrderFlow/tools -p test_workspace_es_atlas.py
+  xray-dotnet:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test quant/strumenti/xray/XrayLive.Test -c Release
+      - run: dotnet test quant/framework/Quant.Test -c Release
+  xray-web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: quant/strumenti/xray/XrayWeb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run lint

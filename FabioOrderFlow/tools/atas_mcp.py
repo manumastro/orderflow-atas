@@ -2,7 +2,7 @@
 
 Claude Code usa il server direttamente (gli strumenti `mcp__atas__*`, configurati in `.mcp.json`);
 questo client serve agli script che devono chiamarlo da soli: le prove, i controlli dopo il deploy.
-La mappa, le regole e i limiti: `docs/research/metodo/l-mcp-di-atas.md`.
+La mappa, le regole e i limiti: `docs/04-manuale-tecnico/atas-e-bridge/l-mcp-di-atas.md`.
 
     python FabioOrderFlow/tools/atas_mcp.py strumenti
     python FabioOrderFlow/tools/atas_mcp.py chiama workspace_get_overview
@@ -113,7 +113,7 @@ class AtasMcp:
         `data_source_not_allowed`) diventa `Errore` con il suo messaggio. Con `immagine`, la prima
         immagine della risposta (module_screenshot) si salva in quel file."""
         if nome in VIETATI:
-            raise Errore(f"{nome} e' vietato in questo repository: vedi docs/research/metodo/l-mcp-di-atas.md")
+            raise Errore(f"{nome} e' vietato in questo repository: vedi docs/04-manuale-tecnico/atas-e-bridge/l-mcp-di-atas.md")
         r = self._richiesta("tools/call", {"name": nome, "arguments": argomenti or {}})
         testo = ""
         for parte in r.get("content", []):

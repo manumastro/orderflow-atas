@@ -1,6 +1,6 @@
 ---
 name: studio-paper
-description: Lo studio dei paper dalla domanda alla scheda, fatto da cinque agenti, uno per fase - cerca, scarica, leggi, verifica, sintesi - secondo quant/metodo/1-come-si-cercano-le-idee.md. Usala quando l'utente chiede di cercare, scaricare, leggere o analizzare paper su un tema, o di ricavarne un'idea.
+description: Lo studio dei paper dalla domanda alla scheda, fatto da cinque agenti, uno per fase - cerca, scarica, leggi, verifica, sintesi - secondo docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md. Usala quando l'utente chiede di cercare, scaricare, leggere o analizzare paper su un tema, o di ricavarne un'idea.
 argument-hint: "<domanda o titoli> [filone:<nome>] [quanti:<n>] [idea:<studio>]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "<domanda o titoli> [filone:<nome>] [quanti:<n>] [idea:<studio>]"
 
 Sei l'orchestratore. Fai partire gli agenti delle fasi, controlli ogni consegna, e tieni l'utente
 nel giro solo dove serve una persona (Cloudflare, un account, la scelta dei paper se e' ambigua). La
-procedura del framework, che comanda, e' [`quant/metodo/1-come-si-cercano-le-idee.md`](../../../quant/metodo/1-come-si-cercano-le-idee.md);
+procedura del framework, che comanda, e' [`docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md`](../../../docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md);
 l'indice, [`quant/paper/indice-dei-paper.md`](../../../quant/paper/indice-dei-paper.md).
 
 ## Le Fasi

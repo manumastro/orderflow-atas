@@ -5,7 +5,7 @@
 // Il server calcola, la pagina disegna: il regime sintetico ("segnali opposti"), il meteo e i muri sul
 // valore vengono da /api/quattro-domande (prezzi in ES), la scala con le zone fuse da /api/adesso (in SPX).
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useMediaQuery } from '@mantine/hooks';
 import { IconSunrise } from '@tabler/icons-react';
 import type { UseQueryResult } from '@tanstack/react-query';
@@ -84,7 +84,7 @@ function Pastiglia({ testo, verso, valore }: { testo: string; verso: Verso | nul
 
 const versoDi = (v: number | null | undefined): Verso | null => (v == null || !Number.isFinite(v) ? null : v >= 0 ? 'freno' : 'acceleratore');
 
-export function Adesso() {
+export function Adesso({ graficoPrincipale }: { graficoPrincipale?: ReactNode } = {}) {
   const f = useFiltri();
   const [s, setS] = useScelte<{ ampiezza: string; ambito: string }>('adesso', { ampiezza: '2.5', ambito: '0dte' });
   const qa = useMisura<RispostaAdesso>('adesso', f.parametri, f.vivo, f.pronto);
@@ -117,7 +117,9 @@ export function Adesso() {
         {(d) => <Tessere a={d} qd={qd} f={f} daEs={daEs} />}
       </Esito>
       <div className="griglia">
-        <Profilo qp={qp} a={a} qd={qd.data} f={f} daEs={daEs} ampiezza={s.ampiezza} cambiaAmpiezza={(x) => setS((p) => ({ ...p, ampiezza: x }))} />
+        {graficoPrincipale ?? (
+          <Profilo qp={qp} a={a} qd={qd.data} f={f} daEs={daEs} ampiezza={s.ampiezza} cambiaAmpiezza={(x) => setS((p) => ({ ...p, ampiezza: x }))} />
+        )}
         <Scheda
           titolo="La scala dei prezzi"
           fonti={FONTE}
@@ -148,6 +150,9 @@ export function Adesso() {
             }
           </Esito>
         </Scheda>
+        {graficoPrincipale && (
+  <Profilo larga qp={qp} a={a} qd={qd.data} f={f} daEs={daEs} ampiezza={s.ampiezza} cambiaAmpiezza={(x) => setS((p) => ({ ...p, ampiezza: x }))} />
+        )}
         <Scheda
           titolo="Chi ha comprato delta oggi"
           fonti={FONTE}
@@ -359,6 +364,7 @@ function cartellini(linee: LineaOrizzontale[], asse: [number, number], altezza: 
 }
 
 interface PropsProfilo {
+  larga?: boolean;
   qp: UseQueryResult<RispostaProfilo>;
   a: RispostaAdesso | undefined;
   qd: RispostaQuattroDomande | undefined;
@@ -368,7 +374,7 @@ interface PropsProfilo {
   cambiaAmpiezza: (a: string) => void;
 }
 
-function Profilo({ qp, a, qd, f, daEs, ampiezza, cambiaAmpiezza }: PropsProfilo) {
+function Profilo({ qp, a, qd, f, daEs, ampiezza, cambiaAmpiezza, larga = false }: PropsProfilo) {
   const [cursore, setCursore] = useState<number | null>(null);
   const prof = qp.data?.presente ? qp.data : null;
   const P = f.p;
@@ -488,7 +494,7 @@ function Profilo({ qp, a, qd, f, daEs, ampiezza, cambiaAmpiezza }: PropsProfilo)
     <Scheda
       titolo="Freno e acceleratore, prezzo per prezzo"
       fonti={FONTE}
-      larghezza={8}
+      larghezza={larga ? 12 : 8}
       legenda={legenda}
       comandi={<Segmenti<string> etichetta="Ampiezza" valore={ampiezza} cambia={cambiaAmpiezza} opzioni={AMPIEZZE} />}
       breve="A ogni prezzo, se le coperture dei market maker frenano o accelerano il movimento."

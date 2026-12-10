@@ -6,8 +6,8 @@ La lettura dei nodi di gamma nello stile dei post di Skylit, con i nostri dati (
 richiesta dell'utente). **Il codice misura, l'agente legge e interpreta**: la scheda la riempi tu, non la
 si da' vuota all'utente. E' una lettura dal vivo: il punto della situazione, **niente segnali** (niente
 LONG, SHORT, ingressi, stop), con gli obblighi di
-`docs/research/metodo/gli-obblighi-della-lettura-dal-vivo.md`. Le parole e le soglie di Skylit sono in
-`docs/research/fonti-skylit/`; cosa sono i nodi sul chart in `docs/research/metodo/i-nodi-di-gamma-sul-chart.md`.
+`docs/06-lettura-dal-vivo/procedure/gli-obblighi-della-lettura-dal-vivo.md`. Le parole e le soglie di Skylit sono in
+`docs/research/fonti-skylit/`; cosa sono i nodi sul chart in `docs/04-manuale-tecnico/atas-e-bridge/i-nodi-di-gamma-sul-chart.md`.
 
 1. **Le fonti sono vive?** `curl -s http://127.0.0.1:8790/api/fonti`: X-Ray e le due `gex-*`. Se il
    server non risponde, X-Ray e' spento: dillo, si accende solo se lo chiede l'utente. Dopo un riavvio il

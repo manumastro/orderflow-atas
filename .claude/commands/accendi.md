@@ -2,14 +2,13 @@
 description: Mette sul chart le regole dei livelli, che da li' in poi l'indicatore ricalcola da solo
 ---
 
-**Deposita le regole, adesso, senza chiedere conferma:** l'utente l'ha gia' data scrivendo il
-comando.
+**Solo quando l'utente invoca espressamente questo comando**, deposita le regole descrittive del chart scelto. Non riattiva sorveglianza, scenari armati o segnali; verifica lo strumento e conserva i disegni dell'utente.
 
 > **Non c'e' piu' niente da "accendere", e il nome del comando e' rimasto per abitudine.** Dal
 > 20 settembre 2026 **i livelli li calcola l'indicatore**, a ogni barra, dalle regole che si
 > depositano una volta: nessun processo, nessun `--ogni`, niente in background. Procedura e
 > vocabolario in
-> [`i-livelli-li-calcola-l-indicatore.md`](../../docs/research/metodo/i-livelli-li-calcola-l-indicatore.md).
+> [`i-livelli-li-calcola-l-indicatore.md`](../../docs/04-manuale-tecnico/atas-e-bridge/i-livelli-li-calcola-l-indicatore.md).
 >
 > **Non far ripartire** `livelli_vivi.py`, `scenari.py`, `sveglia_tape.py` o
 > `sveglia_movimento.py`: sono tutti fasi chiuse. `livelli_vivi.py` in particolare deposita su

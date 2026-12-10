@@ -122,7 +122,7 @@ A di ES e' 2,6 volte quella di NQ, la B 5,4 volte; l'OI dello 0DTE di ES e' 15 v
    della settimana non cambia segno su tutta la banda di +-4% (28.660-31.050). Per tutte le scadenze
    lo zero e' a 30.928, 1.074 punti sopra: circa tre volte la mossa attesa dello 0DTE. Per il modello
    la copertura andrebbe quindi nel verso del movimento per tutta la giornata
-   ([`le-opzioni-in-atas.md`](../../../quant/metodo/le-opzioni-in-atas.md), "La GEX calcolata da noi").
+   ([`le-opzioni-in-atas.md`](../../../../../quant/metodo/le-opzioni-in-atas.md), "La GEX calcolata da noi").
    **Il segno resta un'ipotesi** [GPP]. VAPG trova la gamma dei market maker su SPX di solito
    positiva; GPP trova i dealer corti quasi ovunque, sommando call e put.
 2. **Il "dove" regge alle due convenzioni, il "segno" no.** A e B mettono il peso negli stessi
@@ -154,7 +154,7 @@ A di ES e' 2,6 volte quella di NQ, la B 5,4 volte; l'OI dello 0DTE di ES e' 15 v
    - BDLM: sui future S&P il momento dell'ultima mezz'ora c'e' solo nei giorni di gamma netta
      negativa (6,63, t 4,78, contro 0,82, t 1,03), 15:30-16:00 di New York, cioe' 21:30-22:00 ora
      italiana. Oggi e' un giorno "negativo" solo nella convenzione A. E' l'ipotesi B della scheda
-     [`opzioni-gamma-es`](../../../quant/studi/opzioni-gamma-es/1-idea.md), mai provata.
+     [`opzioni-gamma-es`](../../../../../quant/studi/opzioni-gamma-es/1-idea.md), mai provata.
    - BB: con gamma alta il giorno dopo si muove meno; effetto piccolo sul livello della
      volatilita' (VAPG: mediano -0,08 punti contro una variazione giornaliera di 4,5).
    - GJ e BTW riguardano domani, terzo venerdi': il pinning (la tendenza a chiudere vicino a uno

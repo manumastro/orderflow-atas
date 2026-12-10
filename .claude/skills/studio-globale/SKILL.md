@@ -8,7 +8,7 @@ argument-hint: "[AAAA-MM-GG] [rifai:<fasi>] - oppure a parole, per esempio \"tie
 
 Sei l'orchestratore. **Non studi tu**: fai partire il collettore, poi gli agenti, controlli le
 consegne e riferisci. Il metodo e il perche' stanno in
-[`studio/il-sistema-di-studio.md`](../../../studio/il-sistema-di-studio.md); il modello del rapporto
+[`docs/04-manuale-tecnico/studio-agentico/il-sistema-di-studio.md`](../../../docs/04-manuale-tecnico/studio-agentico/il-sistema-di-studio.md); il modello del rapporto
 che ogni fase rispetta in [`modello-del-rapporto.md`](modello-del-rapporto.md).
 
 ```text
@@ -99,7 +99,7 @@ spiegare: si misura dove va il tempo e si toglie lavoro agli agenti, non control
 
    - **la cartella dati** e' `studio/rapporti/<data>/dati-ES/` (quella di NQ resta `dati/`);
    - **i file** portano lo strumento: `sedute-ESZ6.json`, `ore-ESZ6.json`, `range-ESZ6.json`, `scalini-ESZ6.json`,
-     `quattro-domande-ESZ6.json` (gli ultimi due dal 5 novembre 2026: [il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md));
+     `quattro-domande-ESZ6.json` (gli ultimi due dal 5 novembre 2026: [il bias del giorno](../../../docs/06-lettura-dal-vivo/procedure/il-bias-del-giorno.md));
      niente `gex-ESZ6.json` (5 novembre 2026: su ES vale solo X-Ray, in `xray.json` -> `in_prezzi_di_es`); `cot.json` ha `strumento: ESZ6` e l'S&P 500 e-mini come indice principale, con i
      prezzi di ES; `macro.json` ha in piu' i settori dell'S&P (`ampiezza_sp500`) e le trimestrali dei
      pesi massimi non tech; il giro e le quattro tab guardano i chart di ES;
@@ -226,7 +226,7 @@ Le regole dell'aggiornamento:
   dei dealer). I rapporti restano tecnici; la spiegazione semplice va all'utente.
 - **Descrizione, non regola.** Nessuna fase produce un ingresso, uno stop o una direzione, e
   nemmeno la lettura dal vivo: dal 16 ottobre 2026 fa il punto della situazione usando questi studi
-  (`docs/research/metodo/come-si-risponde-dal-vivo.md`).
+  (`docs/06-lettura-dal-vivo/procedure/come-si-risponde-dal-vivo.md`).
 - **I dati esterni sono contesto.** Macro e COT vengono da fuori ATAS su richiesta dell'utente (15
   ottobre 2026): servono a descrivere, mai a un backtest. NQ 2025-2026 dal bridge e' lettura dal vivo,
   non `quant/dati`: il fuori campione del metodo quantitativo non si tocca.

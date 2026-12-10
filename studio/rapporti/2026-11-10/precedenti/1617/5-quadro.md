@@ -106,7 +106,7 @@ Regime da `confluenze.json`: **ES acceleratore** al prezzo e sullo 0DTE (X-Ray, 
 - **NQ 28.039-28.042**, lo zero sul VAH della notte: e' un confine di regime, non un muro.
 - **NQ 27.850**, put wall dello 0DTE, a 5 punti dal minimo della notte: un estremo, non un bordo del valore. Il VAL di lunedi' (27.800) sta a 50 punti, fuori soglia. Il giro delle 14:35 lo da' gia' attraversato.
 - **ES**: nessun muro entro 6 punti dai bordi di lunedi' (fase 3). I flip cadono su prezzi di sedute vecchie (7.690, 7.760), non sui bordi di ieri.
-- **Ipotesi del video, non provata**: col freno il muro tiene, con l'acceleratore si rompe ([il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md), ipotesi D ed E). Sulle 42 sedute di ES il verso misurato e' l'opposto (0,55 contro 0,74 del movimento atteso, p 0,24). Il grilletto non sono le opzioni: e' l'order flow, e qui non diventa un segnale.
+- **Ipotesi del video, non provata**: col freno il muro tiene, con l'acceleratore si rompe ([il bias del giorno](../../../../../docs/06-lettura-dal-vivo/procedure/il-bias-del-giorno.md), ipotesi D ed E). Sulle 42 sedute di ES il verso misurato e' l'opposto (0,55 contro 0,74 del movimento atteso, p 0,24). Il grilletto non sono le opzioni: e' l'order flow, e qui non diventa un segnale.
 
 ## Le Contraddizioni
 

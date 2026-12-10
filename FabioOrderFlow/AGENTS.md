@@ -1,0 +1,3 @@
+# ATAS e bridge — istruzioni di area
+
+Leggere [AGENTS comune](../AGENTS.md), [dati e bridge](../.claude/rules/dati-e-bridge.md), [indicatore e deploy](../.claude/rules/indicatore-e-deploy.md), [livelli](../.claude/rules/le-regole-dei-livelli.md), [file della giornata](../.claude/rules/il-file-della-giornata.md), [build e deploy](../docs/04-manuale-tecnico/build-e-deploy.md) e [contratto bridge](../docs/04-manuale-tecnico/atas-e-bridge/contratto-data-bridge.md). Per il workspace ES: [procedura](../docs/05-dashboard-es/tab-es-in-atas.md). Non alterare workspace reali o caricare DLL senza il consolidamento locale richiesto.

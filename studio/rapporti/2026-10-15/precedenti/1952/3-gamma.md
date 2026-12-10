@@ -140,7 +140,7 @@ put rispetto alle 11:04.
 1. **Il regime, se vale la convenzione A.** La GEX A e' negativa sui tre orizzonti, e il prezzo sta
    sotto tutti e tre gli zeri. Lo zero dello 0DTE e' a 338,8 punti, circa 2,4 volte la mossa attesa
    dello 0DTE. Per il modello la copertura andrebbe nel verso del movimento fino alla chiusura
-   ([`le-opzioni-in-atas.md`](../../../quant/metodo/le-opzioni-in-atas.md), "La GEX calcolata da
+   ([`le-opzioni-in-atas.md`](../../../../../quant/metodo/le-opzioni-in-atas.md), "La GEX calcolata da
    noi"). **Il segno resta un'ipotesi** [GPP]. VAPG trova la gamma dei market maker su SPX di solito
    positiva; GPP trova i dealer corti quasi ovunque, se si sommano call e put.
 2. **Il prezzo e' sullo strike piu' pesante.** Il 30.000 e' il muro call e put in A e il primo peso
@@ -163,7 +163,7 @@ put rispetto alle 11:04.
    di segno opposto (inversione). **Nostra estrapolazione, non una previsione del paper**: su NQ
    l'effetto e' piccolo. DPS: sulle opzioni brevissime chi da' liquidita' si copre soprattutto
    abbinando gli ordini. **Lettura nostra**: per lo 0DTE la GEX e' un tetto del flusso di copertura,
-   non il flusso ([sintesi](../../../quant/paper/ricerche/2026-10-15-gamma-0dte-volatilita-intraday.md)).
+   non il flusso ([sintesi](../../../../../quant/paper/ricerche/2026-10-15-gamma-0dte-volatilita-intraday.md)).
 6. **La volatilita'.** Dopo PPI e vendite al dettaglio (14:30 [mac]) l'implicita dello 0DTE scende
    da 32,4% a 24,5%. **Osservazione**: e' coerente con una varianza dell'evento che, una volta
    passata, esce dal prezzo. Il 16/10 sale invece a 24,2% e prezza 1,30 volte la realizzata. Domani
@@ -172,7 +172,7 @@ put rispetto alle 11:04.
    - **BDLM**: sui future S&P il momento dell'ultima mezz'ora (21:30-22:00 ora italiana) c'e' solo
      nei giorni di gamma netta negativa (6,63, t 4,78, contro 0,82, t 1,03). Oggi la gamma e'
      "negativa" solo nella convenzione A. E' l'ipotesi B della scheda
-     [`opzioni-gamma-es`](../../../quant/studi/opzioni-gamma-es/1-idea.md), mai provata.
+     [`opzioni-gamma-es`](../../../../../quant/studi/opzioni-gamma-es/1-idea.md), mai provata.
    - **BB e VAPG**: con gamma alta, il giorno dopo il prezzo si muove meno (BB); l'effetto mediano
      sulla volatilita' e' piccolo (VAPG: -0,08 punti contro una variazione giornaliera di 4,5).
    - **BTW** (ipotesi C della scheda): su ES, 2003-2021, la notte fra la chiusura del giovedi' e

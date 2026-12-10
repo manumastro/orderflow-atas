@@ -6,7 +6,7 @@ argument-hint: "<percorso del PDF>"
 
 # Fase 3: Leggere Un Paper Per Intero
 
-I passi 4 e 5 di [`quant/metodo/1-come-si-cercano-le-idee.md`](../../../quant/metodo/1-come-si-cercano-le-idee.md).
+I passi 4 e 5 di [`docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md`](../../../docs/01-metodo-quantitativo/pipeline/1-come-si-cercano-le-idee.md).
 Un esempio di analisi finita da imitare nella forma:
 [`quant/paper/opzioni-gamma/baltussen-2021-hedging-demand-and-market-intraday-momentum/analisi.md`](../../../quant/paper/opzioni-gamma/baltussen-2021-hedging-demand-and-market-intraday-momentum/analisi.md).
 
