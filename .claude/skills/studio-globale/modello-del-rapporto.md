@@ -50,6 +50,40 @@ parti, nello stesso ordine:
 - **Le parole**: solo i termini usati nello schema, su una o due righe. Il glossario lungo, se serve,
   va nelle sezioni tecniche.
 
+**Il quadro si racconta, non si elenca** (10 dicembre 2026, decisione dell'utente: "ci sono tanti
+numeri mentre deve essere una cosa piu' discorsiva"). Lo schema a gradini qui sopra resta per le
+quattro fasi; **In parole semplici del quadro** e' invece un breve racconto, con lo stesso ordine dal
+piu' ampio al piu' vicino ma in prosa:
+
+```markdown
+## In Parole Semplici
+
+**Il punto**: <una o due frasi: dove siamo e cosa vuol dire. E' la conclusione, e viene prima.>
+
+<Quattro o cinque paragrafi brevi, da tre a cinque frasi ciascuno, legati fra loro ("per questo",
+"ma", "intanto"): il mondo; chi e' posizionato e come; cosa dicono le opzioni (le mappe raccontate
+a parole: dove sta il nodo piu' forte, se le mappe sono d'accordo, cosa vuol dire); dove sta il
+prezzo nelle settimane e nei giorni; adesso. NQ ed ES nella stessa frase.>
+
+**Cosa guardare**: <un paragrafo con al massimo tre prezzi, ciascuno detto con cosa cambia
+arrivandoci, e i due o tre orari che contano.>
+
+**Cosa ci farebbe cambiare idea**: <due o tre frasi.>
+
+**Quanto e' provato**: <una frase.>
+```
+
+- **Pochi numeri**: in tutta la sezione **al massimo sei prezzi** (i tre di "cosa guardare" piu' quelli
+  senza cui la storia non si capisce) e quasi nessun altro numero. Percentuali, z, punti di
+  differenza, forze dei nodi, ore di raccolta restano nelle sezioni tecniche. Un numero che non
+  cambia cosa capisce il lettore si toglie; uno che serve si arrotonda ("circa 26.500", "quasi 700
+  punti").
+- **Niente tabelle e niente elenchi numerati** in questa sezione: la tabella delle mappe e quella dei
+  prezzi stanno nelle sezioni tecniche del quadro ("Le Mappe", "I Livelli Confermati").
+- **I termini** si spiegano dentro la frase la prima volta ("i dealer, cioe' chi vende le opzioni"),
+  non in un glossario in fondo.
+- **Al massimo circa 35 righe**. Se la storia non ci sta, ha troppi dettagli.
+
 **Le regole di scrittura**:
 
 - **Frasi brevi**, una idea per frase. Prima la conclusione, poi il perche'.

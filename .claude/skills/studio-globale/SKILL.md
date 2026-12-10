@@ -150,12 +150,13 @@ spiegare: si misura dove va il tempo e si toglie lavoro agli agenti, non control
 6. **La fine: lo studio, non il resoconto del lavoro.** All'utente va **il contenuto del quadro**,
    scritto in chiaro in chat (15 ottobre 2026: un resoconto fatto di tempi, costi e percorsi non e' un
    risultato), **in parole semplici** (21 ottobre 2026: "vorrei che sia piu' comprensibile tutto
-   all'umano"; lo schema fisso a gradini, "piu' chiaro e schematico"). Nell'ordine:
-   - la sezione **In parole semplici** di `5-quadro.md`, com'e': il punto, i gradini dal piu' ampio
-     al piu' vicino, i prezzi da guardare, quando, cambia idea se, quanto e' provato, le parole;
-   - dentro quella sezione c'e' **la tabella delle mappe** (2 dicembre 2026): va riportata intera, con i
-     prezzi di SPX e di ES;
+   all'umano"), **raccontato e con pochi numeri** (10 dicembre 2026: "ci sono tanti numeri mentre deve
+   essere una cosa piu' discorsiva"). Nell'ordine:
+   - la sezione **In parole semplici** di `5-quadro.md`, com'e': il punto, il racconto dal piu' ampio
+     al piu' vicino, cosa guardare, cosa farebbe cambiare idea, quanto e' provato;
    - l'eta' dei dati di ogni fase, in una riga.
+
+   La tabella delle mappe e quella dei livelli non vanno in chat: stanno nel quadro, sezioni tecniche.
 
    Il testo si prende da `5-quadro.md`, senza aggiungere niente. Le sezioni tecniche (gli agganci, le
    convenzioni, le lacune) restano nel file e nell'artifact: in chat si dice dove sono. Poi, in due
@@ -215,7 +216,7 @@ Le regole dell'aggiornamento:
 ## Le Regole Che Valgono Per Tutte Le Fasi
 
 - **Prima la persona** (21 ottobre 2026: "vorrei che sia piu' comprensibile tutto all'umano"). Ogni
-  rapporto si apre con **In parole semplici**, uno schema fisso a gradini dal piu' ampio al piu' vicino; come
+  rapporto si apre con **In parole semplici**, dal piu' ampio al piu' vicino (a gradini nelle fasi, raccontata nel quadro); come
   si scrive sta in [`modello-del-rapporto.md`](modello-del-rapporto.md). Vale per il resoconto in
   chat e per l'artifact: in cima va la parte per la persona, il dettaglio tecnico sotto.
 - **L'utente sta imparando le opzioni** (16 ottobre 2026: "lo sto ancora imparando"). Quando si parla di

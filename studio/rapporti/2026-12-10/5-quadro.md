@@ -1,58 +1,82 @@
 # Fase 5 · Il Quadro · 10 dicembre 2026 (NQZ6 ed ESZ6)
 
 **Stato**: parziale (tre fasi su quattro sono parziali: niente numeri di Broadcom; SPX fermo alla chiusura di ieri e base ES-SPX delle mappe da correggere; ES senza Daily nel bridge; nessuna barra range)
-**Dati**: i quattro rapporti di oggi (`1-macro.md`, `2-cot.md`, `3-gamma.md`, `4-orderflow.md`), `dati/confluenze.json` (soglia 15 punti) e `dati-ES/confluenze.json` (soglia 4 punti). Raccolta alle 15:25 ora italiana, prima della cassa (apre alle 15:30). COT al martedi' 1 dicembre, 9 giorni. Prezzi di riferimento: NQZ6 26.521,25 ed ESZ6 7.188,5 alle 15:25 (bridge). Nessun quadro precedente per oggi.
+**Dati**: i quattro rapporti di oggi (`1-macro.md`, `2-cot.md`, `3-gamma.md`, `4-orderflow.md`), `dati/confluenze.json` (soglia 15 punti) e `dati-ES/confluenze.json` (soglia 4 punti). Raccolta alle 15:25 ora italiana, prima della cassa (apre alle 15:30). COT al martedi' 1 dicembre, 9 giorni. Prezzi di riferimento: NQZ6 26.521,25 ed ESZ6 7.188,5 alle 15:25 (bridge). Riscritto con la regola "il quadro si racconta" (D-009, 10 dicembre 2026): stessi fatti del quadro a gradini, che resta in `precedenti/1540/5-quadro.md`.
 
 **In una riga**: dopo il rialzo dei tassi di ieri e i dubbi della notte sul finanziamento dell'intelligenza artificiale, NQ ed ES aprono la cassa sotto il valore dei giorni scorsi, con le opzioni che per i modelli fanno da acceleratore e il mercato che adesso gira in tondo.
 
 ## In Parole Semplici
 
-**Il punto**: il mondo e' in modalita' rischio (tassi su, dollaro al massimo dell'anno, paura alta ma non panico), e il Nasdaq ne soffre piu' dell'S&P 500. Le mappe delle opzioni dicono la stessa cosa su tutti e due: sotto il prezzo ci sono blocchi forti che, in teoria, amplificano i movimenti; sopra c'e' poco. Ma alle 15:25 nessuno spinge: il prezzo va su e giu' senza arrivare da nessuna parte.
+**Il punto**: il mondo e' in modalita' rischio, e il Nasdaq ne soffre piu' dell'S&P 500. NQ ed ES
+arrivano alla cassa sotto il valore degli ultimi due giorni, con opzioni che per i modelli amplificano
+i movimenti; ma alle 15:25 nessuno spinge e il prezzo gira in tondo.
 
-**Dal piu' ampio al piu' vicino**
+Il mondo prima di tutto. Ieri la Fed, la banca centrale americana, ha alzato i tassi e ne promette
+altri; l'inflazione di oggi e' uscita come attesa. Il tema del giorno e' un altro: i dubbi su chi
+finanzia l'intelligenza artificiale, che stanotte hanno fatto scendere il Nasdaq di oltre 700 punti e
+l'S&P 500 meno, in proporzione. Il dollaro e' al massimo dell'anno; la paura e' alta, non da panico.
 
-1. **Il mondo**: ieri la Fed (la banca centrale americana) ha alzato i tassi di un quarto di punto e ne promette altri; l'inflazione di oggi e' uscita come attesa. Stanotte il Nasdaq e' sceso di oltre 700 punti, l'S&P 500 di circa 130.
-   → Il tema del giorno e' l'intelligenza artificiale, non l'inflazione; NQ e ES scendono insieme, NQ di piu' in percentuale.
-2. **Le posizioni**: i grandi speculatori non hanno scommesse estreme su nessuno dei due indici (rapporto COT, vecchio di 9 giorni).
-   → Il posizionamento non spinge da solo; diverge solo la storia del mese: vendite forti sul Nasdaq il 17 novembre, acquisti costanti sull'S&P 500.
-3. **Le opzioni**: per i modelli chi vende le opzioni (i dealer) fa da acceleratore su NQ e su ES, su tutte le scadenze e su quelle di oggi. Le mappe concordano sulla forma: blocchi forti sotto, quasi niente sopra.
-   → Il regime dice quanto il mercato puo' muoversi, non dove; su ES questo regime non ha allargato le giornate nelle 42 sedute misurate.
-4. **Le settimane**: NQ e' nella parte bassa del suo trimestre ma ancora nel valore del mese; ES e' appena sotto il valore del mese.
-   → Tutti e due "a sconto", ES un poco di piu' rispetto alla sua storia recente.
-5. **I giorni**: tutti e due sono sotto il valore di martedi' e mercoledi'. NQ torna nel valore di lunedi' 7; ES torna fino al 25 novembre.
-   → Nella settimana NQ era il piu' forte; stanotte ha restituito quella forza.
-6. **Adesso (15:25)**: l'indicatore misura "choppy" (zig-zag) su tutti e due, volume per barra basso, nessun ordine grande.
-   → Le opzioni dicono "movimenti ampi possibili", il flusso dice "nessuno spinge": e' prima della cassa, si rilegge dopo le 15:30.
+Chi e' posizionato non spinge. Nel rapporto settimanale sulle posizioni dei futures (il COT, vecchio di
+nove giorni) i grandi speculatori non hanno scommesse estreme ne' su NQ ne' su ES. Diverge solo la
+storia del mese: sul Nasdaq hanno venduto forte a meta' novembre, sull'S&P 500 hanno ricomprato per tre
+settimane. Ma quegli acquisti su ES sono stati fatti piu' in alto, e ora sono in pari o in perdita.
 
-**Le mappe delle opzioni** (dal rapporto della gamma; i prezzi di SPX sono riportati in ES con una base di ieri, +6,65, quindi a meno di qualche punto)
+Le opzioni raccontano la stessa storia su tutti e due. Per i modelli i dealer, cioe' chi vende le
+opzioni e si copre col future, oggi fanno da acceleratore: le loro coperture amplificano i movimenti
+invece di smorzarli. Le mappe hanno blocchi forti sotto il prezzo e quasi niente sopra. Su NQ il nodo
+piu' forte, il "king", sta a 26.000 ed e' cresciuto molto nell'ultima mezz'ora; su ES tutte e tre le
+mappe concordano su un nodo intorno a 7.200, appena sopra il prezzo. Piu' sotto, intorno a 7.145 di
+ES, le mappe non sono d'accordo: una dice freno, un'altra acceleratore. Il regime dice quanto il
+mercato puo' muoversi, non dove; e SPX era fermo a ieri: in cassa le mappe si ridisegnano.
 
-| strumento | dove | cosa c'e' | forza (sul nodo piu' forte) |
+Nelle settimane tutti e due stanno nella parte bassa, "a sconto" rispetto al valore, cioe' alla fascia
+dove passa la gran parte degli scambi: NQ ancora dentro il valore del mese, ES appena sotto. Nei giorni
+hanno perso il valore di martedi' e mercoledi': NQ e' tornato a quello di lunedi', ES fino a fine
+novembre. Quindi NQ scende di piu' in percentuale, ma ES e' piu' in basso nella sua storia recente:
+chi guida, oggi, non si sa.
+
+Adesso l'indicatore misura un mercato a zig-zag su tutti e due, con poco volume e nessun ordine grande.
+Le opzioni dicono "movimenti ampi possibili", il flusso dice "nessuno spinge": misurano momenti
+diversi, e si rilegge dopo l'apertura della cassa.
+
+**Cosa guardare**: su NQ circa 26.500, appena sotto il prezzo, dove stanno il muro delle call (lo
+strike con piu' opzioni d'acquisto) e il prezzo piu' scambiato di lunedi': dice se NQ accetta di stare
+sotto il valore della notte. Piu' in basso il king di NQ a 26.000, che anche il valore della settimana
+del COT indica. Su ES circa 7.200, il nodo delle tre mappe e il prezzo piu' scambiato della notte: dice
+se ES rientra nel valore della settimana o resta sotto. Gli orari: alle 15:30 apre la cassa; domani alle
+20:00 parla Waller della Fed e alle 21:30 esce il nuovo COT; il 18 dicembre scade la serie di dicembre.
+
+**Cosa ci farebbe cambiare idea**: il king di NQ che lascia 26.000, o un nodo forte che nasce sopra il
+prezzo. NQ che torna sopra circa 26.950, dove il modello passa a freno, o ES che rientra stabilmente
+sopra 7.200; oppure NQ che chiude sotto circa 26.310, rompendo la "scatola" di due giorni.
+
+**Quanto e' provato**: prezzi, valori e posizioni sono misurati; il segno dei dealer e' un modello, e
+nessuno studio prova questi nodi come supporti o resistenze, ne' che un indice guidi l'altro.
+
+## Le Mappe
+
+Dal rapporto della gamma (`3-gamma.md`, "Le Mappe"). SPX (X-Ray, OptionsDepth) e' fermo a 7.258,27, la chiusura di ieri: i prezzi di ES sono SPX + 6,65, la base mediana della cassa del 9/12, quindi a meno di qualche punto. Ultimo passo X-Ray 15:22. Forza = percentuale del king della stessa mappa. Segno: − acceleratore, + freno (per il modello).
+
+| SPX | ES | mappa | segno | forza |
+|---|---|---|---|---|
+| 7.300 | 7.306,65 | SPX tutte, **king** | − | 100% |
+| 7.285 | 7.291,65 | SPX tutte | + | 56% |
+| 7.250 | 7.256,65 | SPXW / SPX tutte | − / + (opposti) | 32% / 58% |
+| 7.200 | 7.206,65 | SPXW / SPX tutte | − / − | 49% / 83% |
+| 7.190 | 7.196,65 | SPXW / SPX tutte | + / + | 37% / 29% |
+| *prezzo* | *7.186,75* | | | |
+| 7.145 | 7.151,65 | SPXW | − | 28% |
+| **7.140** | **7.146,65** | **SPXW, king** / SPX tutte | **+** / + | **100%** / 66% |
+| 7.135 | 7.141,65 | SPXW / SPX tutte | − / − | 63% / 45% |
+
+| strumento | mappa (catena CME, convenzione A, OI di ieri, 15:24) | king | altri nodi |
 |---|---|---|---|
-| ES (SPX 7.300) | circa 7.307 | il nodo piu' forte di tutte le scadenze, acceleratore | 100% |
-| ES (SPX 7.200) e ES CME 7.200 | circa 7.200-7.207 | nodo acceleratore, su tre mappe su tre | 49-83% |
-| *ES adesso* | *7.188,5* | | |
-| ES (SPX 7.140) | circa 7.147 | il nodo piu' forte di oggi, ma freno, attaccato a un acceleratore a 7.142 | 100% / 63% |
-| NQ | 26.500 | il muro delle call (lo strike con piu' gamma di call) | |
-| *NQ adesso* | *26.521* | | |
-| NQ | 26.400 / 26.200 | nodi acceleratori | 38% / 31% |
-| NQ | 26.000 | il nodo piu' forte (king), blocco di put, cresciuto molto in mezz'ora | 100% |
+| ES (7.188,25) | tutte le scadenze | 7.200 −407,5 | 7.150 −274,6 (67%), 7.100 −170,2 (42%); sopra 7.275 +143,4 (35%), 7.325 +156,2 (38%) |
+| ES | 0DTE | 7.325 +152,4 | 7.275 +137,8 (90%), 7.150 −88,5 (58%), 7.200 −81,3 (53%) |
+| NQ (26.522,5) | tutte le scadenze | 26.000 −173,9 (era −31,8 alle 15:03) | 26.400 −65,7 (38%), 25.750 −57,5 (33%), 26.200 −54,2 (31%); sopra solo nodi sotto il 20% |
+| NQ | 0DTE | 26.000 −83,7 | 26.400 −46,4 (55%), 26.200 −32,5 (39%); sopra 26.875-27.000 positivi al 14% |
 
-**Le mappe sono d'accordo?** Si' sulla forma (forti sotto, vuote sopra, NQ ed ES uguali) e su ES 7.200; no su ES 7.140-7.150 (segni opposti a pochi punti). Nessun nodo e' provato come livello.
-
-**I prezzi da guardare**
-
-| prezzo | cos'e' | se ci arriva |
-|---|---|---|
-| NQ circa 26.500 | muro delle call, prezzo piu' scambiato di lunedi' 7 e bordo basso del valore della notte | e' sotto i piedi: si vede se il prezzo accetta sotto il valore della notte |
-| NQ circa 26.000 | il king delle opzioni e il bordo basso del valore della settimana del COT | e' il nodo che per il modello pesa di piu'; due misure diverse lo indicano |
-| ES circa 7.197-7.210 | nodo delle opzioni (3 mappe su 3), prezzo piu' scambiato della notte, bordo basso del valore di settimana COT e di lunedi' 7 | si vede se ES torna dentro il valore della settimana o resta sotto |
-| ES circa 7.140-7.150 | il nodo piu' forte di oggi su SPX, freno e acceleratore attaccati | zona confusa: le mappe non concordano sul segno |
-
-**Quando**: 15:30 apre la cassa (SPX torna vivo, le mappe si ridisegnano) · dopo le 22:00 Costco · domani 11/12 20:00 parla Waller (Fed), 21:30 il nuovo COT · lunedi' 14/12 dopo le 22:00 Oracle · venerdi' 18/12 scadenza di dicembre
-**Cambia idea se**: il king di NQ lascia 26.000 o il nodo SPX 7.140 si spegne; un nodo sopra il prezzo supera il 30% del king; NQ torna sopra circa 26.900-26.950 (dove il modello passa a freno) o ES rientra sopra 7.210 nel blocco 7-9 dicembre; NQ chiude sotto 26.310 (rompe la "scatola" di due giorni); in cassa l'indicatore smette di dire "choppy".
-**Quanto e' provato**: prezzi, valori e posizioni sono misurati; il segno dei dealer e' un modello (supposto su NQ, stimato da un fornitore su SPX); nessuno studio prova questi nodi come supporti o resistenze, e nessuno prova che un indice guidi l'altro.
-
-**Le parole**: **dealer** = chi vende le opzioni e si copre col future; **freno / acceleratore** = coperture che smorzano / amplificano il movimento; **king** = il nodo di gamma piu' forte; **valore** = la fascia dove passa il 70% degli scambi; **prezzo piu' scambiato** (POC) = il prezzo con piu' volume; **COT** = il rapporto settimanale su chi e' lungo e chi corto; **choppy** = su e giu' senza direzione.
+**Le mappe sono d'accordo?** Si' sulla forma (forti sotto, vuote sopra, NQ ed ES uguali) e su ES circa 7.200 (3 mappe su 3); no su ES 7.140-7.150 (segni opposti a pochi punti; in dubbio vale SPX). Nessun nodo e' provato come livello.
 
 ## Il Quadro In Cinque Righe
 
@@ -107,7 +131,7 @@ Fuori soglia, scritti per non rileggerli come conferme: NQ zero gamma tutte (26.
 
 ## I Muri Sul Bordo Del Valore, Col Regime
 
-Regime in `confluenze.json`: acceleratore al prezzo e sullo 0DTE, su NQ e su ES. Ipotesi del video, **non provata** ([il bias del giorno](../../../docs/research/metodo/il-bias-del-giorno.md)): col freno il muro tiene, con l'acceleratore si rompe. Su ES, ipotesi D, il regime delle 9:35 non ha allargato la giornata (0,55 contro 0,74, p 0,24).
+Regime in `confluenze.json`: acceleratore al prezzo e sullo 0DTE, su NQ e su ES. Ipotesi del video, **non provata** ([il bias del giorno](../../../docs/06-lettura-dal-vivo/procedure/il-bias-del-giorno.md)): col freno il muro tiene, con l'acceleratore si rompe. Su ES, ipotesi D, il regime delle 9:35 non ha allargato la giornata (0,55 contro 0,74, p 0,24).
 
 - NQ 26.900 (muro call 0DTE) sul VAH 9/12 26.911: bordo alto, acceleratore.
 - NQ 26.500 (muro call) sul VAL della notte 26.493: bordo basso, acceleratore.

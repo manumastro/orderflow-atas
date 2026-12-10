@@ -14,5 +14,6 @@ Registro iniziale: sintetizza decisioni già documentate e rinvia alla fonte. No
 | D-006 | 07/12/2026 | Precisazione utente: tab ES nativa in ATAS X; XrayWeb organizzato attorno ad Atlas e Trinity, usando i dati esistenti | richiesta utente; [tab nativa](../05-dashboard-es/tab-es-in-atas.md) |
 | D-007 | 08/12/2026 | Tab ES M1 nativa: solo candele e palline dell'indicatore esistente, niente altri overlay/pannelli; web invariato | richiesta utente; [tab nativa](../05-dashboard-es/tab-es-in-atas.md) |
 | D-008 | 08/12/2026 | Completare migrazione documentale sul modello NativeXS, separare fonti, procedure correnti e archivi | richiesta utente; [mappa](../00-orientamento/mappa-migrazione.md) |
+| D-009 | 10/12/2026 | Il quadro dello studio globale si racconta: In parole semplici in prosa, al massimo sei prezzi, niente tabelle; mappe e livelli nelle sezioni tecniche. Le quattro fasi restano a gradini | richiesta utente; [modello del rapporto](../../.claude/skills/studio-globale/modello-del-rapporto.md) |
 
 D-005 autorizza organizzazione e presentazione del contesto ES, non cambia i gate quantitativi, non riapre il 40R e non introduce feed esterni, ordini o segnali. La scelta tecnica di un branch di revisione, migrazione incrementale e riuso delle API è una decisione implementativa, non un nuovo mandato di strategia.

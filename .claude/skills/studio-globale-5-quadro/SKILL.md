@@ -29,21 +29,22 @@ non per rifare un'analisi.
 ## 2. Scrivi `5-quadro.md`
 
 **Le mappe stanno al centro** (2 dicembre 2026, decisione dell'utente; la skill dell'orchestratore, "Lo
-studio si organizza intorno alle mappe"). In **In parole semplici**, dopo il punto e prima dei prezzi da
-guardare, metti **la tabella delle mappe** presa dalla sezione `Le Mappe` di `3-gamma.md` (SPX con il
-prezzo di ES accanto, poi NQ), con "le mappe sono d'accordo?" in una riga. I gradini macro, COT e order
+studio si organizza intorno alle mappe"). In **In parole semplici** le mappe si raccontano a parole nel
+paragrafo delle opzioni (dove sta il nodo piu' forte, se le mappe sono d'accordo, cosa vuol dire); **la
+tabella delle mappe** presa dalla sezione `Le Mappe` di `3-gamma.md` (SPX con il prezzo di ES accanto,
+poi NQ), con "le mappe sono d'accordo?" in una riga, sta in una sezione tecnica `Le Mappe`, subito dopo
+In parole semplici (10 dicembre 2026). I gradini macro, COT e order
 flow dicono ciascuno **cosa conferma e cosa smentisce** quella lettura. "Cambia idea se" parte dagli
 spostamenti del king e dai nodi che si spengono. La riserva resta: nessun nodo e' provato come livello.
 
 Oltre alle sezioni del modello:
 
 - **In parole semplici e' la sezione piu' importante del quadro** (21 ottobre 2026): e' quella che
-  l'utente legge in chat e in cima all'artifact. Segue **lo schema fisso del modello del rapporto**,
-  intero: il punto; i sei gradini dal piu' ampio al piu' vicino (il mondo, le posizioni, le opzioni,
-  le settimane, i giorni, adesso), ciascuno "fatto → cosa vuol dire"; i prezzi da guardare (tre o
-  quattro); quando; cambia idea se; quanto e' provato; le parole. **A ogni gradino NQ ed ES stanno
-  nella stessa frase** (concordano, divergono, chi guida), e i prezzi da guardare dicono di quale
-  strumento sono.
+  l'utente legge in chat e in cima all'artifact. Dal 10 dicembre 2026 **si racconta, non si elenca**:
+  segue "Il quadro si racconta, non si elenca" del modello del rapporto (prosa dal piu' ampio al piu'
+  vicino, al massimo sei prezzi, niente tabelle, circa 35 righe). **NQ ed ES stanno nella stessa
+  frase** (concordano, divergono, chi guida), e ogni prezzo dice di quale strumento e'. Il dettaglio
+  numerico va nelle sezioni tecniche, che restano come sono.
 - **NQ ed ES insieme**: una sezione breve che dice dove i due si confermano (stesso regime, stesso
   verso del flusso, stessa posizione rispetto al valore) e dove no. Il passaggio di informazione fra le
   opzioni dei due indici si scrive come ipotesi, con quanto lo provano i paper
